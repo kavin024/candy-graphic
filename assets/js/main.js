@@ -3,6 +3,7 @@ import { initMagnetism } from "./cursor.js";
 import { initCarousel, initMarquee } from "./carousel.js";
 import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
+import { initExpertise } from "./morph.js";
 
 const controller = new AbortController();
 const { signal } = controller;
@@ -12,7 +13,6 @@ function initMenu() {
   const header = document.getElementById("header");
   const button = header.querySelector(".menu-toggle");
   const menu = document.getElementById("mainNav");
-  header.dataset.menuReady = "";
 
   const setOpen = (open, restoreFocus = false) => {
     button.setAttribute("aria-expanded", open);
@@ -31,41 +31,11 @@ function initMenu() {
   matchMedia("(max-width: 860px)").addEventListener("change", () => setOpen(false), { signal });
 }
 
-function initTabs() {
-  const tabs = [...document.querySelectorAll(".expertise-tabs button")];
-  function select(tab, focus = false) {
-    for (const item of tabs) {
-      const active = item === tab;
-      item.setAttribute("aria-selected", active);
-      item.classList.toggle("active", active);
-      item.tabIndex = active ? 0 : -1;
-      document.getElementById(item.dataset.panel).hidden = !active;
-    }
-    if (focus) tab.focus();
-  }
-
-  document.querySelector(".expertise-tabs").hidden = false;
-  select(tabs[0]);
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => select(tab), { signal });
-    tab.addEventListener("keydown", (event) => {
-      const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
-      if (!(event.key in destinations)) return;
-      event.preventDefault();
-      select(tabs[(destinations[event.key] + tabs.length) % tabs.length], true);
-    }, { signal });
-  });
-  document.querySelectorAll("[data-tab]").forEach((link) => {
-    link.addEventListener("click", () => select(document.getElementById(`tab-${link.dataset.tab}`)), { signal });
-  });
-}
-
 window.addEventListener("pagehide", (event) => {
   if (!event.persisted) controller.abort();
 }, { signal });
 
 initMenu();
-initTabs();
 initCarousel({ signal });
 initForms({ signal });
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -74,6 +44,7 @@ if (!signal.aborted) {
   const motion = initScroll({ reduceMotion, signal });
   initMagnetism({ ...motion, reduceMotion, signal });
   initMarquee({ ...motion, reduceMotion, signal });
+  initExpertise({ ...motion, reduceMotion, signal });
   if (!reduceMotion) enhanceHero(motion.gsap);
 }
 

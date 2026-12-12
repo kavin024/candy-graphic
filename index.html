@@ -18,12 +18,19 @@
   <link rel="apple-touch-icon" href="assets/img/favicon.png" />
 
   <link rel="preload" href="vendor/google-fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="vendor/google-fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="vendor/google-fonts/fonts.css" />
   <link rel="stylesheet" href="vendor/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/sections.css" />
   <link rel="stylesheet" href="assets/css/motion.css" />
+  <noscript><style>
+    @media (max-width: 860px) {
+      .header .menu-toggle { display: none; }
+      .header .header__menu { display: flex; }
+    }
+  </style></noscript>
 
   <script type="application/ld+json">
   {
@@ -320,28 +327,34 @@
       </div>
     </section>
 
-    <!-- ============ EXPERTISE (TABS) ============ -->
+    <!-- ============ EXPERTISE ============ -->
     <section class="section expertise" id="expertise">
-      <div class="expertise__bg" aria-hidden="true"></div>
+      <div class="expertise__bg" aria-hidden="true">
+        <div class="expertise__gradients">
+          <span data-accent="pink"></span><span data-accent="yellow"></span><span data-accent="aqua"></span>
+          <span data-accent="orange"></span><span data-accent="violet"></span><span data-accent="lime"></span><span data-accent="coral"></span>
+        </div>
+      </div>
       <div class="container">
         <div class="section-head">
           <p class="eyebrow eyebrow--light reveal">What We Do Best</p>
           <h2 class="section-title reveal" data-delay="1">Crafted for <span class="script">real results</span></h2>
         </div>
 
-        <div class="reveal" data-delay="2">
-          <div class="expertise-tabs" role="tablist" aria-label="Our expertise" hidden>
-            <button class="nav-link active" id="tab-web" data-panel="panel-web" type="button" role="tab" aria-controls="panel-web" aria-selected="true">Website Design</button>
-            <button class="nav-link" id="tab-seo" data-panel="panel-seo" type="button" role="tab" aria-controls="panel-seo" aria-selected="false">SEO</button>
-            <button class="nav-link" id="tab-social" data-panel="panel-social" type="button" role="tab" aria-controls="panel-social" aria-selected="false">Social Media</button>
-            <button class="nav-link" id="tab-brand" data-panel="panel-brand" type="button" role="tab" aria-controls="panel-brand" aria-selected="false">Branding</button>
-            <button class="nav-link" id="tab-graphic" data-panel="panel-graphic" type="button" role="tab" aria-controls="panel-graphic" aria-selected="false">Graphic Design</button>
-            <button class="nav-link" id="tab-video" data-panel="panel-video" type="button" role="tab" aria-controls="panel-video" aria-selected="false">Video Editing</button>
-            <button class="nav-link" id="tab-ads" data-panel="panel-ads" type="button" role="tab" aria-controls="panel-ads" aria-selected="false">Google &amp; YouTube Ads</button>
-          </div>
+        <div class="expertise__content">
+          <nav class="expertise-tabs" aria-label="Our expertise">
+            <a class="nav-link" id="tab-web" href="#panel-web">Website Design</a>
+            <a class="nav-link" id="tab-seo" href="#panel-seo">SEO</a>
+            <a class="nav-link" id="tab-social" href="#panel-social">Social Media</a>
+            <a class="nav-link" id="tab-brand" href="#panel-brand">Branding</a>
+            <a class="nav-link" id="tab-graphic" href="#panel-graphic">Graphic Design</a>
+            <a class="nav-link" id="tab-video" href="#panel-video">Video Editing</a>
+            <a class="nav-link" id="tab-ads" href="#panel-ads">Google &amp; YouTube Ads</a>
+          </nav>
 
-          <div class="tab-content expertise-panels">
-            <article class="tab-pane active" id="panel-web" role="tabpanel" aria-labelledby="tab-web" tabindex="0">
+          <div class="expertise-panels">
+            <article class="tab-pane" id="panel-web" aria-labelledby="tab-web" tabindex="-1" data-accent="pink">
+              <span class="panel__word" aria-hidden="true">Web</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Your digital storefront</span>
@@ -367,7 +380,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" tabindex="0">
+            <article class="tab-pane" id="panel-seo" aria-labelledby="tab-seo" tabindex="-1" data-accent="yellow">
+              <span class="panel__word" aria-hidden="true">Search</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Search Engine Optimization</span>
@@ -388,7 +402,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-social" role="tabpanel" aria-labelledby="tab-social" tabindex="0">
+            <article class="tab-pane" id="panel-social" aria-labelledby="tab-social" tabindex="-1" data-accent="aqua">
+              <span class="panel__word" aria-hidden="true">Social</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Social Media Marketing</span>
@@ -409,7 +424,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand" tabindex="0">
+            <article class="tab-pane" id="panel-brand" aria-labelledby="tab-brand" tabindex="-1" data-accent="orange">
+              <span class="panel__word" aria-hidden="true">Brand</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Branding</span>
@@ -430,7 +446,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-graphic" role="tabpanel" aria-labelledby="tab-graphic" tabindex="0">
+            <article class="tab-pane" id="panel-graphic" aria-labelledby="tab-graphic" tabindex="-1" data-accent="violet">
+              <span class="panel__word" aria-hidden="true">Design</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Graphic Design</span>
@@ -451,7 +468,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-video" role="tabpanel" aria-labelledby="tab-video" tabindex="0">
+            <article class="tab-pane" id="panel-video" aria-labelledby="tab-video" tabindex="-1" data-accent="lime">
+              <span class="panel__word" aria-hidden="true">Video</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Video Editing</span>
@@ -472,7 +490,8 @@
               </div>
             </article>
 
-            <article class="tab-pane" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads" tabindex="0">
+            <article class="tab-pane" id="panel-ads" aria-labelledby="tab-ads" tabindex="-1" data-accent="coral">
+              <span class="panel__word" aria-hidden="true">Ads</span>
               <div class="split">
                 <div class="panel__content">
                   <span class="panel__tag">Google, YouTube &amp; Meta Ads</span>
