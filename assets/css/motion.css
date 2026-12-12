@@ -39,6 +39,10 @@ html { scrollbar-gutter: stable; }
   .reveal[data-delay="2"] { animation-delay: .16s; }
   .reveal[data-delay="3"] { animation-delay: .24s; }
   .reveal[data-delay="4"] { animation-delay: .32s; }
+  .why-card.is-entering .comparison del { text-decoration: none; }
+  .why-card.is-entering .comparison del::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; transform-origin: left; animation: strike .55s .34s var(--ease) both; }
+  .why-card.is-entering .comparison strong { animation: enter .55s .63s var(--ease) both; }
+  @keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes enter {
     from { opacity: 0; transform: translateY(1.05rem); }
     to { opacity: 1; transform: translateY(0); }

@@ -162,12 +162,17 @@
     <!-- ============ ABOUT / STORY ============ -->
     <section class="section about" id="about">
       <div class="container">
-        <div class="split">
-          <div>
+        <div class="split about__story">
+          <div class="about__stage">
             <div class="about__visual reveal">
               <div class="about__card">
-                <div class="about__card-texture" aria-hidden="true"></div>
                 <span class="about__year">Est.<br /><b>2025</b></span>
+                <div class="story-candy" aria-hidden="true">
+                  <span class="story-candy__end"></span>
+                  <span class="story-candy__core"></span>
+                  <span class="story-candy__end story-candy__end--right"></span>
+                  <span class="story-candy__spark">✦</span>
+                </div>
                 <img src="assets/img/creative-desk.webp" alt="Creative design workspace with monitor, colour palettes and design tools" width="1200" height="673" loading="lazy" />
               </div>
               <blockquote class="about__quote">
@@ -188,24 +193,27 @@
               We believe great marketing is a balance of strategy, creativity, and results. Whether you’re an established business looking to scale or a startup building your brand from the ground up, we work closely with you to turn your vision into reality. We don’t just create campaigns — we create meaningful digital experiences that drive real results.
             </p>
 
-            <div class="pillar-grid reveal" data-delay="3">
+            <div class="pillar-grid">
               <div>
-                <div class="pillar">
+                <div class="pillar" data-phase="wrapped">
                   <span class="pillar__num">01</span>
+                  <span class="pillar__phase">Wrapped</span>
                   <h3>Strategy</h3>
                   <p>Data-driven plans built around your goals.</p>
                 </div>
               </div>
               <div>
-                <div class="pillar">
+                <div class="pillar" data-phase="unwrapped">
                   <span class="pillar__num">02</span>
+                  <span class="pillar__phase">Unwrapped</span>
                   <h3>Creativity</h3>
                   <p>Visuals that engage and build brand value.</p>
                 </div>
               </div>
               <div>
-                <div class="pillar">
+                <div class="pillar" data-phase="tasted">
                   <span class="pillar__num">03</span>
+                  <span class="pillar__phase">Tasted</span>
                   <h3>Results</h3>
                   <p>Measurable growth with quick turnaround.</p>
                 </div>
@@ -536,6 +544,7 @@
                   <span class="why-card__icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
                   <h3>Visible</h3>
                   <p>Show up on Google search and social feeds, exactly where customers look.</p>
+                  <div class="comparison"><del>Hidden ✕</del><span aria-hidden="true">→</span><strong>Visible</strong></div>
                 </div>
               </div>
               <div>
@@ -543,6 +552,7 @@
                   <span class="why-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
                   <h3>Targeted</h3>
                   <p>Reach the right audience at the right moment on the right platform.</p>
+                  <div class="comparison"><del>Boring posts ✕</del><span aria-hidden="true">→</span><strong>Scroll-stopping</strong></div>
                 </div>
               </div>
               <div>
@@ -550,6 +560,7 @@
                   <span class="why-card__icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
                   <h3>Measurable</h3>
                   <p>Data-driven insights to continuously optimize reach, engagement and ROI.</p>
+                  <div class="comparison"><del>Guesswork ✕</del><span aria-hidden="true">→</span><strong>Data-driven</strong></div>
                 </div>
               </div>
               <div>
@@ -557,18 +568,37 @@
                   <span class="why-card__icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span>
                   <h3>Fast &amp; Reliable</h3>
                   <p>Innovative ideas with quick turnaround times you can count on.</p>
+                  <div class="comparison"><del>Slow ✕</del><span aria-hidden="true">→</span><strong>Fast &amp; reliable</strong></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <ol class="process list-unstyled">
-          <li class="process__step reveal"><span>01</span><h3>Discover</h3><p>We learn your business, audience and goals.</p></li>
-          <li class="process__step reveal" data-delay="1"><span>02</span><h3>Strategize</h3><p>We build a clear, data-driven marketing plan.</p></li>
-          <li class="process__step reveal" data-delay="2"><span>03</span><h3>Create</h3><p>We design, write, film and launch with care.</p></li>
-          <li class="process__step reveal" data-delay="3"><span>04</span><h3>Optimize</h3><p>We measure, refine and scale what works.</p></li>
-        </ol>
+        <div class="process-map">
+          <svg class="process-map__path" viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="processCurve" d="M 0 38 H 125 Q 188 6 250 38 T 375 38 Q 438 70 500 38 T 625 38 Q 688 6 750 38 T 875 38 H 1000" />
+              <mask id="processMask"><rect class="process-map__fill-x" width="1000" height="76" fill="white" /></mask>
+            </defs>
+            <use href="#processCurve" class="process-map__track" />
+            <use href="#processCurve" class="process-map__line" mask="url(#processMask)" />
+          </svg>
+          <svg class="process-map__path process-map__path--vertical" viewBox="0 0 40 320" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="processCurveVertical" d="M 20 0 Q 7 42 20 80 T 20 160 T 20 240 T 20 320" />
+              <mask id="processMaskVertical"><rect class="process-map__fill-y" width="40" height="320" fill="white" /></mask>
+            </defs>
+            <use href="#processCurveVertical" class="process-map__track" />
+            <use href="#processCurveVertical" class="process-map__line" mask="url(#processMaskVertical)" />
+          </svg>
+          <ol class="process list-unstyled" role="list">
+            <li class="process__step"><span>01</span><h3>Discover</h3><p>We learn your business, audience and goals.</p></li>
+            <li class="process__step"><span>02</span><h3>Strategize</h3><p>We build a clear, data-driven marketing plan.</p></li>
+            <li class="process__step"><span>03</span><h3>Create</h3><p>We design, write, film and launch with care.</p></li>
+            <li class="process__step"><span>04</span><h3>Optimize</h3><p>We measure, refine and scale what works.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 

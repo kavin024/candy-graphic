@@ -4,6 +4,7 @@ import { initCarousel, initMarquee } from "./carousel.js";
 import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
 import { initExpertise } from "./morph.js";
+import { initProcess } from "./process.js";
 
 const controller = new AbortController();
 const { signal } = controller;
@@ -45,6 +46,7 @@ if (!signal.aborted) {
   initMagnetism({ ...motion, reduceMotion, signal });
   initMarquee({ ...motion, reduceMotion, signal });
   initExpertise({ ...motion, reduceMotion, signal });
+  initProcess({ ...motion, reduceMotion, signal });
   if (!reduceMotion) enhanceHero(motion.gsap);
 }
 
