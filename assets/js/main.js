@@ -1,5 +1,6 @@
 import { initForms } from "./forms.js";
 import { initMagnetism } from "./cursor.js";
+import { initCarousel, initMarquee } from "./carousel.js";
 import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
 
@@ -65,12 +66,14 @@ window.addEventListener("pagehide", (event) => {
 
 initMenu();
 initTabs();
+initCarousel({ signal });
 initForms({ signal });
 document.getElementById("year").textContent = new Date().getFullYear();
 await showPreloader(reduceMotion);
 if (!signal.aborted) {
   const motion = initScroll({ reduceMotion, signal });
   initMagnetism({ ...motion, reduceMotion, signal });
+  initMarquee({ ...motion, reduceMotion, signal });
   if (!reduceMotion) enhanceHero(motion.gsap);
 }
 

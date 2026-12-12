@@ -100,7 +100,8 @@
 .scroll-cue:hover { color: var(--ink); }
 
 .marquee { overflow: clip; padding-block: .9rem; color: var(--navy); background: var(--pink); }
-.marquee__track { display: flex; align-items: center; width: max-content; gap: 1.55rem; }
+.marquee__track, .marquee__group { display: flex; align-items: center; width: max-content; }
+.marquee__group { gap: 1.55rem; padding-inline-end: 1.55rem; }
 .marquee span { font: 600 clamp(1.1rem, 2.4vw, 2rem) / 1 var(--font-display); white-space: nowrap; }
 .marquee i { font-style: normal; }
 
@@ -132,6 +133,44 @@
   font-size: 1.15rem;
 }
 .service-card__more { color: var(--accent, var(--pink)); font-size: .8rem; font-weight: 800; }
+.service-carousel[data-carousel-ready] .service-grid {
+  --card-step: clamp(9rem, 27vw, 24rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: stretch;
+  perspective: 1050px;
+  overflow: clip;
+  padding: 1rem .4rem 3rem;
+  touch-action: pan-y pinch-zoom;
+}
+[data-carousel-ready] .service-grid::before {
+  content: "";
+  position: absolute;
+  inset: auto 18% .4rem;
+  height: 4.75rem;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+  pointer-events: none;
+}
+[data-carousel-ready] .service-grid > div {
+  z-index: calc(4 - var(--distance));
+  grid-area: 1 / 1;
+  width: min(85%, 26rem);
+  transform: translate3d(calc(var(--offset) * var(--card-step) + var(--drag, 0px)), calc(var(--distance) * .7rem), calc(-75px * var(--distance))) rotateY(calc(var(--offset) * -16deg)) scale(calc(1 - .035 * var(--distance)));
+  opacity: var(--opacity);
+  transition: transform .64s var(--ease), opacity .48s var(--ease);
+}
+[data-carousel-ready] .service-grid > div[data-outside-arc] { pointer-events: none; }
+[data-carousel-ready] .service-grid[data-dragging] > div { transition: none; user-select: none; cursor: grabbing; }
+[data-dragging] .service-card { cursor: grabbing; }
+[data-carousel-ready] .service-card { background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 74%); min-height: 17rem; }
+[data-carousel-ready] .service-card__icon { width: 3.5rem; border-radius: 1.1rem; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 45%, white), var(--accent) 60%, color-mix(in srgb, var(--accent) 78%, var(--navy))); box-shadow: 0 .5rem 1.25rem #050d2370, inset 0 1px #fff8; }
+[data-carousel-ready] .service-card[aria-current] { border-color: color-mix(in srgb, var(--accent) 68%, var(--line)); }
+.carousel-controls { display: grid; grid-template-columns: 2.8rem minmax(0, 20rem) 2.8rem; gap: 1rem; justify-content: center; align-items: center; }
+.carousel-arrow { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid #5c6d95; border-radius: 50%; background: var(--surface-raised); color: var(--ink); }
+.carousel-arrow:hover { color: var(--navy); background: var(--pink); border-color: var(--pink); }
+.carousel-status { margin: 0; text-align: center; color: var(--muted); font-size: .82rem; font-weight: 800; }
 
 /* Expertise */
 .expertise { isolation: isolate; }

@@ -54,7 +54,7 @@
   <nav class="header" id="header" aria-label="Primary">
     <div class="container">
       <a href="#top" class="header__logo" aria-label="Candy Graphics home">
-        <img src="assets/img/logo-white.webp" alt="Candy Graphics — Digital Marketing" width="800" height="263" />
+        <img id="mainNavLabel" src="assets/img/logo-white.webp" alt="Candy Graphics — Digital Marketing" width="800" height="263" />
       </a>
 
       <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
@@ -147,8 +147,8 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" id="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Website Design</span><i>✦</i><span>Search Engine Optimization</span><i>✦</i><span>Social Media Marketing</span><i>✦</i><span>Branding</span><i>✦</i><span>Graphic Design</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Google Ads</span><i>✦</i><span>YouTube Ads</span><i>✦</i><span>Printing Services</span><i>✦</i>
-        <span>Website Design</span><i>✦</i><span>Search Engine Optimization</span><i>✦</i><span>Social Media Marketing</span><i>✦</i><span>Branding</span><i>✦</i><span>Graphic Design</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Google Ads</span><i>✦</i><span>YouTube Ads</span><i>✦</i><span>Printing Services</span><i>✦</i>
+        <div class="marquee__group"><span>Website Design</span><i>✦</i><span>Search Engine Optimization</span><i>✦</i><span>Social Media Marketing</span><i>✦</i><span>Branding</span><i>✦</i><span>Graphic Design</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Google Ads</span><i>✦</i><span>YouTube Ads</span><i>✦</i><span>Printing Services</span><i>✦</i></div>
+        <div class="marquee__group"><span>Website Design</span><i>✦</i><span>Search Engine Optimization</span><i>✦</i><span>Social Media Marketing</span><i>✦</i><span>Branding</span><i>✦</i><span>Graphic Design</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Google Ads</span><i>✦</i><span>YouTube Ads</span><i>✦</i><span>Printing Services</span><i>✦</i></div>
       </div>
     </div>
 
@@ -214,12 +214,13 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Our Services</p>
-          <h2 class="section-title reveal" data-delay="1">Everything your brand needs, <span class="script">under one roof</span></h2>
+          <h2 class="section-title reveal" id="servicesTitle" data-delay="1">Everything your brand needs, <span class="script">under one roof</span></h2>
           <p class="section-sub reveal" data-delay="2">From strategy to screen to print — a full-service creative team for businesses of every size.</p>
         </div>
 
-        <div class="service-grid">
-          <div class="reveal">
+        <div class="service-carousel">
+        <div class="service-grid" id="serviceCards">
+          <div>
             <a href="#expertise" data-tab="web" class="card service-card" data-accent="pink">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-display" aria-hidden="true"></i></span>
@@ -229,7 +230,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="1">
+          <div>
             <a href="#expertise" data-tab="seo" class="card service-card" data-accent="yellow">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
@@ -239,7 +240,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="2">
+          <div>
             <a href="#expertise" data-tab="social" class="card service-card" data-accent="aqua">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
@@ -249,7 +250,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal">
+          <div>
             <a href="#expertise" data-tab="brand" class="card service-card" data-accent="orange">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
@@ -259,7 +260,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="1">
+          <div>
             <a href="#expertise" data-tab="graphic" class="card service-card" data-accent="violet">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-vector-pen" aria-hidden="true"></i></span>
@@ -269,7 +270,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="2">
+          <div>
             <a href="#expertise" data-tab="video" class="card service-card" data-accent="lime">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-camera-video" aria-hidden="true"></i></span>
@@ -279,7 +280,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal">
+          <div>
             <a href="#expertise" data-tab="ads" class="card service-card" data-accent="coral">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
@@ -289,7 +290,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="1">
+          <div>
             <a href="#expertise" data-tab="ads" class="card service-card" data-accent="coral">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-youtube" aria-hidden="true"></i></span>
@@ -299,7 +300,7 @@
               </div>
             </a>
           </div>
-          <div class="reveal" data-delay="2">
+          <div>
             <a href="#printing" class="card service-card" data-accent="orange">
               <div class="card-body">
                 <span class="service-card__icon"><i class="bi bi-printer" aria-hidden="true"></i></span>
@@ -309,6 +310,12 @@
               </div>
             </a>
           </div>
+        </div>
+        <div class="carousel-controls" hidden>
+          <button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous service" aria-controls="serviceCards"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+          <p class="carousel-status" aria-live="polite" aria-atomic="true"></p>
+          <button class="carousel-arrow" type="button" data-step="1" aria-label="Next service" aria-controls="serviceCards"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
         </div>
       </div>
     </section>
