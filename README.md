@@ -11,6 +11,8 @@ Candy Graphics uses Fredoka for display headlines and Plus Jakarta Sans for body
 
 Compatible desktops load Three.js 0.170.0 and a Draco-compressed wrapped candy after the page loads. The renderer pauses when the hero leaves the viewport. The original WebP remains in the layout on all devices.
 
+The static archive started from the published [Candy Graphics demo](https://demo.arttsoft.in/).
+
 ## Service accents
 
 | Color | Hex | Service |

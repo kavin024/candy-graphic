@@ -1,11 +1,12 @@
 import { initForms } from "./forms.js";
-import { initMagnetism } from "./cursor.js";
+import { initCursor, initMagnetism } from "./cursor.js";
 import { initCarousel, initMarquee } from "./carousel.js";
 import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
 import { initExpertise } from "./morph.js";
 import { initProcess } from "./process.js";
 import { initProduction, initPrintAndProof } from "./production.js";
+import { initFaq } from "./faq.js";
 
 const controller = new AbortController();
 const { signal } = controller;
@@ -39,11 +40,13 @@ window.addEventListener("pagehide", (event) => {
 
 initMenu();
 initCarousel({ signal });
-initForms({ signal });
+initForms({ reduceMotion, signal });
+initFaq({ reduceMotion, signal });
 document.getElementById("year").textContent = new Date().getFullYear();
 await showPreloader(reduceMotion);
 if (!signal.aborted) {
   const motion = initScroll({ reduceMotion, signal });
+  initCursor({ ...motion, reduceMotion, signal });
   initMagnetism({ ...motion, reduceMotion, signal });
   initMarquee({ ...motion, reduceMotion, signal });
   initExpertise({ ...motion, reduceMotion, signal });
@@ -90,7 +93,11 @@ function enhanceHero(gsap) {
   if (large && canAttemptWebGL()) {
     const load = () => {
       const start = () => {
-        if (signal.aborted || document.hidden) return;
+        if (signal.aborted || !matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) return;
+        if (document.hidden) {
+          document.addEventListener("visibilitychange", load, { once: true, signal });
+          return;
+        }
         const canvas = document.createElement("canvas");
         const context = canvas.getContext("webgl2", { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
         if (context) import("./hero3d.js").then(({ mountHero }) => mountHero({ signal, canvas, context })).catch(() => {});

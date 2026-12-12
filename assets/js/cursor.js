@@ -18,3 +18,37 @@ export function initMagnetism({ gsap, reduceMotion, signal }) {
     }, { once: true });
   }
 }
+
+export function initCursor({ gsap, reduceMotion, signal }) {
+  const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+  if (!gsap || reduceMotion || !pointer.matches) return;
+  const cursor = document.querySelector(".site-cursor");
+  const x = gsap.quickTo(cursor, "x", { duration: .24, ease: "power3.out" });
+  const y = gsap.quickTo(cursor, "y", { duration: .24, ease: "power3.out" });
+
+  function hide() {
+    cursor.hidden = true;
+    x.tween.pause();
+    y.tween.pause();
+  }
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !pointer.matches) return hide();
+    if (cursor.hidden) {
+      x(event.clientX, event.clientX);
+      y(event.clientY, event.clientY);
+      cursor.hidden = false;
+    } else {
+      x(event.clientX);
+      y(event.clientY);
+    }
+    cursor.toggleAttribute("data-interactive", Boolean(event.target.closest("a, button, summary, input, select, textarea")));
+  }, { passive: true, signal });
+  document.documentElement.addEventListener("pointerleave", hide, { signal });
+  window.addEventListener("blur", hide, { signal });
+  signal.addEventListener("abort", () => {
+    x.tween.kill();
+    y.tween.kill();
+    cursor.hidden = true;
+  }, { once: true });
+}
