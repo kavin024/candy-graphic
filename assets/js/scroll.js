@@ -46,9 +46,7 @@ export function initScroll({ reduceMotion, signal }) {
     }
   }, { threshold: .12 });
   if (!reduceMotion) {
-    document.querySelectorAll(".reveal").forEach((element) => {
-      if (element.getBoundingClientRect().top >= innerHeight) observer.observe(element);
-    });
+    document.querySelectorAll("main > :not(.hero) .reveal").forEach((element) => observer.observe(element));
   }
 
   signal.addEventListener("abort", () => {

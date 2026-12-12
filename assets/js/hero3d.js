@@ -69,7 +69,10 @@ export async function mountHero({ signal, canvas, context }) {
     candy.position.x += (x * .3 - candy.position.x) * .075;
     candy.position.y += (-y * .24 + Math.sin(time * .0016) * .15 - candy.position.y) * .075;
     renderer.render(scene, camera);
-    if (!mount.contains(canvas)) mount.append(canvas);
+    if (!mount.contains(canvas)) {
+      mount.append(canvas);
+      visual.classList.add("is-webgl-active");
+    }
     sync();
   }
 
@@ -97,6 +100,7 @@ export async function mountHero({ signal, canvas, context }) {
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     mount.replaceChildren();
+    visual.classList.remove("is-webgl-active");
     sync();
   }, { signal });
   canvas.addEventListener("webglcontextrestored", sync, { signal });
@@ -107,6 +111,7 @@ export async function mountHero({ signal, canvas, context }) {
     disposeModel(candy);
     renderer.dispose();
     canvas.remove();
+    visual.classList.remove("is-webgl-active");
     image.style.translate = "";
   }, { once: true });
 

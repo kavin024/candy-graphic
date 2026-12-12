@@ -77,8 +77,9 @@ function enhanceHero(gsap) {
   const large = matchMedia("(min-width: 1024px)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
   const title = document.querySelector(".hero__title");
+  const atPageStart = scrollY === 0 && !location.hash;
 
-  if (gsap && large && finePointer && !scrollY && !location.hash) {
+  if (atPageStart && gsap && large && finePointer) {
     const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) textNodes.push(walker.currentNode);
@@ -105,6 +106,8 @@ function enhanceHero(gsap) {
     }
     const intro = gsap.from(".hero__letter", { yPercent: 115, opacity: 0, duration: .74, stagger: .009, ease: "power3.out", clearProps: "transform,opacity" });
     signal.addEventListener("abort", () => intro.kill(), { once: true });
+  } else if (atPageStart) {
+    title.closest(".hero").classList.add("hero--intro");
   }
 
   if (large && canAttemptWebGL()) {
