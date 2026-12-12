@@ -1,0 +1,42 @@
+html { scrollbar-gutter: stable; }
+.is-loading { overflow: hidden; }
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--navy-deep);
+  color: var(--ink);
+  transition: transform .5s var(--ease);
+}
+.preloader.is-exiting { transform: translateY(-101%); }
+.preloader__body { display: grid; justify-items: center; gap: .7rem; }
+.preloader__count { margin: 0; font: 600 2.1rem / 1 var(--font-display); font-variant-numeric: tabular-nums; }
+.preloader__skip { padding: .55rem .85rem; border: 0; background: transparent; color: var(--aqua); font-size: .85rem; text-decoration: underline; }
+.wrapper-icon { display: grid; width: 8rem; height: 3.1rem; grid-template-columns: 1fr 2.3fr 1fr; align-items: center; }
+.wrapper-icon i { height: 77%; background: var(--violet); clip-path: polygon(0 0, 100% 34%, 100% 66%, 0 100%, 12% 50%); transition: transform .3s var(--ease), opacity .3s; }
+.wrapper-icon i:last-child { scale: -1 1; }
+.wrapper-icon i:nth-child(2) { position: relative; z-index: 1; height: 100%; overflow: clip; border: 2px solid var(--pink); border-radius: 30%; background: var(--surface-raised); clip-path: none; }
+.wrapper-icon i:nth-child(2)::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--yellow), var(--pink) 60%, var(--violet)); transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform .18s var(--ease); }
+.is-exiting .wrapper-icon i:first-child { transform: translateX(-1.3rem) rotate(-23deg); opacity: 0; }
+.is-exiting .wrapper-icon i:last-child { transform: translateX(-1.3rem) rotate(-23deg); opacity: 0; }
+.is-exiting .wrapper-icon i:nth-child(2) { transform: scale(1.2); opacity: 0; }
+
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-entering { animation: enter .75s var(--ease) both; }
+  .reveal[data-delay="1"] { animation-delay: .08s; }
+  .reveal[data-delay="2"] { animation-delay: .16s; }
+  .reveal[data-delay="3"] { animation-delay: .24s; }
+  .reveal[data-delay="4"] { animation-delay: .32s; }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(1.05rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

@@ -1,0 +1,43 @@
+@font-face {
+  font-family: Fredoka;
+  src: url("../../vendor/google-fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #071330;
+  --navy-deep: #050d23;
+  --surface: #0e1d40;
+  --surface-raised: #17274e;
+  --ink: #fff7ee;
+  --text: #d3dbef;
+  --muted: #aebcda;
+  --line: #344365;
+  --pink: #ff78b0;
+  --yellow: #ffe074;
+  --aqua: #75e8e0;
+  --orange: #ffb172;
+  --violet: #c1a9ff;
+  --lime: #c8eb85;
+  --coral: #ff998e;
+  --danger: #ffabbe;
+  --font-display: Fredoka, "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --radius: 1.25rem;
+  --radius-lg: clamp(1.5rem, 3vw, 2.75rem);
+  --section-gap: clamp(4.25rem, 8vw, 8rem);
+  --gutter: clamp(1.25rem, 4.7vw, 5.5rem);
+  --header-h: 5rem;
+}
+
+[data-accent="pink"] { --accent: var(--pink); }
+[data-accent="yellow"] { --accent: var(--yellow); }
+[data-accent="aqua"] { --accent: var(--aqua); }
+[data-accent="orange"] { --accent: var(--orange); }
+[data-accent="violet"] { --accent: var(--violet); }
+[data-accent="lime"] { --accent: var(--lime); }
+[data-accent="coral"] { --accent: var(--coral); }
