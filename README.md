@@ -9,6 +9,8 @@ http://localhost:8765
 
 Candy Graphics uses Fredoka for display headlines and Plus Jakarta Sans for body copy. Both are Google Fonts served locally. The site is built with HTML, CSS and JavaScript modules. GSAP and ScrollTrigger 3.12.5 and Lenis 1.1.20 are vendored for static hosting.
 
+Compatible desktops load Three.js 0.170.0 and a Draco-compressed wrapped candy after the page loads. The renderer pauses when the hero leaves the viewport. The original WebP remains in the layout on all devices.
+
 ## Service accents
 
 | Color | Hex | Service |

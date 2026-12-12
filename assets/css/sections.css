@@ -66,6 +66,10 @@
 }
 .hero__visual::after { inset: 15% 6%; transform: rotate(37deg); border-color: #75e8e03d; }
 .hero__img { width: 98%; filter: drop-shadow(0 1.2rem 1.5rem #050d2399); }
+.hero__model { position: absolute; inset: auto auto 0 24%; width: 44%; height: 36%; pointer-events: none; }
+.hero__model canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .65rem .5rem #050d2390); }
+.hero__word { display: inline-block; vertical-align: top; clip-path: inset(-.12em -.045em -.19em); white-space: nowrap; }
+.hero__letter { display: inline-block; }
 .float-card {
   position: absolute;
   z-index: 2;

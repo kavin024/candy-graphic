@@ -27,6 +27,13 @@ html { scrollbar-gutter: stable; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero__img { transition: translate .55s var(--ease); }
+  .hero__visual:not(:has(canvas)) .hero__img { animation: hero-float 7s ease-in-out infinite; }
+  .hero__visual:has(canvas) .float-card { animation: chip-bob 9s ease-in-out infinite; }
+  .hero__visual:has(canvas) .float-card--2 { animation-delay: 3s; }
+  .hero__visual:has(canvas) .float-card--3 { animation-delay: 6s; }
+  @keyframes hero-float { 50% { transform: translateY(-.45rem); } }
+  @keyframes chip-bob { 18% { transform: translateY(-.36rem); } 36% { transform: none; } }
   .reveal.is-entering { animation: enter .75s var(--ease) both; }
   .reveal[data-delay="1"] { animation-delay: .08s; }
   .reveal[data-delay="2"] { animation-delay: .16s; }

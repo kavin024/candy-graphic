@@ -1,4 +1,5 @@
 import { initForms } from "./forms.js";
+import { initMagnetism } from "./cursor.js";
 import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
 
@@ -67,4 +68,86 @@ initTabs();
 initForms({ signal });
 document.getElementById("year").textContent = new Date().getFullYear();
 await showPreloader(reduceMotion);
-if (!signal.aborted) initScroll({ reduceMotion, signal });
+if (!signal.aborted) {
+  const motion = initScroll({ reduceMotion, signal });
+  initMagnetism({ ...motion, reduceMotion, signal });
+  if (!reduceMotion) enhanceHero(motion.gsap);
+}
+
+function enhanceHero(gsap) {
+  const large = matchMedia("(min-width: 1024px)").matches;
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  const title = document.querySelector(".hero__title");
+
+  if (gsap && large && finePointer && !scrollY && !location.hash) {
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    title.setAttribute("aria-label", title.innerText.replace(/\s+/g, " ").trim());
+
+    for (const node of textNodes) {
+      const fragment = document.createDocumentFragment();
+      for (const word of node.textContent.split(/(\s+)/)) {
+        if (!word.trim()) {
+          fragment.append(word);
+          continue;
+        }
+        const mask = document.createElement("span");
+        mask.className = "hero__word";
+        for (const character of word) {
+          const letter = document.createElement("span");
+          letter.className = "hero__letter";
+          letter.textContent = character;
+          mask.append(letter);
+        }
+        fragment.append(mask);
+      }
+      node.replaceWith(fragment);
+    }
+    const intro = gsap.from(".hero__letter", { yPercent: 115, opacity: 0, duration: .74, stagger: .009, ease: "power3.out", clearProps: "transform,opacity" });
+    signal.addEventListener("abort", () => intro.kill(), { once: true });
+  }
+
+  if (large && canAttemptWebGL()) {
+    const load = () => {
+      const start = () => {
+        if (signal.aborted || document.hidden) return;
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("webgl2", { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+        if (context) import("./hero3d.js").then(({ mountHero }) => mountHero({ signal, canvas, context })).catch(() => {});
+      };
+      if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 });
+      else setTimeout(start, 100);
+    };
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true, signal });
+  }
+
+  if (!finePointer && "DeviceOrientationEvent" in window) {
+    const visual = document.querySelector(".hero__visual");
+    const tilt = ({ gamma, beta }) => {
+      if (gamma == null || beta == null) return;
+      const x = Math.max(-8, Math.min(8, gamma / 4));
+      const y = Math.max(-5, Math.min(5, (beta - 40) / 7));
+      visual.style.rotate = `${y} ${x} 0 ${Math.hypot(x, y)}deg`;
+    };
+    const enableTilt = () => window.addEventListener("deviceorientation", tilt, { passive: true, signal });
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      visual.addEventListener("pointerdown", async () => {
+        try {
+          if (await DeviceOrientationEvent.requestPermission() === "granted") enableTilt();
+        } catch {
+          // The still illustration remains visible if permission is unavailable.
+        }
+      }, { once: true, signal });
+    } else {
+      enableTilt();
+    }
+  }
+}
+
+function canAttemptWebGL() {
+  return "WebGL2RenderingContext" in window &&
+    navigator.hardwareConcurrency > 4 &&
+    !navigator.connection?.saveData;
+}
