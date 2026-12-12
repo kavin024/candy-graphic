@@ -19,7 +19,7 @@
 
   <link rel="preload" as="image" fetchpriority="high"
     imagesrcset="assets/img/hero-character-480.webp 480w, assets/img/hero-character-720.webp 720w, assets/img/hero-character.webp 1100w"
-    imagesizes="(max-width: 860px) min(90vw, 35rem), min(45vw, 46rem)" />
+    imagesizes="(min-width: 560px) and (max-width: 860px) and (orientation: landscape) 36vw, (max-width: 860px) min(74vw, 29rem), min(45vw, 46rem)" />
   <link rel="preload" href="vendor/google-fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="vendor/google-fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="vendor/bootstrap-icons@1.11.3/font/candy-icons.css" />
@@ -29,8 +29,9 @@
   <link rel="stylesheet" href="assets/css/motion.css" />
   <noscript><style>
     @media (max-width: 860px) {
+      .header { position: static; }
       .header .menu-toggle { display: none; }
-      .header .header__menu { display: flex; }
+      .header .header__menu { display: grid; }
     }
   </style></noscript>
 
@@ -66,9 +67,18 @@
         <img id="mainNavLabel" src="assets/img/logo-white.webp" alt="Candy Graphics — Digital Marketing" width="800" height="263" />
       </a>
 
-      <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
-        <i class="bi bi-list" aria-hidden="true"></i>
-      </button>
+      <div class="header__actions">
+        <a href="#contact" class="btn btn-gold consult-fab magnetic" id="consultFab" aria-label="Free consultation" hidden>
+          <span class="consult-fab__label">Free consultation</span><span class="consult-fab__short" aria-hidden="true">Consult</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="call-fab" id="callFab" target="_blank" rel="noopener" aria-label="Message Candy Graphics on WhatsApp">
+          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <div class="header__menu" id="mainNav">
           <ul class="header__links list-unstyled" id="navLinks">
@@ -95,7 +105,7 @@
 
       <div class="container">
         <div class="hero__layout split">
-          <div>
+          <div class="hero__headline">
             <p class="eyebrow reveal">
               Digital Marketing Agency · Edmonton
             </p>
@@ -103,6 +113,39 @@
               Creativity that <span class="text-gradient">attracts.</span><br />
               Marketing that <span class="text-gold">delivers.</span>
             </h1>
+          </div>
+
+          <div class="hero__visual reveal" data-delay="2">
+            <div class="hero__orb" aria-hidden="true"></div>
+            <img class="hero__img" src="assets/img/hero-character.webp"
+              srcset="assets/img/hero-character-480.webp 480w, assets/img/hero-character-720.webp 720w, assets/img/hero-character.webp 1100w"
+              sizes="(min-width: 560px) and (max-width: 860px) and (orientation: landscape) 36vw, (max-width: 860px) min(74vw, 29rem), min(45vw, 46rem)"
+              alt="3D illustration of a marketer celebrating campaign results with a megaphone and target" width="1100" height="729" fetchpriority="high" />
+            <div class="hero__model" aria-hidden="true"></div>
+
+            <div class="float-card float-card--1" aria-hidden="true">
+              <span class="float-card__icon bg-brand"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+              <div><strong>Data-driven</strong><span>Campaign growth</span></div>
+            </div>
+            <div class="float-card float-card--2" aria-hidden="true">
+              <span class="float-card__icon bg-gold"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+              <div><strong>Google &amp; Meta</strong><span>Targeted ads</span></div>
+            </div>
+            <div class="float-card float-card--3" aria-hidden="true">
+              <span class="float-card__icon bg-pink"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>
+              <div><strong>Engagement</strong><span>Scrolls into sales</span></div>
+            </div>
+
+            <div class="ring-badge" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs><path id="ringPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+                <text><textPath href="#ringPath" textLength="474" lengthAdjust="spacing">CANDY GRAPHICS • DIGITAL MARKETING • </textPath></text>
+              </svg>
+              <img src="assets/img/favicon.png" alt="" width="192" height="192" />
+            </div>
+          </div>
+
+          <div class="hero__details">
             <p class="hero__lead reveal" data-delay="2">
               Candy Graphics helps businesses grow with powerful visuals, smart marketing strategies and a strong brand identity — so your brand shines where your customers already are.
             </p>
@@ -113,42 +156,10 @@
               <a href="#services" class="btn btn-glass btn-lg magnetic">Explore services</a>
             </div>
             <ul class="hero__meta list-unstyled reveal" data-delay="4">
-              <li><strong>2025</strong><span>Founded in<br />Edmonton</span></li>
-              <li><strong>9+</strong><span>Creative &amp; marketing<br />services</span></li>
-              <li><strong>Local &amp; Global</strong><span>Businesses<br />supported</span></li>
+              <li><strong>2025</strong><span>Founded in<br /> Edmonton</span></li>
+              <li><strong>9+</strong><span>Creative &amp; marketing<br /> services</span></li>
+              <li><strong>Local &amp; Global</strong><span>Businesses<br /> supported</span></li>
             </ul>
-          </div>
-
-          <div>
-            <div class="hero__visual reveal" data-delay="2">
-              <div class="hero__orb" aria-hidden="true"></div>
-              <img class="hero__img" src="assets/img/hero-character.webp"
-                srcset="assets/img/hero-character-480.webp 480w, assets/img/hero-character-720.webp 720w, assets/img/hero-character.webp 1100w"
-                sizes="(max-width: 860px) min(90vw, 35rem), min(45vw, 46rem)"
-                alt="3D illustration of a marketer celebrating campaign results with a megaphone and target" width="1100" height="729" fetchpriority="high" />
-              <div class="hero__model" aria-hidden="true"></div>
-
-              <div class="float-card float-card--1" aria-hidden="true">
-                <span class="float-card__icon bg-brand"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
-                <div><strong>Data-driven</strong><span>Campaign growth</span></div>
-              </div>
-              <div class="float-card float-card--2" aria-hidden="true">
-                <span class="float-card__icon bg-gold"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
-                <div><strong>Google &amp; Meta</strong><span>Targeted ads</span></div>
-              </div>
-              <div class="float-card float-card--3" aria-hidden="true">
-                <span class="float-card__icon bg-pink"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>
-                <div><strong>Engagement</strong><span>Scrolls into sales</span></div>
-              </div>
-
-              <div class="ring-badge" aria-hidden="true">
-                <svg viewBox="0 0 200 200">
-                  <defs><path id="ringPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
-                  <text><textPath href="#ringPath" textLength="474" lengthAdjust="spacing">CANDY GRAPHICS • DIGITAL MARKETING • </textPath></text>
-                </svg>
-                <img src="assets/img/favicon.png" alt="" width="192" height="192" />
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -798,29 +809,14 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="container">
-        <div class="split">
-          <div>
+        <div class="split contact__layout">
+          <div class="contact__intro">
             <p class="eyebrow reveal">Contact Us</p>
             <h2 class="section-title reveal" data-delay="1">Let’s build something <span class="script">sweet</span></h2>
             <p class="reveal" data-delay="2">Whether you’re launching a new brand or scaling an existing one, Candy Graphics turns digital opportunities into measurable success.</p>
-
-            <ul class="contact__list list-unstyled reveal" data-delay="3">
-              <li>
-                <span class="contact__icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
-                <div><small>Call us</small><a href="tel:+15879362194">(587) 936-2194</a></div>
-              </li>
-              <li>
-                <span class="contact__icon"><i class="bi bi-globe2" aria-hidden="true"></i></span>
-                <div><small>Visit us</small><a href="https://candygraphics.com" target="_blank" rel="noopener">candygraphics.com</a></div>
-              </li>
-              <li>
-                <span class="contact__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-                <div><small>Based in</small><span>Edmonton, Alberta, Canada</span></div>
-              </li>
-            </ul>
           </div>
 
-          <div>
+          <div class="contact__form-panel">
             <form class="contact__form reveal" id="contactForm" data-delay="2" data-endpoint="">
               <h3>Get a free consultation</h3>
               <div class="form-grid">
@@ -879,6 +875,21 @@
               <noscript><p>Call <a href="tel:+15879362194">(587) 936-2194</a> to arrange a free consultation.</p></noscript>
             </form>
           </div>
+
+          <ul class="contact__list list-unstyled reveal" data-delay="3">
+            <li>
+              <span class="contact__icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+              <div><small>Call us</small><a href="tel:+15879362194">(587) 936-2194</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><i class="bi bi-globe2" aria-hidden="true"></i></span>
+              <div><small>Visit us</small><a href="https://candygraphics.com" target="_blank" rel="noopener">candygraphics.com</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <div><small>Based in</small><span>Edmonton, Alberta, Canada</span></div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -929,10 +940,6 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="call-fab" id="callFab" target="_blank" rel="noopener" aria-label="Message Candy Graphics on WhatsApp">
-    <i class="bi bi-whatsapp" aria-hidden="true"></i>
-  </a>
-  <a href="#contact" class="btn btn-gold consult-fab magnetic" id="consultFab" hidden>Free consultation <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   <div class="site-cursor" aria-hidden="true" hidden></div>
 
   <script type="application/ld+json">

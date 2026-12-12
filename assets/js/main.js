@@ -15,21 +15,38 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function initMenu() {
   const header = document.getElementById("header");
   const button = header.querySelector(".menu-toggle");
-  const menu = document.getElementById("mainNav");
+  const isOpen = () => button.getAttribute("aria-expanded") === "true";
+  header.dataset.menuReady = "";
 
   const setOpen = (open, restoreFocus = false) => {
+    header.toggleAttribute("data-menu-open", open);
     button.setAttribute("aria-expanded", open);
     button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (restoreFocus) button.focus();
   };
 
-  button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"), { signal });
-  menu.addEventListener("click", (event) => {
+  button.addEventListener("click", () => setOpen(!isOpen()), { signal });
+  header.addEventListener("click", (event) => {
     const link = event.target.closest("a");
-    if (link && button.getAttribute("aria-expanded") === "true") setOpen(false);
+    if (!link || !isOpen()) return;
+    setOpen(false);
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !link.hash) return;
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+  }, { signal });
+  document.addEventListener("click", (event) => {
+    if (!isOpen() || (event.target !== header && header.contains(event.target))) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen(false, true);
+  }, { capture: true, signal });
+  document.addEventListener("focusin", (event) => {
+    if (isOpen() && !header.contains(event.target)) setOpen(false);
   }, { signal });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") setOpen(false, true);
+    if (event.key === "Escape" && isOpen()) setOpen(false, true);
   }, { signal });
   matchMedia("(max-width: 860px)").addEventListener("change", () => setOpen(false), { signal });
 }
