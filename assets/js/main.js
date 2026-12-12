@@ -5,6 +5,7 @@ import { showPreloader } from "./preloader.js";
 import { initScroll } from "./scroll.js";
 import { initExpertise } from "./morph.js";
 import { initProcess } from "./process.js";
+import { initProduction, initPrintAndProof } from "./production.js";
 
 const controller = new AbortController();
 const { signal } = controller;
@@ -47,6 +48,8 @@ if (!signal.aborted) {
   initMarquee({ ...motion, reduceMotion, signal });
   initExpertise({ ...motion, reduceMotion, signal });
   initProcess({ ...motion, reduceMotion, signal });
+  initProduction({ ...motion, reduceMotion, signal });
+  initPrintAndProof({ ...motion, reduceMotion, signal });
   if (!reduceMotion) enhanceHero(motion.gsap);
 }
 
