@@ -1,8 +1,12 @@
-# Candy Graphics — Creativity that attracts. Marketing that delivers.
+# Candy Graphics — The Flavour Issue
 
-A single-page, fully animated marketing site for **Candy Graphics**, an Edmonton digital marketing & print agency. The page is a premium navy "eye-candy" experience: a big Three.js wrapped candy hides the brand logo in the hero, then unwraps, reveals the logo and docks it into the header — purely from scroll progress, reversing when you scroll back up. Every service, Expertise panel and interaction carries its own piece of 3D or motion.
+A single-page, animation-rich marketing site for **Candy Graphics**, an Edmonton digital marketing & print agency. The page is built as a warm, editorial candy-packaging world: a fixed, click-to-open introduction wraps the real Candy Graphics logo inside a physical 3D candy, opens the wrapper to reveal it, then hands the opened candy to the hero, where it stays as a live Three.js object.
 
-No build step, no framework, and **no runtime network requests** — Three.js subset, fonts, GSAP, ScrollTrigger, Lenis, icons, images and the `.glb` are all vendored locally.
+No build step, no framework, **no runtime network requests** — Three.js, GSAP, fonts, icons, images and the motion study are all vendored or generated locally. Open `index.html` through any static server.
+
+> **Design + motion rationale:** [`docs/creative-direction.md`](docs/creative-direction.md)  
+> **Technical summary:** [`docs/implementation.md`](docs/implementation.md)  
+> **QA report:** [`docs/qa-report.md`](docs/qa-report.md)
 
 ## Run
 
@@ -11,149 +15,170 @@ python -m http.server 9317 --bind 127.0.0.1
 # open http://127.0.0.1:9317/
 ```
 
-Serve over HTTP (not `file://`) so the ES modules, fonts and `.glb` load normally. Any static server works; port 9317 is the documented default.
+Serve over HTTP, not `file://` — the page uses ES modules and `fetch()`-free dynamic imports, which browsers block on the `file:` scheme. Any static server works; port 9317 is the documented default.
+
+## The signature moment — opening the candy
+
+On first load the introduction is a full-screen dialog (`#intro`, `role="dialog"`, `aria-modal="true"`). A procedurally built Three.js candy — pleated foil wrapper, twisted tails, ribbon and sprinkle confetti, with the **actual `assets/img/logo.webp` mapped as a texture on the candy's core** — floats in the stage. The logo is physically occluded by the foil shells; it is not a DOM overlay that fades in.
+
+| Stage | What happens |
+| --- | --- |
+| **Sealed** | The page behind is `inert`, scroll is locked, focus sits on **Open the candy** (`#introOpen`), and the stage status "Ready. Open the candy to reveal the Candy Graphics logo." is announced through `#introStatus`. |
+| **Open** | Click/tap **Open the candy**, click the stage, press `Enter`/`Space`, scroll the wheel, or swipe. The wrapper twists, peels open and the camera pushes in (≈2 s, GSAP timeline). The real logo is revealed on the core. Intro decor, copy and the Skip button fade away as the stage becomes the only focus. |
+| **Hold + reveal** | The opened candy holds briefly; a cream split-curtain (`intro__veil`) opens and the intro layer fades. |
+| **Handoff** | The Three.js canvas is reparented into `#heroStage` (`#heroCanvas`) and its bounds are tweened to the hero stage rect, so the opened candy you just unwrapped is the same object now sitting in the hero, switching to its idle pose. Focus moves to `<main>`, the page becomes interactive and scroll unlocks. |
+| **Hero idle** | `candy-scene.js` keeps the opened candy gently floating with pointer-driven camera parallax. The canvas pauses offscreen, disposes its WebGL context after leaving the viewport, and is recreated on return. |
+
+**Escape hatches (always available):**
+
+- **Skip intro** button (`#introSkip`) and the `Esc` key — during loading, sealed, opening or holding. Skipping in the sealed state snaps the candy open and fast-hands it to the hero; skipping during loading aborts the scene and shows the hero immediately.
+- **Unwrap again** buttons (`[data-replay-intro]`) in the header, the hero and the footer re-open the intro (the hero scene is disposed first to keep one WebGL context). They are hidden whenever the 3D intro cannot run.
+- **Bypasses:** `?skipintro`, `?intro=0`, any deep link with a hash other than `#` / `#top` / `#main` (for example `/#services`), a reduced-motion preference, or a browser without WebGL start directly in the hero and scroll to the target.
+- **Fallback:** if WebGL is unavailable or context creation fails, the intro never blocks the page. The hero shows the static opened-candy illustration `assets/img/candy-open.svg` (with the real logo embedded inside) and all content works normally.
+- **Loading timeout:** if the intro scene has not become ready within 10 s it is bypassed with a console note; nothing is permanently hidden.
+
+Forcing the intro while already open or while another replay is running is ignored, and every async step is guarded by a token so a skip can never be overwritten by a late promise.
 
 ## Page flow
 
 | # | Section | What happens |
 | --- | --- | --- |
-| — | **Header** (`#header`) | Fixed bar. Over the hero the brand is hidden while the 3D logo is still wrapped; the floating `#flightLogo` is the only wordmark until it docks (`.is-logo-settled`), which is also when the bar background/blur switches on. Inline nav above 1120 px; a drawer menu with `inert` background, focus trap, Escape-to-close and Lenis lock at ≤1120 px. |
-| 00 | **Hero** (`#top`) | Sealed Three.js candy wrapper (GLB + procedural twin) with orbiting sprinkles, halo rings and pointer camera drift. Scroll scrubs the whole beat: wrapper peels open → official logo fades in inside → wrapper dissolves → logo flies and docks into the header. The headline *“Creativity that attracts. Marketing that delivers.”* types in line by line with a blinking caret; lead, buttons and meta follow. See **Hero scroll choreography** below. |
-| — | **Marquee** (`#marquee`) | Two counter-running, clipped service ribbons — “Website Design ✦ SEO ✦ …” and a ghost row of capabilities — with spinning 3D sprinkles between the items. |
-| 01 | **Story** (`#about`) | “Wrapped → Unwrapped → Tasted”: the stage candy opens and the label swaps phase as each of the three pillars crosses the scroll line; the active pillar scales in with its accent. Includes the creative desk illustration and founding story. |
-| 02 | **Services** (`#services`) | Eight cards — Web, SEO, Social, Branding, Graphic Design, Video Editing, Ads, Printing — each with its own live Three.js icon (`icons3d.js`). Hover pops the icon, tilts the card with the pointer (`--rx`/`--ry`) and lights the accent glow; icons fall back to icon-font glyphs if WebGL is unavailable. |
-| 03 | **Expertise** (`#expertise`) | Seven panels (`#panel-web` … `#panel-ads`) fade up in sequence, each with a lazily-mounted Three.js icon orb and an accent aura. A sticky quick-jump rail (`#expertiseRail`, 7 anchor pills, `aria-current` on the active one) follows the scroll position; clicking a pill jumps to the panel with the rail offset accounted for. ≤980 px the rail becomes a horizontal scroll strip that auto-centres the active pill. |
-| 04 | **Why Us** (`#why`) | Four comparison cards (`del → strong`) whose strike-through animates on reveal, a four-step process track, and a small floating 3D gift box (`.gift3d`) with idle float and scroll drift. |
-| 05 | **Video Production** (`#production`) | Bento grid: a feature card with a 3D play button (ring, orbit, disc, play/pause glyphs; `aria-pressed` reel toggle switches the card to `.is-playing` with a live equaliser bar) plus four lighter bento cards with animated orb art. |
-| 06 | **Printing** (`#printing`) | 15 print-product chips, and a scroll-triggered stage (`.is-live`): print layers slide in like sheets leaving a press, the delivery box opens its lid and the doorstep badge pops. |
-| 07 | **Proof** (`#proof`) | “Candy Graphics in numbers”: count-ups land on **2025** (founded), **9+** (services) and the **Local & Global** wordmark, followed by two counter-running industry strips. |
-| 08 | **FAQ** (`#faq`) | Six-question accordion, one open at a time, first open by default. The arrow sits in a 3D coin that rotates on open; buttons lift on hover; collapsed panels are `inert`. |
-| — | **CTA** | “Ready to make your brand unforgettable?” over 26 JS-generated rising sprinkles, with a pulsing candy-pink call button. |
-| 09 | **Contact** (`#contact`) | Left: phone, website, Edmonton location, WhatsApp card. Right: validated `#contactForm` with 3D-badge field icons, inline errors, a glowing candy-pink submit, a 28-piece confetti burst on success and the `#formStatus` live region. |
-| — | **Footer** | Logo, nav columns, contact column, dynamic year (`#year`) and a **Back to top** control with a 3D arrow coin. |
+| — | **Header** (`#siteHeader`) | Vanilla bar that gains a solid background and shadow after scrolling. Inline nav on desktop, replay-intro button, phone link, **Free consultation** CTA. At ≤1120 px the nav becomes a drawer (`#menuToggle`): `aria-expanded`, scrim, `inert` background, scroll lock, focus trap, `Esc` closes and returns focus, tapping a link closes it. |
+| 00 | **Hero** (`#top`) | *“Creativity that attracts. Marketing that delivers.”* over the opened-candy stage, a skewed marquee strip, three verified facts (2025 / 9+ services / Local & Global) and a replay link. Without WebGL it shows the static candy illustration. |
+| 01 | **About** (`#about`) | The story on strawberry: “Helping brands grow, connect & stand out.”, the brand promise card and three pillars — Wrapped → Unwrapped → Tasted. |
+| 02 | **Services — The Flavour Index** (`#services`) | Eight ARIA tabs (`web, seo, social, brand, design, video, ads, print`) with roving arrow-key focus. Each tab has a matching accent, a CSS/DOM animated stage scene, a description panel and a checklist. `#panel-…` legacy hashes select the matching service. |
+| 03 | **Why Us** (`#why`) | Four “shift” cards — Visible, Targeted, Measurable, Fast & reliable — each with its own CSS before/after micro-story (search result, social posts, analytics chart, quick-turnaround list) and the verified value proposition copy. |
+| 04 | **Process** (`#process`) | Discover → Strategize → Create → Optimize. A sticky art board follows the step nearest the reading line, driven by scroll geometry (so clicks, jumps and resizes all land correctly). |
+| 05 | **Video Production** (`#production`) | An original 8-second **motion study** in a native `<video controls preload="none" poster>` labelled *“Original motion study · not client footage”*, with a play overlay, plus the five verified service lines. |
+| 06 | **Printing — The Print Studio** (`#printing`) | Four print groups as tabs (Paper & promo, Folded & cards, Brand & signage, Labels & packaging) totalling 15 products. Each group swaps a CSS prop scene, caption and highlighted group in the dark product index. |
+| 07 | **Proof** (`#proof`) | “Candy Graphics in numbers.” with the verified 2025 / 9+ / Local & Global facts and a counter-running industry ticker — no invented clients, logos or testimonials. |
+| 08 | **FAQ** (`#faq`) | Six-question accordion, one open at a time, first open by default. Buttons use `aria-expanded`/`aria-controls`; collapsed answers are `inert`; the icon becomes a minus on the yellow coin. |
+| — | **Final CTA** (`#cta`) | *“Let’s make something unforgettable.”* over a lemon field, ribbon and confetti strip; buttons jump to the form and the phone number. |
+| 09 | **Contact** (`#contact`) | Verified details only: call `(587) 936-2194`, website `candygraphics.com`, Edmonton, Alberta, Canada, WhatsApp. The form validates inline and hands off to WhatsApp or a configured endpoint. |
+| — | **Footer** (`#siteFooter`) | Logo, Services / Company / Get in touch columns, dynamic year (`#year`), replay link and contact details. |
 
-## Hero scroll choreography
+### Flavour Index accents
 
-The hero is a 320 vh scroll runway on desktop (180 vh at ≤980 px, 170 vh at ≤620 px) with a `position: sticky` stage. `scroll-reveal.js` maps the hero's progress `p` (0→1) directly to state, so every scroll position is reversible and never depends on a click:
-
-| Progress | What you see |
-| --- | --- |
-| `p = 0` | Sealed wrapper, halo + orbiting sprinkles, “Sealed with strategy · scroll to unwrap” pill, scroll cue, transparent header. |
-| `0.02 → 0.60` | `open = smoothstep(0.02, 0.6, p)` drives `candy.setOpen()`: shells swing apart, tails/pinch rings/bow pull away; the logo fades in at the wrapper's centre (`is-open` at `open > 0.26`); header brand stays hidden while the logo is in flight. |
-| `0.56 → 0.60` | Wrapper parts shrink and spin out (`open 0.62 → 0.98`); canvas fades to 0 (`0.86 → 0.995`); `is-unwrapped` at `open > 0.985`; logo-only hold. |
-| `0.68 → 0.96` | `easeInOutCubic` flight: logo arcs from centre stage to the header brand's measured position, shrinking to the brand width. |
-| `0.985+` | Flight settles → `.is-logo-settled` on the header: brand fades in, the header bar and blur appear and the flight logo hides. Scrolling back up runs the same states in reverse. |
-
-Below 980 px the hero layout switches to a two-row flow band (copy, then the 3D candy band); the flight logo is hidden there and the header brand handles the docked state.
+| Service | Tab/panel id | Accent token | Accent hex |
+| --- | --- | --- | --- |
+| Website Design | `panel-web` / `service-web` | blueberry | `#2342e8` |
+| Search Engine Optimization | `panel-seo` / `service-seo` | tangerine | `#ff6b2c` |
+| Social Media Marketing | `panel-social` / `service-social` | strawberry | `#ff4f87` |
+| Branding | `panel-brand` / `service-brand` | grape | `#7b57f6` |
+| Graphic Design | `panel-design` / `service-design` | lemon | `#ffd84a` |
+| Video Editing | `panel-video` / `service-video` | cocoa | `#24151d` |
+| Google, YouTube & Meta Ads | `panel-ads` / `service-ads` | mint | `#72e4c1` |
+| Printing Services | `panel-print` / `service-print` | aqua | `#5edde0` |
 
 ## Motion contract & fallbacks
 
-Libraries (local): GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.20 (fed by GSAP's ticker), Three.js 0.170.0 (named-export subset) and a Bootstrap Icons subset.
+Libraries (local, `vendor/`): **Three.js 0.170.0** (ES module build) for the one hero/intro WebGL scene; **GSAP 3.12.5** + **ScrollTrigger** for the intro timeline, scroll progress and staggered reveals. There is **no Lenis / smooth-scroll hijacking** and no other animation library: every section scene is CSS/DOM. Icons are a self-hosted subset of Bootstrap Icons (`candy-icons.woff2`). Fonts are self-hosted **Bricolage Grotesque** (display) and **Plus Jakarta Sans** (body).
 
-The page is designed to stay complete in four modes:
+The page is designed to stay complete in every mode:
 
 | Mode | Trigger | Result |
 | --- | --- | --- |
-| **Motion** | Default | `html.is-motion-ready` once init completes; Lenis smooth scroll, GSAP scrub/reveals, Three.js hero and icons. |
-| **Reduced motion** | `prefers-reduced-motion: reduce` | `html.is-reduced`. No Lenis/GSAP init, no WebGL: hero collapses to one viewport with the static official wordmark, headline/reveals/panels/FAQ are fully visible, printing stage is shown, marquees and sprinkles stop. Shared scroll UI (header bar, progress bar, active nav, story phase, Expertise accent + rail) still tracks native scroll; rail links use native anchor jumps with `scroll-margin-top` clearing the sticky rail. Simple CSS fades only. |
-| **No libraries** | GSAP/ScrollTrigger/Lenis fail to load | `html.no-motion`, same static layout and native scroll UI as reduced motion. |
-| **No JS** | JavaScript off | No `.js` class: the `html:not(.js)` rules reveal everything, show the static hero wordmark, keep FAQ answers open, hide scrub-only chrome and the dead menu toggle. |
-| **GLB missing** | `candy-wrapper.glb` fails or is invalid | `#heroVisual[data-candy-source="procedural"]`; the procedural wrapper from `candy.js` carries the identical choreography. |
+| **Motion** | Default, WebGL + GSAP available | `html.js.ui-ready.motion-ready`. Intro plays, hero 3D lives, reveal pre-states animate in, CSS scenes and tickers run. |
+| **Reduced motion** | `prefers-reduced-motion: reduce` | Intro and hero WebGL are bypassed; `motion-ready` is never added, so nothing is hidden waiting to reveal. All CSS animations/transitions collapse to one frame, marquees stop, FAQ and tabs still work. Replay buttons stay hidden. The page updates live if the preference changes. |
+| **GSAP unavailable** | `gsap.min.js` fails to load | Intro still works with WAAPI/promise fallbacks (`playOpen()` snaps, handoff completes); reveals are not hidden; tabs, drawer, FAQ, printing and the form all continue in vanilla JS. |
+| **WebGL unavailable / blocked** | No context or context lost | Intro is bypassed; hero shows `assets/img/candy-open.svg`; replay controls are hidden; all sections behave normally. |
+| **Slow scene** | Intro not ready in 10 s | Intro is bypassed with a console note and the hero starts its own scene directly (or shows the static fallback if that also fails). |
+| **No JavaScript** | JS disabled | `html` has no `.js` class: content is fully visible (all eight service panels, all print groups, all FAQ answers), replay buttons and intro are hidden, the static hero illustration shows. |
+| **Deep link / bypass** | `?skipintro`, `?intro=0`, hashed URL | Intro is skipped; the hero scene starts directly; deep-link hash is scrolled into view after fonts/layout settle. |
 
-If motion init throws, the `.catch` handler removes `is-motion-ready`, adds `no-motion`, reveals all reveal/panel/card elements, marks the printing stage live and keeps the lightweight scroll UI running.
-
-## 3D assets
-
-- `assets/3d/candy-wrapper.glb` (260 KB, 7 named parts, vertex colours, clearcoat PBR) is the hero wrapper; `assets/js/candy.js` builds an identical procedural wrapper that is shown on the first frame and stays if the GLB is absent or invalid. The GLB request is kicked off at the start of `createCandyScene` before shader compilation, cached for the page lifetime, and swaps in whenever it arrives — no timeout race.
-- `assets/js/icons3d.js` builds all 8 service icons and 7 Expertise panel icons procedurally from boxes, cylinders, spheres, tori and extruded prisms with shared cached materials. Panel icons are mounted lazily near the viewport and disposed as they leave, so only a handful of WebGL contexts exist at once.
-- Total `assets/3d/` is ~0.26 MB; all 3D is procedural or one small GLB — well under the ~1.5 MB budget.
-- `tools/build-candy-glb.mjs` regenerates the GLB from `candy.js` (dev-only; needs Node + puppeteer-core + Chrome). See `assets/3d/README.md` for the GLB contract, loader flow and replacement notes.
-
-## Design system
-
-- **Surfaces:** navy base `#071330`, deep `#040b1e`, soft `#0b1b40`, cards `#0e1d40` / `#142650`; ink `#fff0f8`, body `#d6def2`, muted `#9fafd1`.
-- **Candy accents:** pink `#ff78b0`, yellow `#ffe074`, aqua `#75e8e0`, orange `#ffb172`, violet `#c1a9ff`, lime `#c8eb85`, coral `#ff998e`. Set per element with `data-accent="pink|yellow|aqua|orange|violet|lime|coral"`; `--accent` resolves in `assets/css/tokens.css`.
-- **Type (local, `vendor/google-fonts/`):** Fredoka (variable 300–700) for display, Plus Jakarta Sans for body.
-- **Motion tokens:** `--ease` (`cubic-bezier(.22,1,.36,1)`), `--ease-spring`, `--ease-soft`, plus shared colour/radius/spacing/header variables in `tokens.css`.
-- **Brand art:** only the official logo files are used — `logo-white.webp` on navy, `logo.webp` for social/OG and `favicon.png`. The logo is never redrawn or recoloured.
-
-## Accessibility
-
-- Skip link, semantic landmarks, one `h1`, ordered headings, labelled sections; the decorative marquee is `aria-hidden`.
-- Menu button carries `aria-expanded`/`aria-controls`; the drawer moves focus to the first link, traps Tab, closes on Escape returning focus to the toggle, applies `inert` to `#main`, footer, skip link and flight logo, and locks Lenis.
-- Expertise rail is an honest `<nav>` of anchor links (not fake tabs): `aria-current="true"` marks the active pill, links jump to real panel ids, and Arrow keys / Home / End move focus between pills; Enter activates natively.
-- FAQ buttons use `aria-expanded` + `aria-controls`; collapsed panels are `inert` so hidden content is never focusable.
-- Reel toggle uses `aria-pressed` and swaps its label between “Play / Pause brand reel preview”.
-- Form: every field labelled, errors linked with `aria-describedby`, invalid fields get `aria-invalid="true"`, error class + inline message, and `#formStatus` is a `role="status"` live region.
-- Visible `:focus-visible` rings throughout; reduced-motion behaviour described above.
+Reveal pre-states live behind `.motion-ready`, and inactive panels/props behind `ui-ready`, so with scripts broken the page never hides content.
 
 ## Contact form
 
-`#contactForm` ships with `data-endpoint=""`.
+`#contactForm` ships with `data-endpoint=""` and `novalidate`.
 
-- **No endpoint (default):** after validation the script opens WhatsApp (`https://wa.me/15879362194`) with the greeting, name, optional phone, email, service and message pre-filled, shows the success alert with direct WhatsApp / phone fallbacks, fires the confetti burst and resets the form.
-- **With an endpoint:** set e.g. `data-endpoint="https://your-domain.example/api/contact"`. The form `POST`s JSON and treats any 2xx as success; anything else shows an error alert. The button disables, gets `aria-busy` and reads “Sending…” while in flight.
+- **No endpoint (default):** validates, opens WhatsApp (`https://wa.me/15879362194?text=…`) with the greeting, name, optional phone, email, service and message pre-filled, shows a success alert with a direct WhatsApp link / SMS / phone fallback, fires a small confetti burst (skipped under reduced motion) and resets the form. If the browser blocks the popup, the alert contains a manual WhatsApp link instead.
+- **With an endpoint:** set e.g. `data-endpoint="https://your-domain.example/api/contact"` `. The form `POST`s JSON with `Content-Type: application/json`; any 2xx is success, anything else shows an error alert with WhatsApp/phone fallbacks. While in flight the button is disabled, `aria-busy="true"` and reads “Sending…”.
 
 ```json
 {
   "name": "Alex Morgan",
-  "phone": "780-555-0134",
-  "email": "alex@example.com",
-  "service": "Search Engine Optimization",
+  "phone": "(587) 555-0123",
+  "email": "alex@yourbrand.com",
+  "service": "Website Design",
   "message": "We need a new website and a brand refresh before launch."
 }
 ```
 
-Validation: name ≥ 2 characters; phone optional but ≥ 7 digits when given; valid email; service selected; message ≥ 10 characters.
+Validation: name ≥ 2 characters; phone optional but ≥ 7 digits when provided; valid email; service selected; message ≥ 10 characters. Errors add `.is-invalid` to the `.field`, `aria-invalid="true"` to the control and update the inline `.invalid-feedback`; `#formStatus` is a live region, focus moves to the first invalid field.
+
+## Motion study
+
+`assets/video/motion-study.mp4` is an **original, silent, 8.0 s, 1280×720, 24 fps H.264** piece (≈720 KB, `+faststart`, no audio track) with poster `assets/video/motion-study-poster.webp`. It is labelled in the UI as *“Original motion study · not client footage”*; no client footage, stock, or licensed music exists in the repo.
+
+Scenes: **A** “Ideas, unwrapped.” (candy reveal + marquee) → **B** “Pick a flavour.” (four flavour chapter cards) → **C** “Make it memorable.” (video slate with timeline and play head) → **D** the Candy Graphics end card.
+
+Regenerate (needs Python 3 with Pillow, FFmpeg on PATH, and the Windows font `bahnschrift.ttf`):
+
+```powershell
+python tools/make-motion-study.py
+```
 
 ## File map
 
 ```text
-index.html                    Full page: SEO/OG meta, JSON-LD (ProfessionalService + FAQPage),
-                              header, hero, marquee, story, services, expertise + rail + 7 panels,
-                              why, production bento, printing, proof, FAQ, CTA, contact, footer
-assets/css/tokens.css         @font-face, palette, accents, fonts, radii, spacing, eases, [data-accent]
-assets/css/base.css           Reset, type helpers, buttons, header/drawer, scroll progress, skip link
-assets/css/sections.css       Section layout, illustrations, states and responsive rules
-assets/css/motion.css         Motion-only hidden/scrub states, keyframes, reduced-motion guards
-assets/js/scroll-reveal.js    Orchestration: Lenis + ScrollTrigger, hero scrub, reveals, menu, rail,
-                              FAQ, form, count-ups, CTA sprinkles, shared scroll UI, mode fallbacks
-assets/js/candy3d.js          Hero Three.js scene (GLB loader + procedural swap, open choreography)
-assets/js/candy.js            Procedural wrapper geometry shared by the hero fallback and GLB builder
-assets/js/icons3d.js          Procedural Three.js icons for 8 service cards + 7 Expertise panels
-assets/3d/candy-wrapper.glb   Hero wrapper model (7 parts, 260 KB) + assets/3d/README.md
-assets/img/                   logo.webp, logo-white.webp, favicon.png, creative-desk.webp,
-                              hero-character.webp, printing.webp
-tools/build-candy-glb.mjs     Dev-only GLB exporter (not needed to run the site)
-vendor/                       three@0.170.0 (subset + GLTFLoader + draco), gsap@3.12.5 (+ ScrollTrigger),
-                              lenis@1.1.20, bootstrap-icons subset, google-fonts (woff2 + licences)
-archive/                      v1-dark-navy-site.zip and v2-paper-pop-site.zip backups
+index.html                      Full page: SEO/OG meta, JSON-LD (ProfessionalService),
+                                intro dialog, header, all sections, form, footer
+assets/css/tokens.css           @font-face, palette, flavour accents, type & motion tokens
+assets/css/base.css             Reset, shared UI, buttons, header/drawer, intro overlay, footer shell
+assets/css/sections.css         Section layouts, scenes, props, states and responsive rules
+assets/css/motion.css           Keyframes, reveal pre-states, scene/process/print/ticker motion, reduced-motion guards
+assets/js/intro.js              Intro arm/open/skip/reveal/handoff, veil, focus trap, hero scene lifecycle + replay
+assets/js/candy-scene.js        Procedural Three.js candy: foil texture, logo core, tails, ribbon, confetti, timeline API
+assets/js/interactions.js       Header, scroll progress, reveals, drawer, Flavour Index tabs, process sync, video overlay,
+                                Print Studio tabs, FAQ accordion, hash routing, helper hooks, form init
+assets/js/contact-form.js       Validation, endpoint POST / WhatsApp handoff, status alerts, confetti
+assets/img/logo.webp            Official Candy Graphics logo (texture on the 3D core; unchanged)
+assets/img/logo-white.webp      Official reverse logo for the dark footer (unchanged)
+assets/img/favicon.png          Favicon
+assets/img/creative-desk.webp   About-section illustration
+assets/img/candy-open.svg       Static opened-candy hero fallback (logo embedded, used without WebGL / JS)
+assets/video/                   motion-study.mp4 + motion-study-poster.webp
+vendor/three@0.170.0/           three.module.min.js + LICENSE
+vendor/gsap@3.12.5/             gsap.min.js + ScrollTrigger.min.js
+vendor/bootstrap-icons@1.11.3/  candy-icons.css + candy-icons.woff2 + LICENSE (self-hosted subset)
+vendor/google-fonts/            bricolage-latin.woff2, Plus Jakarta Sans variable latin, OFL licences
+tools/make-motion-study.py      Reproducible generator for the motion study + poster
+docs/                           creative-direction.md, implementation.md, qa-report.md
+archive/                        v1-dark-navy-site.zip, v2-paper-pop-site.zip (earlier design backups)
 ```
 
-Footprint: `assets/` ≈ 0.77 MB (0.26 MB of it the GLB), `vendor/` ≈ 1.66 MB (of which Three.js subset 0.57 MB and fonts/icons ≈ 0.18 MB), `index.html` ≈ 78 KB.
+Footprint: `index.html` ≈ 80 KB, `assets/` ≈ 1.2 MB (≈ 0.76 MB of that the motion study), `vendor/` ≈ 0.96 MB (≈ 0.68 MB Three.js, ≈ 0.11 MB GSAP, ≈ 0.15 MB fonts). The initial view loads the HTML, four CSS files, two fonts, the icon font, GSAP + ScrollTrigger, two ES modules, Three.js and `logo.webp`; everything below the fold — the desk illustration, the video and the poster — is lazy/`preload="none"`.
+
+## Accessibility
+
+- Skip link, semantic landmarks (`header`, `nav`, `main`, `footer`, labelled sections), one `h1`, ordered headings, `lang="en"`, descriptive title and meta description.
+- Intro: `role="dialog"`, `aria-modal="true"`, labelled/described, page made `inert`, focus trapped on Skip/Open, `Esc` skip, status announced via `#introStatus` (`role="status"`), focus handed to `main` afterwards.
+- Drawer: `aria-expanded`/`aria-controls`, `inert` background, focus trap, `Esc` + focus return, closes on link click and on resize to desktop.
+- Flavour Index and Print Studio are honest ARIA tab sets (`role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, roving `tabindex`, Arrow/Home/End keys). Panels hidden with `hidden` + `inert`-equivalent removal from tab order.
+- FAQ: `aria-expanded`/`aria-controls`, collapsed answers `inert`.
+- Form: every control labelled, errors linked with `aria-describedby`, `aria-invalid`, focus moved to first error, live status region.
+- All images have `alt` + intrinsic `width`/`height` (decorative ones `alt=""`). Video has controls and an `aria-describedby` caption.
+- `:focus-visible` rings throughout; `prefers-reduced-motion` respected; contrast checked against vanilla/cocoa/candy chapter backgrounds.
 
 ## Editing content
 
 - **Copy, links, phone/WhatsApp, FAQ, service options:** edit `index.html`.
-- **Colours, fonts, spacing, eases:** edit `:root` in `assets/css/tokens.css`; per-element accent via `data-accent`.
-- **Hero runway:** the `.hero` height in `assets/css/sections.css` (320 vh desktop / 180 vh ≤980 px / 170 vh ≤620 px) sets how many pixels the unwrap + flight take. The scrub mapping lives in `applyHeroProgress()` in `scroll-reveal.js`.
-- **Expertise panels:** keep the seven ids in order (`#panel-web`, `#panel-seo`, `#panel-social`, `#panel-brand`, `#panel-graphic`, `#panel-video`, `#panel-ads`), each with `data-key` and `data-accent` matching its `#expertiseRail` pill and the `data-icon3d` name in `icons3d.js`; footer/CTA links jump to `#panel-…`.
-- **Service cards:** each `[data-icon3d]` stage names its icon (`web`, `seo`, `social`, `brand`, `graphic`, `video`, `ads`, `print`); the icon-font `<span>` inside is the fallback.
-- **Stats:** `.stat__num[data-total]` drives the count-up; the static text already holds the final value for reduced/no-JS modes.
-- **Industry strips:** each `.logo-track` holds one `.logo-row`; the CSS marquee duplicates it visually and translates −50%, so keep the row balanced.
-- **3D model:** after editing `candy.js`, re-run `node tools/build-candy-glb.mjs` with the server running; or delete the `.glb` to ship procedural-only.
-
-## Verification
-
-Checked with headless Chrome (Puppeteer) against `http://127.0.0.1:9317/`:
-
-- **Desktop 1440×900** — 41-check functional audit: GLB hero boot, scroll scrub at 0 / 30 / 62 / 98.5 % with reverse and header gating, pointer camera drift, 8 service 3D icons with hover tilt/reset, 7 rail pills + all panel jumps (including lazy 3D icons) + keyboard + scrollspy, gift float, reel play toggle, printing sequence, stat count-ups, industry strip, FAQ inert/keyboard, CTA sprinkles/pulse, contact validation + WhatsApp + confetti, hero type-in. Zero console errors, zero failed requests.
-- **Desktop 1920×1080** — same audit at the primary target resolution, with screenshots reviewed per section.
-- **Mobile 390×844** — hero hero band (no copy/candy overlap, fits first viewport), drawer open/focus/trap/Escape/anchor-close, rail horizontal scroll + auto-centre + landing under the sticky rail, hero scrub states, zero horizontal overflow, zero console errors.
-- **Viewport matrix** — 1280×800, 1024×768, 768×1024, 390×844, 360×800: no horizontal overflow, drawer vs inline nav breakpoint (1120 px), rail one-row vs scroll strip (980 px), hero copy/visual non-overlap, boot source `glb`.
-- **Modes** — `prefers-reduced-motion` (static wordmark, fully revealed content, native scroll UI, accent sync, native rail jump under the rail, working FAQ), GSAP/Lenis blocked (`no-motion` fallback), GLB blocked (procedural wrapper runs the full scroll choreography), JavaScript disabled (static page, no overflow, all content visible).
-- **Static audit** — unique ids, alt text on images, labelled inputs, accessible names for buttons/links, valid heading order, JSON-LD parses, all local `href`/`src`/CSS `url()` resolve, no external resource requests.
+- **Palette, fonts, spacing, eases:** edit `:root` in `assets/css/tokens.css`.
+- **Flavour Index:** keep the tab ids (`panel-web … panel-print`), `data-service`, `data-accent`, `data-label` in sync with the matching scene (`data-scene`), panel (`data-panel`) and panel id (`service-…`). Scenes use the accent via `[data-accent]` on `.flavour__stage`.
+- **Print Studio:** each `.print-tab[data-print-group]` must match a `.print-prop[data-prop]`, a `.print-group[data-print-list]` and an entry in the `notes` object inside `initPrint()` in `assets/js/interactions.js` (the stage caption).
+- **Process:** the `notes` array inside `initProcess()` in `assets/js/interactions.js` supplies the sticky-board caption for each of the four `.process__step` elements; art layers use `.process-art` in order.
+- **3D candy:** `assets/js/candy-scene.js` builds everything procedurally (foil canvas texture, logo texture from `logo.webp`, geometry, GSAP timeline). Change palette there for the foil colours; the logo file itself should stay untouched.
+- **Motion study:** edit scene functions in `tools/make-motion-study.py`, re-run it, then update the poster/video references if filenames change.
 
 ## Browser support
 
-Modern evergreen browsers (Chrome, Edge, Firefox, Safari): `clamp()`, `aspect-ratio`, `:focus-visible`, `overflow: clip`, `inert`, WebGL2 with a WebGL1 fallback, ES modules with top-level dynamic `import()`, `matchMedia`. Without JavaScript or WebGL the page degrades to the complete static layout described above.
+Modern evergreen browsers (Chrome, Edge, Firefox, Safari): ES modules, dynamic `import()`, CSS `clamp()`/`aspect-ratio`/`:focus-visible`/`overflow: clip`, `inert`, WebGL 2 (the 3D piece; without it the static fallback is shown), `matchMedia`, CSS `translate`/`rotate`/`scale` properties in keyframes. Without JavaScript, WebGL, GSAP or with reduced motion the page degrades to the complete static/functional layout described above.
+
+## Known content limits (deliberately not invented)
+
+- No client showreel, client logos, testimonials, case studies or additional statistics exist in the repo; the video is an original motion study and is labelled as such, and proof uses only the verified facts (founded 2025, 9+ services, Local & Global, Edmonton).
+- No verified public email address or social profiles are published; contact is phone, WhatsApp, and the form.
+- No form backend is configured (`data-endpoint=""`); delivery defaults to a pre-filled WhatsApp handoff.
+#   c a n d y - g r a p h i c  
+ 
