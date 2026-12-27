@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Candy Graphics | Creative Digital Marketing Agency in Edmonton</title>
-  <meta name="description" content="Candy Graphics is a creative digital marketing agency in Edmonton offering website design, SEO, social media marketing, branding, graphic design, video production, Google & YouTube Ads and printing services." />
-  <meta name="theme-color" content="#071330" />
+  <meta name="description" content="Candy Graphics is a creative digital marketing agency in Edmonton offering website design, SEO, social media marketing, branding, graphic design, video production, Google &amp; YouTube Ads and printing services." />
+  <meta name="theme-color" content="#FFF3DE" />
   <link rel="canonical" href="https://candygraphics.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Candy Graphics | Creative Digital Marketing Agency" />
   <meta property="og:description" content="Creativity that attracts. Marketing that delivers. Edmonton's full-service creative digital marketing agency." />
   <meta property="og:url" content="https://candygraphics.com/" />
-  <meta property="og:image" content="assets/img/logo.webp" />
+  <meta property="og:image" content="https://candygraphics.com/assets/img/logo.webp" />
 
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="assets/img/favicon.png" />
 
-  <link rel="preload" href="vendor/google-fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="vendor/google-fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="vendor/google-fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="vendor/bootstrap-icons@1.11.3/font/candy-icons.css" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -42,171 +42,137 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-<div class="site-bg" aria-hidden="true">
-    <span class="site-bg__blob site-bg__blob--pink"></span>
-    <span class="site-bg__blob site-bg__blob--aqua"></span>
-    <span class="site-bg__blob site-bg__blob--violet"></span>
-    <span class="site-bg__grid"></span>
-  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
+  <!-- ============ INTRO / UNWRAP ============ -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introHelp" hidden>
+    <div class="intro__veil" aria-hidden="true">
+      <span class="intro__panel intro__panel--l"></span>
+      <span class="intro__panel intro__panel--r"></span>
+    </div>
+    <div class="intro__decor" aria-hidden="true">
+      <span class="intro__ring intro__ring--1"></span>
+      <span class="intro__ring intro__ring--2"></span>
+      <span class="intro__ribbon intro__ribbon--1"></span>
+      <span class="intro__ribbon intro__ribbon--2"></span>
+      <span class="intro__ribbon intro__ribbon--3"></span>
+      <span class="intro__dot intro__dot--1"></span>
+      <span class="intro__dot intro__dot--2"></span>
+      <span class="intro__dot intro__dot--3"></span>
+      <span class="intro__dot intro__dot--4"></span>
+    </div>
+
+    <div class="intro__top">
+      <p class="intro__issue"><span>The Flavour Issue</span><i aria-hidden="true"></i>Vol. 01</p>
+      <p class="intro__place">Edmonton <span aria-hidden="true">·</span> Est. 2025</p>
+      <button type="button" class="intro__skip" id="introSkip">Skip intro <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="intro__copy">
+      <p class="intro__kicker">Candy Graphics presents</p>
+      <h2 class="intro__title" id="introTitle">Big ideas come <span class="intro__swash">wrapped.</span></h2>
+      <p class="intro__help" id="introHelp">Open the candy to find the real Candy Graphics mark — then see what an unwrapped idea can do for your brand.</p>
+      <div class="intro__actions">
+        <button type="button" class="btn btn--blue btn--xl intro__open" id="introOpen">
+          <span class="intro__open-label">Open the candy</span>
+          <span class="intro__open-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+        </button>
+        <p class="intro__meta">One click. One unwrap. No long wait.</p>
+      </div>
+    </div>
+
+    <div class="intro__stage" id="introStage" role="img" aria-label="A wrapped candy waiting to be opened, with the Candy Graphics logo hidden inside.">
+      <canvas id="introCanvas" class="intro__canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <p class="intro__hint" aria-hidden="true"><span></span> Click, tap or press Enter to unwrap</p>
+    <p class="sr-only" id="introStatus" role="status" aria-live="polite"></p>
+  </div>
+
   <!-- ============ HEADER ============ -->
-  <header class="header" id="header">
-    <nav class="header__inner container" aria-label="Primary">
-      <a href="#top" class="brand header__brand" aria-label="Candy Graphics — home">
-        <img class="brand-logo" src="assets/img/logo-white.webp" alt="" width="800" height="263" decoding="async" />
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Candy Graphics — home">
+        <img class="brand__logo" src="assets/img/logo.webp" alt="" width="800" height="263" decoding="async" />
       </a>
 
-      <div class="header__menu" id="mainNav">
-        <ul class="header__links list-unstyled" id="navLinks">
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="primary-nav__list">
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#expertise" class="nav-link">Expertise</a></li>
           <li><a href="#why" class="nav-link">Why Us</a></li>
+          <li><a href="#process" class="nav-link">Process</a></li>
           <li><a href="#production" class="nav-link">Production</a></li>
           <li><a href="#printing" class="nav-link">Printing</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
-        <a href="tel:+15879362194" class="btn btn--gold btn--sm header__cta">
-          <i class="bi bi-telephone-fill" aria-hidden="true"></i> (587) 936-2194
-        </a>
-      </div>
+        <div class="primary-nav__foot">
+          <a href="tel:+15879362194" class="primary-nav__phone"><i class="bi bi-telephone" aria-hidden="true"></i> (587) 936-2194</a>
+          <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="primary-nav__wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Message us on WhatsApp</a>
+          <a href="#contact" class="btn btn--blue">Free consultation <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </nav>
 
-      <div class="header__actions">
-        <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="header__wa" target="_blank" rel="noopener" aria-label="Message Candy Graphics on WhatsApp">
-          <i class="bi bi-whatsapp" aria-hidden="true"></i>
-        </a>
-        <a href="#contact" class="btn btn--gold btn--sm header__consult">Free consultation</a>
-        <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
-          <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <div class="site-header__actions">
+        <button type="button" class="icon-btn" data-replay-intro aria-label="Replay the candy unwrap intro" title="Unwrap again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="tel:+15879362194" class="header-phone"><i class="bi bi-telephone" aria-hidden="true"></i> (587) 936-2194</a>
+        <a href="#contact" class="btn btn--blue btn--sm site-header__cta">Free consultation</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
+  <button class="nav-scrim" id="navScrim" type="button" tabindex="-1" aria-hidden="true"></button>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero__stage">
-        <div class="hero__backdrop" aria-hidden="true">
-          <span class="hero__backdrop-ring hero__backdrop-ring--1"></span>
-          <span class="hero__backdrop-ring hero__backdrop-ring--2"></span>
-          <div class="hero__sprinkles">
-            <i style="--x:6%;--y:20%;--r:-28deg;--c:var(--yellow);--d:6.1s;--dl:-1s"></i>
-            <i style="--x:13%;--y:72%;--r:42deg;--c:var(--aqua);--d:7.2s;--dl:-3s"></i>
-            <i style="--x:43%;--y:14%;--r:18deg;--c:var(--pink);--d:5.6s;--dl:-2s"></i>
-            <i style="--x:79%;--y:12%;--r:-48deg;--c:var(--violet);--d:6.8s;--dl:-4s"></i>
-            <i style="--x:92%;--y:30%;--r:24deg;--c:var(--lime);--d:5.9s;--dl:-1.6s"></i>
-            <i style="--x:56%;--y:86%;--r:64deg;--c:var(--coral);--d:7.4s;--dl:-2.4s"></i>
-            <i style="--x:88%;--y:78%;--r:-16deg;--c:var(--yellow);--d:6.5s;--dl:-.5s"></i>
-            <i style="--x:36%;--y:90%;--r:-38deg;--c:var(--aqua);--d:5.4s;--dl:-3.5s"></i>
-          </div>
-        </div>
-
-        <div class="container hero__container">
-          <div class="hero__layout">
-            <div class="hero__copy">
-              <p class="eyebrow hero__eyebrow">
-                <span class="eyebrow__dot" aria-hidden="true"></span>
-                Digital Marketing Agency · Edmonton
-              </p>
-              <h1 class="hero__title" id="heroTitle">
-                <span class="hero__line"><span>Creativity that</span></span>
-                <span class="hero__line"><span class="text-candy">attracts.</span></span>
-                <span class="hero__line"><span>Marketing that</span></span>
-                <span class="hero__line"><span class="text-gold">delivers.</span><i class="hero__caret" aria-hidden="true"></i></span>
-              </h1>
-              <p class="hero__lead">
-                Candy Graphics helps businesses grow with powerful visuals, smart marketing strategies and a strong brand identity — so your brand shines where your customers already are.
-              </p>
-              <div class="actions hero__actions">
-                <a href="#contact" class="btn btn--candy btn--lg">Start your project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                <a href="#services" class="btn btn--ghost btn--lg">Explore services</a>
-              </div>
-              <ul class="hero__meta list-unstyled">
-                <li><strong>2025</strong><span>Founded in<br />Edmonton</span></li>
-                <li><strong>9+</strong><span>Creative &amp; marketing<br />services</span></li>
-                <li><strong>Local &amp; Global</strong><span>Businesses<br />supported</span></li>
-              </ul>
-            </div>
-
-            <div class="hero__visual" id="heroVisual">
-              <div class="hero__halo" aria-hidden="true"></div>
-              <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-
-              <div class="hero__fallback" aria-hidden="true">
-                <div class="css-candy">
-                  <span class="css-candy__tail css-candy__tail--l"></span>
-                  <span class="css-candy__tail css-candy__tail--r"></span>
-                  <span class="css-candy__half css-candy__half--l"></span>
-                  <span class="css-candy__core"><i></i></span>
-                  <span class="css-candy__half css-candy__half--r"></span>
-                </div>
-              </div>
-
-              <div class="hero__seal" id="heroSeal" aria-hidden="true">
-                <span class="hero__seal-dot"></span>
-                <span>Sealed with strategy · scroll to unwrap</span>
-              </div>
-              <div class="hero__unwrapped" id="heroUnwrapped" aria-hidden="true">
-                <span class="hero__unwrapped-badge"><i class="bi bi-stars"></i> Unwrapped</span>
-                <p>Big ideas, ready to grow your brand.</p>
-              </div>
-
-              <div class="hero__static-wordmark" aria-hidden="true">
-                <img class="hero__static-logo" src="assets/img/logo-white.webp" alt="" width="800" height="263" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero__scroll-cue" aria-hidden="true">
-          <span class="hero__scroll-mouse"><i></i></span>
-          <span>Scroll to unwrap</span>
+      <div class="hero__strip" aria-hidden="true">
+        <div class="hero__strip-track">
+          <span>Wrapped ideas</span><b></b><span>Unwrapped results</span><b></b><span>Edmonton made</span><b></b><span>Built for growth</span><b></b>
+          <span>Wrapped ideas</span><b></b><span>Unwrapped results</span><b></b><span>Edmonton made</span><b></b><span>Built for growth</span><b></b>
         </div>
       </div>
-    </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <section class="marquee" id="marquee" aria-hidden="true">
-      <div class="marquee__ribbon marquee__ribbon--candy">
-        <div class="marquee__track" data-dir="1">
-          <div class="marquee__group">
-            <span>Website Design</span><b class="marquee__sep"></b>
-            <span>Search Engine Optimization</span><b class="marquee__sep"></b>
-            <span>Social Media Marketing</span><b class="marquee__sep"></b>
-            <span>Branding</span><b class="marquee__sep"></b>
-            <span>Graphic Design</span><b class="marquee__sep"></b>
-            <span>Video Editing</span><b class="marquee__sep"></b>
-            <span>Google Ads</span><b class="marquee__sep"></b>
-            <span>YouTube Ads</span><b class="marquee__sep"></b>
-            <span>Printing Services</span><b class="marquee__sep"></b>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Digital Marketing Agency <span aria-hidden="true">·</span> Edmonton</p>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="hero__line">Creativity <em>that</em></span>
+            <span class="hero__line"><span class="hero__mark hero__mark--pink">attracts.</span></span>
+            <span class="hero__line">Marketing <em>that</em></span>
+            <span class="hero__line"><span class="hero__mark hero__mark--blue">delivers.</span></span>
+          </h1>
+          <p class="hero__lead">Candy Graphics helps businesses grow with powerful visuals, smart marketing strategies and a strong brand identity — so your brand shines where your customers already are.</p>
+          <div class="actions hero__actions">
+            <a href="#contact" class="btn btn--blue btn--lg">Start your project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="#services" class="btn btn--outline btn--lg">Explore services</a>
           </div>
-          <div class="marquee__group">
-            <span>Website Design</span><b class="marquee__sep"></b>
-            <span>Search Engine Optimization</span><b class="marquee__sep"></b>
-            <span>Social Media Marketing</span><b class="marquee__sep"></b>
-            <span>Branding</span><b class="marquee__sep"></b>
-            <span>Graphic Design</span><b class="marquee__sep"></b>
-            <span>Video Editing</span><b class="marquee__sep"></b>
-            <span>Google Ads</span><b class="marquee__sep"></b>
-            <span>YouTube Ads</span><b class="marquee__sep"></b>
-            <span>Printing Services</span><b class="marquee__sep"></b>
-          </div>
+          <dl class="hero__facts" aria-label="Candy Graphics at a glance">
+            <div><dt>2025</dt><dd>Founded in<br />Edmonton</dd></div>
+            <div><dt>9+</dt><dd>Creative &amp; marketing<br />services</dd></div>
+            <div><dt>Local &amp; Global</dt><dd>Businesses<br />supported</dd></div>
+          </dl>
         </div>
-      </div>
-      <div class="marquee__ribbon marquee__ribbon--ghost">
-        <div class="marquee__track marquee__track--reverse" data-dir="-1">
-          <div class="marquee__group">
-            <span>Strategy</span><b class="marquee__star">✦</b><span>Design</span><b class="marquee__star">✦</b>
-            <span>Content</span><b class="marquee__star">✦</b><span>Campaigns</span><b class="marquee__star">✦</b>
-            <span>Print</span><b class="marquee__star">✦</b><span>Growth</span><b class="marquee__star">✦</b>
+
+        <div class="hero__visual" aria-labelledby="heroFigCaption">
+          <div class="hero__visual-top" aria-hidden="true">
+            <span>Unwrapped</span>
+            <span>Fig. 01</span>
           </div>
-          <div class="marquee__group">
-            <span>Strategy</span><b class="marquee__star">✦</b><span>Design</span><b class="marquee__star">✦</b>
-            <span>Content</span><b class="marquee__star">✦</b><span>Campaigns</span><b class="marquee__star">✦</b>
-            <span>Print</span><b class="marquee__star">✦</b><span>Growth</span><b class="marquee__star">✦</b>
+          <div class="hero__stage" id="heroStage" role="img" aria-label="An opened candy wrapper revealing the Candy Graphics logo.">
+            <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+            <img class="hero__fallback" src="assets/img/candy-open.svg" alt="" width="760" height="520" decoding="async" />
+            <span class="hero__sticker hero__sticker--1" aria-hidden="true">100% unwrapped</span>
+            <span class="hero__sticker hero__sticker--2" aria-hidden="true">Made in Edmonton</span>
+          </div>
+          <div class="hero__visual-foot">
+            <p class="hero__caption" id="heroFigCaption"><span class="hero__caption-dot" aria-hidden="true"></span> The real Candy Graphics mark, straight from the wrapper.</p>
+            <button type="button" class="hero__replay" data-replay-intro><span aria-hidden="true">↻</span> Unwrap again</button>
           </div>
         </div>
       </div>
@@ -215,69 +181,57 @@
     <!-- ============ ABOUT / STORY ============ -->
     <section class="section about" id="about" aria-labelledby="aboutTitle">
       <div class="container">
-        <div class="about__story">
-          <div class="about__stage reveal">
-            <div class="about__visual" id="aboutVisual" data-phase="wrapped">
-              <div class="about__frame">
-                <span class="about__year">Est. <b>2025</b></span>
-                <span class="about__stamp">Edmonton · AB</span>
-                <div class="story-stage" aria-hidden="true">
-                  <span class="story-stage__glow"></span>
-                  <div class="story-candy">
-                    <span class="story-candy__tail story-candy__tail--l"></span>
-                    <span class="story-candy__tail story-candy__tail--r"></span>
-                    <span class="story-candy__half story-candy__half--l"></span>
-                    <span class="story-candy__core"><i></i><i></i><i></i><i></i></span>
-                    <span class="story-candy__half story-candy__half--r"></span>
-                  </div>
-                  <div class="story-chart">
-                    <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:72%"></i><i style="--h:96%"></i>
-                  </div>
-                  <div class="story-stage__label">
-                    <span>Phase 01</span><b>Wrapped</b>
-                  </div>
-                </div>
-                <img class="about__img" src="assets/img/creative-desk.webp" alt="Creative design workspace with monitor, colour palettes and design tools" width="1200" height="673" loading="lazy" decoding="async" />
+        <div class="about__top">
+          <div class="about__lead" data-reveal>
+            <p class="eyebrow eyebrow--light">The Candy Graphics Story <span class="eyebrow__tag">Est. 2025</span></p>
+            <h2 class="section-title" id="aboutTitle">Helping brands grow, connect &amp; <em>stand out.</em></h2>
+          </div>
+          <blockquote class="about__quote" data-reveal style="--d:1">
+            <span class="about__quote-mark" aria-hidden="true">“</span>
+            <p>Where creativity builds brands and results drive success.</p>
+            <footer>— The Candy Graphics promise</footer>
+          </blockquote>
+        </div>
+
+        <div class="about__body">
+          <div class="about__art" data-reveal>
+            <div class="about__frame">
+              <span class="about__frame-tape about__frame-tape--1" aria-hidden="true"></span>
+              <span class="about__frame-tape about__frame-tape--2" aria-hidden="true"></span>
+              <div class="about__peel" data-peel>
+                <img src="assets/img/creative-desk.webp" alt="Candy Graphics creative desk illustration with a laptop, colour swatches and design tools" width="1200" height="673" loading="lazy" decoding="async" />
               </div>
-              <blockquote class="about__quote">“Where creativity builds brands and results drive success.”</blockquote>
+              <span class="about__seal" aria-hidden="true"><b>CG</b><small>Creative<br />dept.</small></span>
             </div>
+            <p class="about__art-caption">Fig. 02 — Where the unwrapping happens. <span>Edmonton · AB</span></p>
           </div>
 
-          <div class="about__copy">
-            <p class="eyebrow reveal">The Candy Graphics Story</p>
-            <h2 class="section-title reveal" id="aboutTitle" data-delay="1">
-              Helping brands grow, connect &amp; <span class="text-candy">stand out</span>
-            </h2>
-            <p class="reveal" data-delay="2">
-              Candy Graphics is a creative digital marketing agency dedicated to helping brands grow, connect, and stand out in the digital world. Founded in 2025, we started with a passion for design and creativity and have grown into a full-service agency serving businesses across multiple industries.
-            </p>
-            <p class="reveal" data-delay="2">
-              We believe great marketing is a balance of strategy, creativity, and results. Whether you’re an established business looking to scale or a startup building your brand from the ground up, we work closely with you to turn your vision into reality. We don’t just create campaigns — we create meaningful digital experiences that drive real results.
-            </p>
-
-            <div class="pillar-grid">
-              <article class="pillar" data-phase="wrapped" data-accent="yellow">
-                <span class="pillar__num">01</span>
-                <span class="pillar__phase">Wrapped</span>
-                <h3>Strategy</h3>
-                <p>Data-driven plans built around your goals.</p>
-                <span class="pillar__bar" aria-hidden="true"><i></i></span>
-              </article>
-              <article class="pillar" data-phase="unwrapped" data-accent="pink">
-                <span class="pillar__num">02</span>
-                <span class="pillar__phase">Unwrapped</span>
-                <h3>Creativity</h3>
-                <p>Visuals that engage and build brand value.</p>
-                <span class="pillar__bar" aria-hidden="true"><i></i></span>
-              </article>
-              <article class="pillar" data-phase="tasted" data-accent="aqua">
-                <span class="pillar__num">03</span>
-                <span class="pillar__phase">Tasted</span>
-                <h3>Results</h3>
-                <p>Measurable growth with quick turnaround.</p>
-                <span class="pillar__bar" aria-hidden="true"><i></i></span>
-              </article>
+          <div class="about__story">
+            <div class="about__copy" data-reveal>
+              <p class="about__copy-lead">Candy Graphics is a creative digital marketing agency dedicated to helping brands grow, connect, and stand out in the digital world. Founded in 2025, we started with a passion for design and creativity and have grown into a full-service agency serving businesses across multiple industries.</p>
+              <p>We believe great marketing is a balance of strategy, creativity, and results. Whether you’re an established business looking to scale or a startup building your brand from the ground up, we work closely with you to turn your vision into reality. We don’t just create campaigns — we create meaningful digital experiences that drive real results.</p>
             </div>
+
+            <ol class="about__phases" aria-label="How we work: three phases">
+              <li class="phase" data-reveal>
+                <span class="phase__num">01</span>
+                <div class="phase__head"><span class="phase__state">Wrapped</span><h3>Strategy</h3></div>
+                <p>Data-driven plans built around your goals.</p>
+                <span class="phase__line" aria-hidden="true"></span>
+              </li>
+              <li class="phase" data-reveal style="--d:1">
+                <span class="phase__num">02</span>
+                <div class="phase__head"><span class="phase__state">Unwrapped</span><h3>Creativity</h3></div>
+                <p>Visuals that engage and build brand value.</p>
+                <span class="phase__line" aria-hidden="true"></span>
+              </li>
+              <li class="phase" data-reveal style="--d:2">
+                <span class="phase__num">03</span>
+                <div class="phase__head"><span class="phase__state">Tasted</span><h3>Results</h3></div>
+                <p>Measurable growth with quick turnaround.</p>
+                <span class="phase__line" aria-hidden="true"></span>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
@@ -285,332 +239,272 @@
 
     <!-- ============ SERVICES ============ -->
     <section class="section services" id="services" aria-labelledby="servicesTitle">
-      <div class="services__glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow reveal">Our Services</p>
-          <h2 class="section-title reveal" id="servicesTitle" data-delay="1">Everything your brand needs, <span class="text-candy">under one roof</span></h2>
-          <p class="section-sub reveal" data-delay="2">From strategy to screen to print — a full-service creative team for businesses of every size.</p>
-        </div>
+        <header class="services__head">
+          <div data-reveal>
+            <p class="eyebrow">Our Services <span class="eyebrow__tag">The Flavour Index</span></p>
+            <h2 class="section-title" id="servicesTitle">Everything your brand needs, <em>under one roof.</em></h2>
+          </div>
+          <p class="services__lead" data-reveal style="--d:1">From strategy to screen to print — a full-service creative team for businesses of every size. Pick a flavour and watch it take shape.</p>
+        </header>
 
-        <div class="service-grid" id="serviceCards">
-          <a href="#panel-web" class="service-card reveal" data-accent="pink">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">01</span><span class="service-card__tag">Web</span></span>
-              <span class="service-card__stage" data-icon3d="web" data-accent="pink">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-display" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Website Design</h3>
-              <span class="service-card__text">Responsive, fast, result-driven websites that make a strong first impression.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
+        <div class="flavour" data-flavour>
+          <div class="flavour__list" role="tablist" aria-label="Services" aria-orientation="vertical">
+            <button class="flavour__tab is-active" id="panel-web" type="button" role="tab" aria-selected="true" aria-controls="service-web" tabindex="0" data-service="web" data-accent="blue" data-label="Website Design">
+              <span class="flavour__num">01</span><span class="flavour__name">Website Design</span><span class="flavour__tag">Web</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-seo" type="button" role="tab" aria-selected="false" aria-controls="service-seo" tabindex="-1" data-service="seo" data-accent="tangerine" data-label="Search Engine Optimization">
+              <span class="flavour__num">02</span><span class="flavour__name">Search Engine Optimization</span><span class="flavour__tag">Search</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-social" type="button" role="tab" aria-selected="false" aria-controls="service-social" tabindex="-1" data-service="social" data-accent="strawberry" data-label="Social Media Marketing">
+              <span class="flavour__num">03</span><span class="flavour__name">Social Media Marketing</span><span class="flavour__tag">Social</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-brand" type="button" role="tab" aria-selected="false" aria-controls="service-brand" tabindex="-1" data-service="brand" data-accent="grape" data-label="Branding">
+              <span class="flavour__num">04</span><span class="flavour__name">Branding</span><span class="flavour__tag">Brand</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-design" type="button" role="tab" aria-selected="false" aria-controls="service-design" tabindex="-1" data-service="design" data-accent="lemon" data-label="Graphic Design">
+              <span class="flavour__num">05</span><span class="flavour__name">Graphic Design</span><span class="flavour__tag">Design</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-video" type="button" role="tab" aria-selected="false" aria-controls="service-video" tabindex="-1" data-service="video" data-accent="cocoa" data-label="Video Editing">
+              <span class="flavour__num">06</span><span class="flavour__name">Video Editing</span><span class="flavour__tag">Video</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-ads" type="button" role="tab" aria-selected="false" aria-controls="service-ads" tabindex="-1" data-service="ads" data-accent="mint" data-label="Google, YouTube &amp; Meta Ads">
+              <span class="flavour__num">07</span><span class="flavour__name">Google &amp; YouTube Ads</span><span class="flavour__tag">Ads</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+            <button class="flavour__tab" id="panel-print" type="button" role="tab" aria-selected="false" aria-controls="service-print" tabindex="-1" data-service="print" data-accent="aqua" data-label="Printing Services">
+              <span class="flavour__num">08</span><span class="flavour__name">Printing Services</span><span class="flavour__tag">Print</span><span class="flavour__go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </button>
+          </div>
 
-          <a href="#panel-seo" class="service-card reveal" data-accent="yellow">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">02</span><span class="service-card__tag">Search</span></span>
-              <span class="service-card__stage" data-icon3d="seo" data-accent="yellow">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Search Engine Optimization</h3>
-              <span class="service-card__text">Boost visibility, rankings and organic traffic so the right customers find you.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#panel-social" class="service-card reveal" data-accent="aqua">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">03</span><span class="service-card__tag">Social</span></span>
-              <span class="service-card__stage" data-icon3d="social" data-accent="aqua">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Social Media Marketing</h3>
-              <span class="service-card__text">Content, reels, paid ads and page management that turn scrolls into sales.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#panel-brand" class="service-card reveal" data-accent="orange">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">04</span><span class="service-card__tag">Brand</span></span>
-              <span class="service-card__stage" data-icon3d="brand" data-accent="orange">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Branding</h3>
-              <span class="service-card__text">Logo design and complete brand identity that people remember.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#panel-graphic" class="service-card reveal" data-accent="violet">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">05</span><span class="service-card__tag">Design</span></span>
-              <span class="service-card__stage" data-icon3d="graphic" data-accent="violet">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-vector-pen" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Graphic Design</h3>
-              <span class="service-card__text">Striking digital and print designs crafted to attract attention.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#panel-video" class="service-card reveal" data-accent="lime">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">06</span><span class="service-card__tag">Video</span></span>
-              <span class="service-card__stage" data-icon3d="video" data-accent="lime">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-camera-video" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Video Editing</h3>
-              <span class="service-card__text">Reels, shorts, promos and ad videos that tell your story and capture attention.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#panel-ads" class="service-card reveal" data-accent="coral">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">07</span><span class="service-card__tag">Ads</span></span>
-              <span class="service-card__stage" data-icon3d="ads" data-accent="coral">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Google &amp; YouTube Ads</h3>
-              <span class="service-card__text">Search, display and video campaigns that reach customers at the right moment.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-
-          <a href="#printing" class="service-card reveal" data-accent="yellow">
-            <span class="service-card__inner">
-              <span class="service-card__top"><span class="service-card__num">08</span><span class="service-card__tag">Print</span></span>
-              <span class="service-card__stage" data-icon3d="printing" data-accent="yellow">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="service-card__icon"><i class="bi bi-printer" aria-hidden="true"></i></span>
-              </span>
-              <h3 class="service-card__title">Printing Services</h3>
-              <span class="service-card__text">From design to print, delivered to your door in your quantities and timeline.</span>
-              <span class="service-card__more">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERTISE ============ -->
-    <section class="section expertise" id="expertise" data-active="web" data-accent="pink" aria-labelledby="expertiseTitle">
-      <div class="expertise__bg" aria-hidden="true">
-        <span data-accent="pink"></span><span data-accent="yellow"></span><span data-accent="aqua"></span>
-        <span data-accent="orange"></span><span data-accent="violet"></span><span data-accent="lime"></span><span data-accent="coral"></span>
-      </div>
-      <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow reveal">What We Do Best</p>
-          <h2 class="section-title reveal" id="expertiseTitle" data-delay="1">Crafted for <span class="text-candy">real results</span></h2>
-        </div>
-
-        <nav class="expertise__rail reveal" id="expertiseRail" aria-label="Expertise areas" data-delay="1">
-          <a class="expertise__tab is-active" href="#panel-web" data-key="web" data-accent="pink" aria-current="true"><span class="expertise__tab-num" aria-hidden="true">01</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Web</span></a>
-          <a class="expertise__tab" href="#panel-seo" data-key="seo" data-accent="yellow"><span class="expertise__tab-num" aria-hidden="true">02</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">SEO</span></a>
-          <a class="expertise__tab" href="#panel-social" data-key="social" data-accent="aqua"><span class="expertise__tab-num" aria-hidden="true">03</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Social</span></a>
-          <a class="expertise__tab" href="#panel-brand" data-key="brand" data-accent="orange"><span class="expertise__tab-num" aria-hidden="true">04</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Branding</span></a>
-          <a class="expertise__tab" href="#panel-graphic" data-key="graphic" data-accent="violet"><span class="expertise__tab-num" aria-hidden="true">05</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Design</span></a>
-          <a class="expertise__tab" href="#panel-video" data-key="video" data-accent="lime"><span class="expertise__tab-num" aria-hidden="true">06</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Video</span></a>
-          <a class="expertise__tab" href="#panel-ads" data-key="ads" data-accent="coral"><span class="expertise__tab-num" aria-hidden="true">07</span><span class="expertise__tab-dot" aria-hidden="true"></span><span class="expertise__tab-label">Ads</span></a>
-        </nav>
-
-        <div class="expertise__list">
-          <article class="expertise-panel" id="panel-web" data-key="web" data-accent="pink">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">01</span>
-              <span class="expertise-panel__word" aria-hidden="true">Web</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="web" data-accent="pink">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-display"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
+          <div class="flavour__stage" data-flavour-stage data-accent="blue" aria-live="off">
+            <div class="flavour__stage-bar">
+              <span class="flavour__stage-count" data-flavour-count>Flavour 01 / 08</span>
+              <span class="flavour__stage-name" data-flavour-name>Website Design</span>
             </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Your digital storefront</span>
+
+            <div class="service-scenes">
+              <!-- 01 Web -->
+              <div class="service-scene service-scene--web is-active" data-scene="web" aria-hidden="true">
+                <div class="scene-web">
+                  <div class="scene-web__desktop">
+                    <div class="scene-web__chrome"><i></i><i></i><i></i><span>yourbrand.com</span></div>
+                    <div class="scene-web__page">
+                      <div class="scene-web__nav"><b></b><i></i><i></i><i></i></div>
+                      <div class="scene-web__hero"><span class="scene-web__eyebrow"></span><span class="scene-web__h scene-web__h--1"></span><span class="scene-web__h scene-web__h--2"></span><span class="scene-web__btn"></span></div>
+                      <div class="scene-web__cards"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <div class="scene-web__phone">
+                    <span class="scene-web__notch"></span>
+                    <div class="scene-web__phone-nav"><b></b><i></i></div>
+                    <div class="scene-web__phone-hero"><span></span><span></span><span></span><em></em></div>
+                    <div class="scene-web__phone-card"></div>
+                    <div class="scene-web__phone-card scene-web__phone-card--short"></div>
+                  </div>
+                  <span class="scene-note scene-note--tr">Desktop to pocket, without the pinch.</span>
+                </div>
+              </div>
+
+              <!-- 02 SEO -->
+              <div class="service-scene service-scene--seo" data-scene="seo" aria-hidden="true">
+                <div class="scene-seo">
+                  <div class="scene-seo__search"><i class="bi bi-search"></i><span>edmonton creative agency</span><b>Search</b></div>
+                  <div class="scene-seo__result scene-seo__result--dim"><span class="scene-seo__url">example.ca</span><i class="scene-seo__line scene-seo__line--lg"></i><i class="scene-seo__line"></i></div>
+                  <div class="scene-seo__result scene-seo__result--target"><span class="scene-seo__url">candygraphics.com</span><strong>Creative that gets you found</strong><i class="scene-seo__line scene-seo__line--lg"></i><i class="scene-seo__line"></i><span class="scene-seo__badge">Top match ↑</span></div>
+                  <div class="scene-seo__result scene-seo__result--dim"><span class="scene-seo__url">another.ca</span><i class="scene-seo__line scene-seo__line--lg"></i><i class="scene-seo__line"></i></div>
+                  <div class="scene-seo__lens"><span></span></div>
+                  <span class="scene-note scene-note--bl">Right keywords. Right customers.</span>
+                </div>
+              </div>
+
+              <!-- 03 Social -->
+              <div class="service-scene service-scene--social" data-scene="social" aria-hidden="true">
+                <div class="scene-social">
+                  <div class="scene-social__card scene-social__card--l"><span class="scene-social__tag">Reel · 01</span><i class="scene-social__shape"></i><span class="scene-social__bar"></span><span class="scene-social__bar scene-social__bar--short"></span></div>
+                  <div class="scene-social__card scene-social__card--c">
+                    <span class="scene-social__tag">Reel · 02</span>
+                    <span class="scene-social__play">▶</span>
+                    <span class="scene-social__bar"></span><span class="scene-social__bar scene-social__bar--short"></span>
+                    <span class="scene-social__heart">♥</span>
+                  </div>
+                  <div class="scene-social__card scene-social__card--r"><span class="scene-social__tag">Reel · 03</span><i class="scene-social__shape"></i><span class="scene-social__bar"></span><span class="scene-social__bar scene-social__bar--short"></span></div>
+                  <span class="scene-note scene-note--tr">Scroll-stopping, not scroll-past.</span>
+                </div>
+              </div>
+
+              <!-- 04 Branding -->
+              <div class="service-scene service-scene--brand" data-scene="brand" aria-hidden="true">
+                <div class="scene-brand">
+                  <div class="scene-brand__board">
+                    <div class="scene-brand__mark"><span>A</span><i>®</i></div>
+                    <div class="scene-brand__type"><b>Your Brand</b><span>Voice · Mark · System</span></div>
+                    <div class="scene-brand__swatches"><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="scene-brand__card scene-brand__card--pattern"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="scene-brand__card scene-brand__card--stamp"><small>Brand kit</small><strong>Aa</strong><em>Guidelines</em></div>
+                  <span class="scene-note scene-note--bl">Demo identity board</span>
+                </div>
+              </div>
+
+              <!-- 05 Graphic Design -->
+              <div class="service-scene service-scene--design" data-scene="design" aria-hidden="true">
+                <div class="scene-design">
+                  <div class="scene-design__poster">
+                    <span class="scene-design__blob"></span>
+                    <span class="scene-design__star"></span>
+                    <span class="scene-design__eyebrow">Candy Graphics presents</span>
+                    <strong>MAKE<br /><em>IT</em> POP.</strong>
+                    <span class="scene-design__rule"></span>
+                    <small>Poster study · No. 01</small>
+                  </div>
+                  <span class="scene-design__chip scene-design__chip--1">Aa</span>
+                  <span class="scene-design__chip scene-design__chip--2"></span>
+                  <span class="scene-design__chip scene-design__chip--3">✳</span>
+                  <span class="scene-note scene-note--br">Built layer by layer.</span>
+                </div>
+              </div>
+
+              <!-- 06 Video -->
+              <div class="service-scene service-scene--video" data-scene="video" aria-hidden="true">
+                <div class="scene-video">
+                  <div class="scene-video__monitor">
+                    <span class="scene-video__scene">SCENE 02</span>
+                    <span class="scene-video__sun"></span>
+                    <span class="scene-video__hill scene-video__hill--1"></span>
+                    <span class="scene-video__hill scene-video__hill--2"></span>
+                    <span class="scene-video__sweep"></span>
+                  </div>
+                  <div class="scene-video__timeline">
+                    <div class="scene-video__track"><span class="scene-video__clip scene-video__clip--1">A</span><span class="scene-video__clip scene-video__clip--2">B</span><span class="scene-video__clip scene-video__clip--3">C</span><span class="scene-video__clip scene-video__clip--4">D</span></div>
+                    <span class="scene-video__wave"></span>
+                    <span class="scene-video__playhead"></span>
+                  </div>
+                  <span class="scene-note scene-note--tr">Cut, trim, land the beat.</span>
+                </div>
+              </div>
+
+              <!-- 07 Ads -->
+              <div class="service-scene service-scene--ads" data-scene="ads" aria-hidden="true">
+                <div class="scene-ads">
+                  <div class="scene-ads__hub"><span>1</span><b>IDEA</b></div>
+                  <div class="scene-ads__orbit"></div>
+                  <div class="scene-ads__card scene-ads__card--search"><i class="bi bi-search"></i><b>Search</b><small>Be there</small></div>
+                  <div class="scene-ads__card scene-ads__card--video"><i class="bi bi-youtube"></i><b>Video</b><small>Show up</small></div>
+                  <div class="scene-ads__card scene-ads__card--social"><i class="bi bi-megaphone"></i><b>Social</b><small>Stay top</small></div>
+                  <span class="scene-note scene-note--bl">Right message. Right moment.</span>
+                </div>
+              </div>
+
+              <!-- 08 Print -->
+              <div class="service-scene service-scene--print" data-scene="print" aria-hidden="true">
+                <div class="scene-print">
+                  <div class="scene-print__fold">
+                    <div class="scene-print__panel scene-print__panel--1"><small>Candy Graphics</small><strong>Make<br />it pop.</strong><span>Edmonton · 2025</span></div>
+                    <div class="scene-print__panel scene-print__panel--2"><i></i><i></i><i></i><b>✳</b></div>
+                    <div class="scene-print__panel scene-print__panel--3"><strong>SWEET<br />DELIVERY</strong><span>Design → Print → Doorstep</span></div>
+                  </div>
+                  <span class="scene-print__shadow"></span>
+                  <span class="scene-note scene-note--tr">Flat sheet in. Finished piece out.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flavour__panels">
+            <article class="flavour-panel is-active" id="service-web" role="tabpanel" aria-labelledby="panel-web" data-panel="web" tabindex="0">
+              <p class="flavour-panel__kicker">Your digital storefront</p>
               <h3>Website Design</h3>
-              <p>We design websites that are not just visually appealing but also user-friendly, responsive, and result-driven. Your website creates a strong first impression while delivering a seamless user experience — built to reflect your brand identity, engage visitors, and convert them into customers.</p>
-              <ul class="checklist list-unstyled">
-                <li>Responsive, mobile-first layouts</li>
-                <li>Fast-loading pages</li>
-                <li>Clean, brand-aligned design</li>
-                <li>Conversion-focused UX</li>
+              <p class="flavour-panel__lead">We design websites that are not just visually appealing but also user-friendly, responsive, and result-driven. Your website creates a strong first impression while delivering a seamless user experience — built to reflect your brand identity, engage visitors, and convert them into customers.</p>
+              <ul class="flavour-panel__list">
+                <li>Responsive, mobile-first layouts</li><li>Fast-loading pages</li><li>Clean, brand-aligned design</li><li>Conversion-focused UX</li>
               </ul>
-              <p class="panel__slogan">Built to impress. Designed to convert.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Built to impress. Designed to convert.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Website Design">Start a website project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="expertise-panel" id="panel-seo" data-key="seo" data-accent="yellow">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">02</span>
-              <span class="expertise-panel__word" aria-hidden="true">Search</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="seo" data-accent="yellow">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-search"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Search Engine Optimization</span>
-              <h3>Get found by the right customers</h3>
-              <p>We improve your website’s visibility and rankings on search engines, helping the right customers find your business. Our data-driven SEO strategies boost organic traffic, local presence, and long-term growth.</p>
-              <ul class="checklist list-unstyled">
-                <li>Keyword Research</li>
-                <li>On-Page SEO</li>
-                <li>Technical SEO</li>
-                <li>Local SEO</li>
-                <li>Performance Tracking</li>
+            <article class="flavour-panel" id="service-seo" role="tabpanel" aria-labelledby="panel-seo" data-panel="seo" tabindex="0">
+              <p class="flavour-panel__kicker">Get found by the right customers</p>
+              <h3>Search Engine Optimization</h3>
+              <p class="flavour-panel__lead">We improve your website’s visibility and rankings on search engines, helping the right customers find your business. Our data-driven SEO strategies boost organic traffic, local presence, and long-term growth.</p>
+              <ul class="flavour-panel__list">
+                <li>Keyword Research</li><li>On-Page SEO</li><li>Technical SEO</li><li>Local SEO</li><li>Performance Tracking</li>
               </ul>
-              <p class="panel__slogan">Get Found. Get Clicks. Get Results.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Get Found. Get Clicks. Get Results.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Search Engine Optimization">Grow your search visibility <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="expertise-panel" id="panel-social" data-key="social" data-accent="aqua">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">03</span>
-              <span class="expertise-panel__word" aria-hidden="true">Social</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="social" data-accent="aqua">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-megaphone"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Social Media Marketing</span>
-              <h3>Connect, engage &amp; grow</h3>
-              <p>We help brands connect, engage, and grow on social media. Our creative and strategic approach builds a strong online presence, increases engagement, and drives real business results across platforms.</p>
-              <ul class="checklist list-unstyled">
-                <li>Content Creation</li>
-                <li>Post &amp; Reel Design</li>
-                <li>Paid Ads</li>
-                <li>Page Management</li>
-                <li>Analytics &amp; Reporting</li>
+            <article class="flavour-panel" id="service-social" role="tabpanel" aria-labelledby="panel-social" data-panel="social" tabindex="0">
+              <p class="flavour-panel__kicker">Connect, engage &amp; grow</p>
+              <h3>Social Media Marketing</h3>
+              <p class="flavour-panel__lead">We help brands connect, engage, and grow on social media. Our creative and strategic approach builds a strong online presence, increases engagement, and drives real business results across platforms.</p>
+              <ul class="flavour-panel__list">
+                <li>Content Creation</li><li>Post &amp; Reel Design</li><li>Paid Ads</li><li>Page Management</li><li>Analytics &amp; Reporting</li>
               </ul>
-              <p class="panel__slogan">Turning Scrolls into Sales.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Turning Scrolls into Sales.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Social Media Marketing">Plan your social content <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="expertise-panel" id="panel-brand" data-key="brand" data-accent="orange">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">04</span>
-              <span class="expertise-panel__word" aria-hidden="true">Brand</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="brand" data-accent="orange">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-stars"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Branding</span>
-              <h3>Brands that stand out &amp; stay memorable</h3>
-              <p>From logo design to complete brand identity, we create a consistent visual and messaging style that reflects your values and connects with your audience.</p>
-              <ul class="checklist list-unstyled">
-                <li>Logo Design</li>
-                <li>Brand Identity</li>
-                <li>Visual Guidelines</li>
-                <li>Marketing Creatives</li>
-                <li>Brand Consistency</li>
+            <article class="flavour-panel" id="service-brand" role="tabpanel" aria-labelledby="panel-brand" data-panel="brand" tabindex="0">
+              <p class="flavour-panel__kicker">Brands that stand out &amp; stay memorable</p>
+              <h3>Branding</h3>
+              <p class="flavour-panel__lead">From logo design to complete brand identity, we create a consistent visual and messaging style that reflects your values and connects with your audience.</p>
+              <ul class="flavour-panel__list">
+                <li>Logo Design</li><li>Brand Identity</li><li>Visual Guidelines</li><li>Marketing Creatives</li><li>Brand Consistency</li>
               </ul>
-              <p class="panel__slogan">Creating Brands People Remember.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Creating Brands People Remember.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Branding">Build your brand identity <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="expertise-panel" id="panel-graphic" data-key="graphic" data-accent="violet">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">05</span>
-              <span class="expertise-panel__word" aria-hidden="true">Design</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="graphic" data-accent="violet">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-vector-pen"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Graphic Design</span>
-              <h3>Visuals that communicate clearly</h3>
-              <p>We create visually striking designs that communicate your brand clearly and creatively. From digital to print, our designs are crafted to attract attention and leave a lasting impression.</p>
-              <ul class="checklist list-unstyled">
-                <li>Logo Design</li>
-                <li>Posters &amp; Flyers</li>
-                <li>Social Media Creatives</li>
-                <li>Brochures</li>
-                <li>Banners &amp; Print Designs</li>
+            <article class="flavour-panel" id="service-design" role="tabpanel" aria-labelledby="panel-design" data-panel="design" tabindex="0">
+              <p class="flavour-panel__kicker">Visuals that communicate clearly</p>
+              <h3>Graphic Design</h3>
+              <p class="flavour-panel__lead">We create visually striking designs that communicate your brand clearly and creatively. From digital to print, our designs are crafted to attract attention and leave a lasting impression.</p>
+              <ul class="flavour-panel__list">
+                <li>Logo Design</li><li>Posters &amp; Flyers</li><li>Social Media Creatives</li><li>Brochures</li><li>Banners &amp; Print Designs</li>
               </ul>
-              <p class="panel__slogan">Designs That Speak for Your Brand.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Designs That Speak for Your Brand.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Graphic Design">Brief us on a design <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="expertise-panel" id="panel-video" data-key="video" data-accent="lime">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">06</span>
-              <span class="expertise-panel__word" aria-hidden="true">Video</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="video" data-accent="lime">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Video Editing</span>
-              <h3>Transforming raw clips into powerful stories</h3>
-              <p>We create engaging videos that tell your story and capture attention. From promotional videos to social media reels, our edits are designed to boost engagement and elevate your brand presence.</p>
-              <ul class="checklist list-unstyled">
-                <li>Reels &amp; Shorts</li>
-                <li>Promotional Videos</li>
-                <li>Ad Videos</li>
-                <li>Transitions &amp; Effects</li>
-                <li>Brand Visuals</li>
+            <article class="flavour-panel" id="service-video" role="tabpanel" aria-labelledby="panel-video" data-panel="video" tabindex="0">
+              <p class="flavour-panel__kicker">Transforming raw clips into powerful stories</p>
+              <h3>Video Editing</h3>
+              <p class="flavour-panel__lead">We create engaging videos that tell your story and capture attention. From promotional videos to social media reels, our edits are designed to boost engagement and elevate your brand presence.</p>
+              <ul class="flavour-panel__list">
+                <li>Reels &amp; Shorts</li><li>Promotional Videos</li><li>Ad Videos</li><li>Transitions &amp; Effects</li><li>Brand Visuals</li>
               </ul>
-              <p class="panel__slogan">Stories that stop the scroll.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Stories that stop the scroll.</p>
+              <div class="flavour-panel__links">
+                <a href="#contact" class="link-arrow" data-preselect="Video Editing / Production">Start a video project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="#production" class="link-arrow link-arrow--muted">See production services</a>
+              </div>
+            </article>
 
-          <article class="expertise-panel" id="panel-ads" data-key="ads" data-accent="coral">
-            <div class="expertise-panel__stage">
-              <span class="expertise-panel__num" aria-hidden="true">07</span>
-              <span class="expertise-panel__word" aria-hidden="true">Ads</span>
-              <span class="expertise-panel__ring expertise-panel__ring--1" aria-hidden="true"></span>
-              <span class="expertise-panel__ring expertise-panel__ring--2" aria-hidden="true"></span>
-              <div class="expertise-panel__orb" data-panel-icon="ads" data-accent="coral">
-                <canvas class="icon3d" aria-hidden="true"></canvas>
-                <span class="expertise-panel__glyph" aria-hidden="true"><i class="bi bi-bullseye"></i></span>
-              </div>
-              <span class="expertise-panel__stage-label" aria-hidden="true">3D craft in motion</span>
-            </div>
-            <div class="expertise-panel__copy">
-              <span class="panel__tag">Google, YouTube &amp; Meta Ads</span>
-              <h3>Visible. Targeted. Measurable.</h3>
-              <p>Our team specializes in Google Ads and Meta advertising. From Google search to social feeds, we make sure your message appears at the right moment, on the right platform — and we continuously optimize campaigns to maximize reach, engagement, and return on investment.</p>
-              <ul class="checklist list-unstyled">
-                <li>Google Search &amp; Display Ads</li>
-                <li>YouTube Video Ads</li>
-                <li>Meta (Facebook &amp; Instagram) Ads</li>
-                <li>Audience Targeting</li>
-                <li>Ongoing Optimization &amp; ROI</li>
+            <article class="flavour-panel" id="service-ads" role="tabpanel" aria-labelledby="panel-ads" data-panel="ads" tabindex="0">
+              <p class="flavour-panel__kicker">Visible. Targeted. Measurable.</p>
+              <h3>Google, YouTube &amp; Meta Ads</h3>
+              <p class="flavour-panel__lead">Our team specializes in Google Ads and Meta advertising. From Google search to social feeds, we make sure your message appears at the right moment, on the right platform — and we continuously optimize campaigns to maximize reach, engagement, and return on investment.</p>
+              <ul class="flavour-panel__list">
+                <li>Google Search &amp; Display Ads</li><li>YouTube Video Ads</li><li>Meta (Facebook &amp; Instagram) Ads</li><li>Audience Targeting</li><li>Ongoing Optimization &amp; ROI</li>
               </ul>
-              <p class="panel__slogan">Right message. Right moment. Right platform.</p>
-            </div>
-          </article>
+              <p class="flavour-panel__slogan">Right message. Right moment. Right platform.</p>
+              <a href="#contact" class="link-arrow" data-preselect="Google / YouTube Ads">Plan your campaign <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
+
+            <article class="flavour-panel" id="service-print" role="tabpanel" aria-labelledby="panel-print" data-panel="print" tabindex="0">
+              <p class="flavour-panel__kicker">From screen to something you can hold</p>
+              <h3>Printing Services</h3>
+              <p class="flavour-panel__lead">Our team uses state-of-the-art technology to bring your ideas to life. We deliver printed materials to your address in your desired quantities and time frame — from a single run of cards to full packaging and signage.</p>
+              <ul class="flavour-panel__list">
+                <li>Flyers, Brochures &amp; Catalogues</li><li>Business Cards &amp; Gift Cards</li><li>Stickers, Labels &amp; Packaging</li><li>Banners &amp; Show Booth Graphics</li><li>Delivery to your doorstep</li>
+              </ul>
+              <p class="flavour-panel__slogan">Make it pop.</p>
+              <div class="flavour-panel__links">
+                <a href="#contact" class="link-arrow" data-preselect="Printing Services">Request a print quote <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="#printing" class="link-arrow link-arrow--muted">Open the print studio</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -618,171 +512,252 @@
     <!-- ============ WHY US ============ -->
     <section class="section why" id="why" aria-labelledby="whyTitle">
       <div class="container">
-        <div class="why__layout">
-          <div class="why__copy">
-            <p class="eyebrow reveal">Why Digital Marketing with Candy Graphics?</p>
-            <h2 class="section-title reveal" id="whyTitle" data-delay="1">Your customers are online. <span class="text-candy">Your brand should shine there.</span></h2>
-            <p class="reveal" data-delay="2">We use smart digital marketing strategies to help businesses reach the right audience, create meaningful connections, and drive real results. We blend creative design with strategic marketing — going beyond promotions to build brand presence, generate quality leads, and help businesses grow sustainably in a competitive digital world.</p>
-            <div class="actions reveal" data-delay="3">
-              <a href="#contact" class="btn btn--candy btn--lg">Let’s grow together <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="gift3d reveal" data-delay="3" aria-hidden="true">
-              <div class="gift3d__halo"></div>
-              <svg class="gift3d__art" viewBox="0 0 240 230">
-                <ellipse cx="124" cy="206" rx="76" ry="12" fill="#030a1d" opacity=".55" />
-                <g class="gift3d__box">
-                  <path d="M58 104 122 130 122 202 64 174Z" fill="#ff6f9f" />
-                  <path d="M190 104 122 130 122 202 184 174Z" fill="#c1a9ff" />
-                  <path d="M58 104 122 130 190 104 124 80Z" fill="#ffe074" />
-                  <path d="M82 92 148 118 148 191 141 193 141 123 76 98Z" fill="#fff3c4" opacity=".92" />
-                  <path d="M168 112 128 129 128 202 136 199 136 134 171 119Z" fill="#ffb172" opacity=".9" />
-                </g>
-                <g class="gift3d__lid">
-                  <path d="M48 57 122 86 193 56 120 28Z" fill="#fff0a8" />
-                  <path d="M48 57 122 86 122 100 55 74Z" fill="#ff78b0" />
-                  <path d="M193 56 122 86 122 100 186 72Z" fill="#ff998e" />
-                  <path d="M82 43 156 72 168 67 94 39Z" fill="#ff5b92" opacity=".85" />
-                  <path d="M112 38 142 73 132 77 102 42Z" fill="#75e8e0" opacity=".9" />
-                </g>
-                <g class="gift3d__bow">
-                  <path d="M122 34c-22-26-47-21-38 2 6 15 26 11 38-2Z" fill="#ff78b0" />
-                  <path d="M122 34c22-26 47-21 38 2-6 15-26 11-38-2Z" fill="#ff9ac6" />
-                  <circle cx="122" cy="35" r="10" fill="#ffe074" />
-                </g>
-                <g class="gift3d__spark">
-                  <path d="M38 28q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16Z" fill="#ffe074" />
-                  <path d="M204 150q2 9 11 11-9 2-11 11-2-9-11-11 9-2 11-11Z" fill="#75e8e0" />
-                  <circle cx="206" cy="92" r="5" fill="#c1a9ff" /><circle cx="30" cy="128" r="4" fill="#ff998e" />
-                </g>
-              </svg>
-              <p class="gift3d__caption"><strong>Every brand has a gift.</strong><span>We help you unwrap it.</span></p>
-            </div>
+        <div class="why__head">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--light">Why Digital Marketing with Candy Graphics?</p>
+            <h2 class="section-title" id="whyTitle">Your customers are online. <em>Your brand should shine there.</em></h2>
           </div>
-
-          <div class="why__cards">
-            <article class="why-card reveal" data-accent="pink">
-              <span class="why-card__icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
-              <h3>Visible</h3>
-              <p>Show up on Google search and social feeds, exactly where customers look.</p>
-              <div class="comparison"><del>Hidden</del><span aria-hidden="true">→</span><strong>Visible</strong></div>
-            </article>
-            <article class="why-card reveal" data-accent="yellow">
-              <span class="why-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
-              <h3>Targeted</h3>
-              <p>Reach the right audience at the right moment on the right platform.</p>
-              <div class="comparison"><del>Boring posts</del><span aria-hidden="true">→</span><strong>Scroll-stopping</strong></div>
-            </article>
-            <article class="why-card reveal" data-accent="aqua">
-              <span class="why-card__icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
-              <h3>Measurable</h3>
-              <p>Data-driven insights to continuously optimize reach, engagement and ROI.</p>
-              <div class="comparison"><del>Guesswork</del><span aria-hidden="true">→</span><strong>Data-driven</strong></div>
-            </article>
-            <article class="why-card reveal" data-accent="orange">
-              <span class="why-card__icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span>
-              <h3>Fast &amp; Reliable</h3>
-              <p>Innovative ideas with quick turnaround times you can count on.</p>
-              <div class="comparison"><del>Slow</del><span aria-hidden="true">→</span><strong>Fast &amp; reliable</strong></div>
-            </article>
+          <div class="why__aside" data-reveal style="--d:1">
+            <p>We use smart digital marketing strategies to help businesses reach the right audience, create meaningful connections, and drive real results. We blend creative design with strategic marketing — going beyond promotions to build brand presence, generate quality leads, and help businesses grow sustainably in a competitive digital world.</p>
+            <a href="#contact" class="link-arrow link-arrow--light" data-preselect="Something else">Let’s grow together <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>
 
-        <div class="process reveal">
-          <div class="process__head">
-            <span class="process__label">How we get you there</span>
-            <span class="process__line" aria-hidden="true"><i></i></span>
+        <div class="shifts" aria-label="What changes when we work together">
+          <article class="shift" data-shift data-reveal style="--accent: var(--tangerine); --accent-ink: var(--cocoa)">
+            <div class="shift__meta">
+              <span class="shift__index">Shift 01</span>
+              <h3>Visible</h3>
+              <p>Show up on Google search and social feeds, exactly where customers look.</p>
+            </div>
+            <div class="shift__pair" aria-hidden="true"><span>Hidden</span><i class="bi bi-arrow-right"></i><strong>Visible</strong></div>
+            <div class="shift__visual">
+              <div class="shift__before">
+                <span class="shift__tag">Before</span>
+                <div class="mini-search mini-search--muted"><i class="bi bi-search"></i><span>your brand… not here</span></div>
+                <div class="mini-result mini-result--muted"><b></b><i></i><i></i></div>
+                <div class="mini-result mini-result--muted"><b></b><i></i><i></i></div>
+              </div>
+              <div class="shift__after">
+                <span class="shift__tag">After</span>
+                <div class="mini-search"><i class="bi bi-search"></i><span>edmonton creative agency</span><em>Go</em></div>
+                <div class="mini-result mini-result--hero"><span class="mini-result__pin">You’re here ↑</span><b></b><i></i><i></i></div>
+                <div class="mini-result"><b></b><i></i><i></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="shift" data-shift data-reveal style="--accent: var(--strawberry); --accent-ink: var(--cocoa)">
+            <div class="shift__meta">
+              <span class="shift__index">Shift 02</span>
+              <h3>Targeted</h3>
+              <p>Reach the right audience at the right moment on the right platform.</p>
+            </div>
+            <div class="shift__pair" aria-hidden="true"><span>Boring posts</span><i class="bi bi-arrow-right"></i><strong>Scroll-stopping</strong></div>
+            <div class="shift__visual">
+              <div class="shift__before">
+                <span class="shift__tag">Before</span>
+                <div class="mini-posts mini-posts--muted"><i></i><i></i><i></i></div>
+                <span class="mini-caption">Same template. Zero pulse.</span>
+              </div>
+              <div class="shift__after">
+                <span class="shift__tag">After</span>
+                <div class="mini-posts"><i><b>▶</b></i><i><b>♥</b></i><i><b>✦</b></i></div>
+                <span class="mini-caption">A reason to stop, watch and share.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="shift" data-shift data-reveal style="--accent: var(--lemon); --accent-ink: var(--cocoa)">
+            <div class="shift__meta">
+              <span class="shift__index">Shift 03</span>
+              <h3>Measurable</h3>
+              <p>Data-driven insights to continuously optimize reach, engagement and ROI.</p>
+            </div>
+            <div class="shift__pair" aria-hidden="true"><span>Guesswork</span><i class="bi bi-arrow-right"></i><strong>Data-driven</strong></div>
+            <div class="shift__visual">
+              <div class="shift__before">
+                <span class="shift__tag">Before</span>
+                <div class="mini-guess"><span>?</span><span>?</span><span>?</span></div>
+                <span class="mini-caption">Hoping it works is not a plan.</span>
+              </div>
+              <div class="shift__after">
+                <span class="shift__tag">After</span>
+                <div class="mini-chart" aria-hidden="true"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:48%"></i><i style="--h:76%"></i><i style="--h:100%"></i><span class="mini-chart__arrow">↗</span></div>
+                <span class="mini-caption">Watch what works. Then do more of it.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="shift" data-shift data-reveal style="--accent: var(--mint); --accent-ink: var(--cocoa)">
+            <div class="shift__meta">
+              <span class="shift__index">Shift 04</span>
+              <h3>Fast &amp; reliable</h3>
+              <p>Innovative ideas with quick turnaround times you can count on.</p>
+            </div>
+            <div class="shift__pair" aria-hidden="true"><span>Slow</span><i class="bi bi-arrow-right"></i><strong>Fast &amp; reliable</strong></div>
+            <div class="shift__visual">
+              <div class="shift__before">
+                <span class="shift__tag">Before</span>
+                <div class="mini-clock mini-clock--slow"><span></span><b>Waiting…</b></div>
+                <span class="mini-caption">Great ideas stuck in the queue.</span>
+              </div>
+              <div class="shift__after">
+                <span class="shift__tag">After</span>
+                <div class="mini-fast"><i class="bi bi-lightning-charge"></i><span class="mini-fast__lines"><b></b><b></b><b></b></span><em>Ready. Set. Live.</em></div>
+                <span class="mini-caption">Momentum you can plan around.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="why__mantra" data-reveal>
+          <p class="why__mantra-kicker">Our promise</p>
+          <p class="why__mantra-line">Every brand has a gift. <em>We help you unwrap it.</em></p>
+          <span class="why__mantra-star" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process" aria-labelledby="processTitle">
+      <div class="container">
+        <header class="process__head">
+          <div data-reveal>
+            <p class="eyebrow">How we get you there <span class="eyebrow__tag">Four moves</span></p>
+            <h2 class="section-title" id="processTitle">One idea. <em>Four ways we make it travel.</em></h2>
           </div>
-          <ol class="process__steps list-unstyled">
-            <li class="process__step"><span>01</span><h3>Discover</h3><p>We learn your business, audience and goals.</p></li>
-            <li class="process__step"><span>02</span><h3>Strategize</h3><p>We build a clear, data-driven marketing plan.</p></li>
-            <li class="process__step"><span>03</span><h3>Create</h3><p>We design, write, film and launch with care.</p></li>
-            <li class="process__step"><span>04</span><h3>Optimize</h3><p>We measure, refine and scale what works.</p></li>
+          <p class="process__lead" data-reveal style="--d:1">Every project starts with a conversation and ends with something you can measure. Here’s how the idea moves from first hello to what’s working.</p>
+        </header>
+
+        <div class="process__layout" data-process>
+          <ol class="process__steps" aria-label="Our four-step process">
+            <li class="process__step is-active" data-step="0" data-reveal>
+              <span class="process__num">01</span>
+              <div class="process__step-copy">
+                <h3>Discover</h3>
+                <p>We learn your business, audience and goals.</p>
+              </div>
+              <div class="process__mini process__mini--discover" aria-hidden="true"><span class="mini-note">Goals</span><span class="mini-note">Audience</span><span class="mini-note">Why now?</span><i class="bi bi-search"></i></div>
+            </li>
+            <li class="process__step" data-step="1" data-reveal>
+              <span class="process__num">02</span>
+              <div class="process__step-copy">
+                <h3>Strategize</h3>
+                <p>We build a clear, data-driven marketing plan.</p>
+              </div>
+              <div class="process__mini process__mini--strategize" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div>
+            </li>
+            <li class="process__step" data-step="2" data-reveal>
+              <span class="process__num">03</span>
+              <div class="process__step-copy">
+                <h3>Create</h3>
+                <p>We design, write, film and launch with care.</p>
+              </div>
+              <div class="process__mini process__mini--create" aria-hidden="true"><span>Ab</span><i></i><i></i><b>✦</b></div>
+            </li>
+            <li class="process__step" data-step="3" data-reveal>
+              <span class="process__num">04</span>
+              <div class="process__step-copy">
+                <h3>Optimize</h3>
+                <p>We measure, refine and scale what works.</p>
+              </div>
+              <div class="process__mini process__mini--optimize" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:70%"></i><i style="--h:94%"></i><b>↗</b></div>
+            </li>
           </ol>
+
+          <div class="process__sticky" aria-hidden="true">
+            <div class="process__board" data-process-board data-active="0">
+              <div class="process__board-bar"><span>One idea, in motion</span><span data-process-count>Stage 01 / 04</span></div>
+              <div class="process__stage">
+                <div class="process-art process-art--discover is-active" data-art="0">
+                  <span class="pa-tag pa-tag--a">Listen first</span>
+                  <div class="pa-note pa-note--1"><small>01 · Goals</small><b>What does winning look like?</b><i></i><i></i></div>
+                  <div class="pa-note pa-note--2"><small>02 · Audience</small><b>Who are we talking to?</b><i></i><i></i></div>
+                  <div class="pa-note pa-note--3"><small>03 · Opportunity</small><b>Where is the gap?</b><i></i><i></i></div>
+                  <span class="pa-lens bi bi-search"></span>
+                </div>
+                <div class="process-art process-art--strategize" data-art="1">
+                  <span class="pa-tag pa-tag--b">Make a map</span>
+                  <span class="pa-dot pa-dot--1"><b>Where</b></span><span class="pa-dot pa-dot--2"><b>Who</b></span><span class="pa-dot pa-dot--3"><b>What</b></span><span class="pa-dot pa-dot--4"><b>When</b></span>
+                  <svg class="pa-path" viewBox="0 0 520 300" aria-hidden="true"><path d="M70 226 C150 90 230 262 310 150 C360 84 430 122 468 62" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+                  <div class="pa-plan"><small>Roadmap</small><b>Goals → Channels → Calendar</b><span><i></i><i></i><i></i><i></i></span></div>
+                </div>
+                <div class="process-art process-art--create" data-art="2">
+                  <span class="pa-tag pa-tag--c">Make it real</span>
+                  <div class="pa-poster"><small>Candy Graphics · Studio</small><strong>MAKE<br />IT <em>MOVE.</em></strong><span>✳</span></div>
+                  <span class="pa-swatch pa-swatch--1"></span><span class="pa-swatch pa-swatch--2"></span><span class="pa-swatch pa-swatch--3"></span>
+                  <span class="pa-pencil bi bi-vector-pen"></span>
+                  <div class="pa-pen"><small>Writing</small><b>“Say it simply.”</b></div>
+                </div>
+                <div class="process-art process-art--optimize" data-art="3">
+                  <span class="pa-tag pa-tag--d">Learn &amp; level up</span>
+                  <div class="pa-bars"><i style="--h:30%"></i><i style="--h:46%"></i><i style="--h:63%"></i><i style="--h:88%"></i></div>
+                  <div class="pa-loop"><span>Measure</span><span>Refine</span><span>Scale</span></div>
+                  <div class="pa-trend"><small>What works, works more.</small><b>↗</b></div>
+                </div>
+              </div>
+              <p class="process__note" data-process-note>Listen first. Find the real opportunity before the brief.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ VIDEO PRODUCTION ============ -->
     <section class="section production" id="production" aria-labelledby="productionTitle">
-      <div class="production__bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head production__head">
-          <div>
-            <p class="eyebrow reveal">Video Production Services</p>
-            <h2 class="section-title reveal" id="productionTitle" data-delay="1">We bring your ideas <span class="text-candy">to life</span></h2>
+        <header class="production__head">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--light">Video Production Services</p>
+            <h2 class="section-title" id="productionTitle">We bring your ideas <em>to life.</em></h2>
           </div>
-          <p class="section-sub reveal" data-delay="2">From corporate videos and commercials to event coverage and promotional content, our experienced team handles it all.</p>
-        </div>
+          <p class="production__lead" data-reveal style="--d:1">From corporate videos and commercials to event coverage and promotional content, our experienced team handles it all.</p>
+        </header>
 
-        <div class="production__bento">
-          <article class="bento bento--feature reveal" data-accent="pink">
-            <div class="bento__art bento__art--feature" aria-hidden="true">
-              <span class="bento__spot"></span>
-              <span class="bento__filmchip bento__filmchip--1"></span>
-              <span class="bento__filmchip bento__filmchip--2"></span>
-              <img src="assets/img/hero-character.webp" alt="" width="1100" height="729" loading="lazy" decoding="async" />
+        <div class="production__layout">
+          <div class="screening" data-reveal>
+            <div class="screening__frame">
+              <video id="motionStudy" class="screening__video" poster="assets/video/motion-study-poster.webp" preload="none" muted loop playsinline controls width="1280" height="720" aria-describedby="motionStudyDesc">
+                <source src="assets/video/motion-study.mp4" type="video/mp4" />
+                Your browser cannot play this video. The five production services are listed alongside.
+              </video>
+              <button class="screening__play" type="button" data-video-play aria-label="Play the original motion study">
+                <span class="screening__play-icon" aria-hidden="true">▶</span>
+                <span class="screening__play-label"><b>Play motion study</b><small>Original illustration · not client footage</small></span>
+              </button>
+              <span class="screening__badge">Original motion study <span aria-hidden="true">·</span> silent <span aria-hidden="true">·</span> 8 sec</span>
             </div>
-            <div class="bento__top"><span class="bento__num">01</span><span class="bento__tag">On location</span></div>
-            <div class="bento__content">
-              <h3>Product Photoshoots</h3>
-              <p>Capture the essence of your products with professional photography that highlights features, benefits, and unique selling points.</p>
-            </div>
-            <button class="play3d" type="button" aria-label="Play brand reel preview" aria-pressed="false" data-reel-toggle>
-              <span class="play3d__ring" aria-hidden="true"></span>
-              <span class="play3d__orbit" aria-hidden="true"></span>
-              <span class="play3d__disc" aria-hidden="true"><i class="play3d__tri"></i><i class="play3d__pause"></i></span>
-              <span class="play3d__label">Play reel</span>
-            </button>
-            <div class="reel" aria-hidden="true">
-              <div class="reel__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="reel__caption">Candy Graphics reel · now playing</span>
-            </div>
-          </article>
+            <p class="screening__caption" id="motionStudyDesc">An original, silent motion study made for this page — an illustrative look at how we build movement and rhythm. It is not client footage.</p>
+          </div>
 
-          <article class="bento reveal" data-accent="yellow">
-            <div class="bento__art bento__art--orb" aria-hidden="true">
-              <span class="bento__ring"></span><span class="bento__orb"><i class="bi bi-lightbulb"></i></span>
-            </div>
-            <div class="bento__top"><span class="bento__num">02</span><span class="bento__tag">Explain</span></div>
-            <div class="bento__content">
-              <h3>Explanatory Videos</h3>
-              <p>Simplify complex ideas into engaging videos that inform and educate your audience memorably.</p>
-            </div>
-          </article>
-
-          <article class="bento reveal" data-accent="aqua">
-            <div class="bento__art bento__art--orb" aria-hidden="true">
-              <span class="bento__ring"></span><span class="bento__orb"><i class="bi bi-stars"></i></span>
-            </div>
-            <div class="bento__top"><span class="bento__num">03</span><span class="bento__tag">Animate</span></div>
-            <div class="bento__content">
-              <h3>Animated Videos</h3>
-              <p>Colourful characters and dynamic visuals that bring your brand story to life and boost recognition.</p>
-            </div>
-          </article>
-
-          <article class="bento reveal" data-accent="violet">
-            <div class="bento__art bento__art--orb" aria-hidden="true">
-              <span class="bento__ring"></span><span class="bento__orb"><i class="bi bi-camera-video"></i></span>
-            </div>
-            <div class="bento__top"><span class="bento__num">04</span><span class="bento__tag">Short-form</span></div>
-            <div class="bento__content">
-              <h3>Reels &amp; Shorts</h3>
-              <p>Short-form content designed to captivate, entertain, and leave a lasting impression.</p>
-            </div>
-          </article>
-
-          <article class="bento reveal" data-accent="coral">
-            <div class="bento__art bento__art--orb" aria-hidden="true">
-              <span class="bento__ring"></span><span class="bento__orb"><i class="bi bi-flag"></i></span>
-            </div>
-            <div class="bento__top"><span class="bento__num">05</span><span class="bento__tag">Milestones</span></div>
-            <div class="bento__content">
-              <h3>Inaugural Shoots</h3>
-              <p>Commemorate grand openings and milestones — from a new store launch to an office relocation, we capture the excitement.</p>
-            </div>
-          </article>
+          <ol class="call-sheet" aria-label="Video production capabilities">
+            <li class="call-sheet__item" data-reveal>
+              <span class="call-sheet__num">01</span>
+              <div class="call-sheet__copy"><span class="call-sheet__tag">On location</span><h3>Product Photoshoots</h3><p>Capture the essence of your products with professional photography that highlights features, benefits, and unique selling points.</p></div>
+              <span class="call-sheet__icon" aria-hidden="true"><i class="bi bi-camera"></i></span>
+            </li>
+            <li class="call-sheet__item" data-reveal style="--d:1">
+              <span class="call-sheet__num">02</span>
+              <div class="call-sheet__copy"><span class="call-sheet__tag">Explain</span><h3>Explanatory Videos</h3><p>Simplify complex ideas into engaging videos that inform and educate your audience memorably.</p></div>
+              <span class="call-sheet__icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+            </li>
+            <li class="call-sheet__item" data-reveal style="--d:2">
+              <span class="call-sheet__num">03</span>
+              <div class="call-sheet__copy"><span class="call-sheet__tag">Animate</span><h3>Animated Videos</h3><p>Colourful characters and dynamic visuals that bring your brand story to life and boost recognition.</p></div>
+              <span class="call-sheet__icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            </li>
+            <li class="call-sheet__item" data-reveal style="--d:3">
+              <span class="call-sheet__num">04</span>
+              <div class="call-sheet__copy"><span class="call-sheet__tag">Short-form</span><h3>Reels &amp; Shorts</h3><p>Short-form content designed to captivate, entertain, and leave a lasting impression.</p></div>
+              <span class="call-sheet__icon" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
+            </li>
+            <li class="call-sheet__item" data-reveal style="--d:4">
+              <span class="call-sheet__num">05</span>
+              <div class="call-sheet__copy"><span class="call-sheet__tag">Milestones</span><h3>Inaugural Shoots</h3><p>Commemorate grand openings and milestones — from a new store launch to an office relocation, we capture the excitement.</p></div>
+              <span class="call-sheet__icon" aria-hidden="true"><i class="bi bi-flag"></i></span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -790,122 +765,143 @@
     <!-- ============ PRINTING ============ -->
     <section class="section printing" id="printing" aria-labelledby="printingTitle">
       <div class="container">
-        <div class="printing__layout">
-          <div class="printing__copy">
-            <p class="eyebrow reveal">Printing Services</p>
-            <h2 class="section-title reveal" id="printingTitle" data-delay="1">From design to print, <span class="text-candy">delivered to you</span></h2>
-            <p class="reveal" data-delay="2">Our team uses state-of-the-art technology to bring your ideas to life. We deliver printed materials to your address in your desired quantities and time frame.</p>
-            <ul class="chips list-unstyled reveal" data-delay="3">
-              <li class="chip">Flyers</li><li class="chip">Brochures</li><li class="chip">Business Cards</li><li class="chip">Gift Cards</li>
-              <li class="chip">Roll-ups / Standee Banners</li><li class="chip">Posters</li><li class="chip">Stickers &amp; Labels</li>
-              <li class="chip">Letterheads &amp; Envelopes</li><li class="chip">Catalogues</li><li class="chip">ID Cards</li><li class="chip">Certificates</li>
-              <li class="chip">Packaging Prints</li><li class="chip">Show Booth Graphics</li><li class="chip">Event Photo Corners</li><li class="chip">Flex &amp; Vinyl Printing</li>
-            </ul>
-            <div class="actions reveal" data-delay="3">
-              <a href="#contact" class="btn btn--ghost btn--lg">Request a print quote <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
+        <header class="printing__head">
+          <div data-reveal>
+            <p class="eyebrow">Printing Services <span class="eyebrow__tag">The Print Studio</span></p>
+            <h2 class="section-title" id="printingTitle">From design to print, <em>delivered to you.</em></h2>
           </div>
+          <div class="printing__aside" data-reveal style="--d:1">
+            <p>Our team uses state-of-the-art technology to bring your ideas to life. We deliver printed materials to your address in your desired quantities and time frame.</p>
+            <a href="#contact" class="btn btn--cocoa btn--lg" data-preselect="Printing Services">Request a print quote <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </header>
 
-          <div class="printing__visual reveal" id="printingVisual" data-delay="1">
-            <div class="printing__stage">
-              <span class="print-layer print-layer--poster" aria-hidden="true"><i>Candy Graphics</i><b>Make it pop.</b><em>Edmonton · 2025</em></span>
-              <span class="print-layer print-layer--sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="print-layer print-layer--card" aria-hidden="true"><em>CG</em><span>Candy Graphics</span><small>hello@candygraphics.com</small></span>
+        <div class="print-studio" data-print-studio>
+          <div class="print-studio__main" data-reveal>
+            <div class="print-tabs" role="tablist" aria-label="Print product groups">
+              <button class="print-tab is-active" id="printTabSheets" type="button" role="tab" aria-selected="true" aria-controls="printStage" tabindex="0" data-print-group="sheets"><span>01</span> Paper &amp; promo <em>5</em></button>
+              <button class="print-tab" id="printTabCards" type="button" role="tab" aria-selected="false" aria-controls="printStage" tabindex="-1" data-print-group="cards"><span>02</span> Folded &amp; cards <em>4</em></button>
+              <button class="print-tab" id="printTabBrand" type="button" role="tab" aria-selected="false" aria-controls="printStage" tabindex="-1" data-print-group="brand"><span>03</span> Brand &amp; signage <em>4</em></button>
+              <button class="print-tab" id="printTabPack" type="button" role="tab" aria-selected="false" aria-controls="printStage" tabindex="-1" data-print-group="pack"><span>04</span> Labels &amp; packaging <em>2</em></button>
+            </div>
 
-              <div class="printing__product">
-                <div class="printing__product-glow" aria-hidden="true"></div>
-                <img src="assets/img/printing.webp" alt="Colourful print products: stickers, banners, signage, posters and business cards" width="161" height="512" loading="lazy" decoding="async" />
-              </div>
+            <div class="print-stage" id="printStage" role="tabpanel" aria-labelledby="printTabSheets" data-print-stage data-group="sheets">
+              <span class="print-stage__hint" data-print-note>Paper with a point of view — sheets lift, stack and land.</span>
 
-              <div class="delivery-box" aria-hidden="true">
-                <div class="delivery-box__parcel">
-                  <span class="delivery-box__tape"></span>
-                  <span class="delivery-box__label">SWEET<br />DELIVERY</span>
+              <div class="print-prop print-prop--sheets is-active" data-prop="sheets" aria-hidden="true">
+                <div class="prop-sheets">
+                  <span class="prop-sheets__sheet prop-sheets__sheet--3"></span>
+                  <span class="prop-sheets__sheet prop-sheets__sheet--2"></span>
+                  <div class="prop-sheets__sheet prop-sheets__sheet--1">
+                    <small>Candy Graphics</small><strong>Make it pop.</strong><span class="prop-sheets__blocks"><i></i><i></i><i></i></span><em>Flyers · Posters · Catalogues</em>
+                  </div>
+                  <span class="prop-sheets__star">✦</span>
                 </div>
-                <div class="delivery-box__lid"><span class="delivery-box__tape"></span></div>
               </div>
 
-              <div class="printing__badge">
-                <span class="printing__badge-pin" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
-                <div><strong>Doorstep</strong><span>delivery on your timeline</span></div>
+              <div class="print-prop print-prop--cards" data-prop="cards" aria-hidden="true">
+                <div class="prop-cards">
+                  <div class="prop-cards__brochure"><span class="prop-cards__fold"></span><small>Candy Graphics</small><strong>Ideas,<br />unfolded.</strong><em>Brochure</em></div>
+                  <div class="prop-cards__card prop-cards__card--1"><b>Candy Graphics</b><span>Make it pop.</span><i>CG</i></div>
+                  <div class="prop-cards__card prop-cards__card--2"><b>GIFT CARD</b><span>SWEET</span><i>✳</i></div>
+                  <div class="prop-cards__card prop-cards__card--3"><small>ID CARD</small><b>Hello,</b><span>I’m your brand.</span></div>
+                </div>
+              </div>
+
+              <div class="print-prop print-prop--brand" data-prop="brand" aria-hidden="true">
+                <div class="prop-brand">
+                  <div class="prop-brand__banner"><span class="prop-brand__top"></span><strong>Roll up.<br />Stand out.</strong><small>Candy Graphics · Make it pop.</small><i></i></div>
+                  <div class="prop-brand__letter"><small>Candy Graphics</small><b>Letterhead</b><i></i><i></i><i></i><span>Edmonton · AB</span></div>
+                  <div class="prop-brand__booth"><span>Show booth</span><b>CG</b></div>
+                </div>
+              </div>
+
+              <div class="print-prop print-prop--pack" data-prop="pack" aria-hidden="true">
+                <div class="prop-pack">
+                  <div class="prop-pack__box">
+                    <span class="prop-pack__flap prop-pack__flap--l"></span>
+                    <span class="prop-pack__flap prop-pack__flap--r"></span>
+                    <span class="prop-pack__flap prop-pack__flap--back"></span>
+                    <div class="prop-pack__front"><small>Candy Graphics</small><strong>SWEET<br />DELIVERY</strong><i>Made to make you look twice.</i></div>
+                    <div class="prop-pack__side"><b>CG</b><span>✳</span></div>
+                  </div>
+                  <span class="prop-pack__sticker prop-pack__sticker--1">100% unwrapped</span>
+                  <span class="prop-pack__sticker prop-pack__sticker--2">Hello, label!</span>
+                  <span class="prop-pack__shadow"></span>
+                </div>
               </div>
             </div>
           </div>
+
+          <aside class="print-index" aria-label="All printing products" data-reveal style="--d:1">
+            <div class="print-index__head"><span>Product index</span><strong>15 ways to make it tangible</strong></div>
+            <div class="print-index__groups">
+              <div class="print-group is-active" data-print-list="sheets">
+                <h3><span>01</span> Paper &amp; promo</h3>
+                <ul><li>Flyers</li><li>Posters</li><li>Catalogues</li><li>Certificates</li><li>Event Photo Corners</li></ul>
+              </div>
+              <div class="print-group" data-print-list="cards">
+                <h3><span>02</span> Folded &amp; cards</h3>
+                <ul><li>Brochures</li><li>Business Cards</li><li>Gift Cards</li><li>ID Cards</li></ul>
+              </div>
+              <div class="print-group" data-print-list="brand">
+                <h3><span>03</span> Brand &amp; signage</h3>
+                <ul><li>Roll-ups / Standee Banners</li><li>Letterheads &amp; Envelopes</li><li>Show Booth Graphics</li><li>Flex &amp; Vinyl Printing</li></ul>
+              </div>
+              <div class="print-group" data-print-list="pack">
+                <h3><span>04</span> Labels &amp; packaging</h3>
+                <ul><li>Stickers &amp; Labels</li><li>Packaging Prints</li></ul>
+              </div>
+            </div>
+            <p class="print-index__note"><span aria-hidden="true"><i class="bi bi-printer"></i></span> Doorstep delivery on your timeline.</p>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ============ PROOF ============ -->
-    <section class="section proof" id="proof" aria-labelledby="proofHeading">
+    <section class="section proof" id="proof" aria-labelledby="proofTitle">
       <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow reveal">Sweet results</p>
-          <h2 class="section-title reveal" id="proofHeading" data-delay="1">Candy Graphics <span class="text-candy">in numbers</span></h2>
+        <div class="proof__top">
+          <div data-reveal>
+            <p class="eyebrow">Sweet results</p>
+            <h2 class="section-title" id="proofTitle">Candy Graphics <em>in numbers.</em></h2>
+          </div>
+          <p class="proof__note" data-reveal style="--d:1">No inflated claims. Just the facts, unwrapped — who we are, what we make, and where we work from.</p>
         </div>
-        <ul class="proof__stats list-unstyled" role="list">
-          <li class="stat reveal" data-accent="pink">
-            <span class="stat__num" data-total="2025" data-suffix="">2025</span>
-            <span class="stat__label">Founded in Edmonton</span>
-          </li>
-          <li class="stat reveal" data-accent="yellow">
-            <span class="stat__num" data-total="9" data-suffix="+">9+</span>
-            <span class="stat__label">Creative &amp; marketing services</span>
-          </li>
-          <li class="stat reveal" data-accent="aqua">
-            <span class="stat__num stat__num--word">Local <em>&amp;</em> Global</span>
-            <span class="stat__label">Businesses supported</span>
-          </li>
-        </ul>
+
+        <dl class="proof__stats">
+          <div class="stat" data-reveal>
+            <dt>Founded</dt>
+            <dd><span class="stat__big stat__big--year">2025</span><span class="stat__sub">Founded in Edmonton</span></dd>
+          </div>
+          <div class="stat stat--alt" data-reveal style="--d:1">
+            <dt>Services</dt>
+            <dd><span class="stat__big">9<span class="stat__plus">+</span></span><span class="stat__sub">Creative &amp; marketing services</span></dd>
+          </div>
+          <div class="stat stat--wide" data-reveal style="--d:2">
+            <dt>Reach</dt>
+            <dd><span class="stat__big stat__big--words">Local <i>&amp;</i> Global</span><span class="stat__sub">Businesses supported</span></dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="proof__logos reveal">
-        <p class="proof__logos-label">Trusted across industries <span aria-hidden="true">✦</span> Edmonton to the world</p>
-        <div class="proof__logo-strip" aria-hidden="true">
-          <div class="logo-track">
-            <div class="logo-row">
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Retail</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Hospitality</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Real Estate</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--4"></i>Fitness</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>Food &amp; Drink</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--6"></i>Technology</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Home Services</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Wellness</span>
-            </div>
-            <div class="logo-row">
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Retail</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Hospitality</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Real Estate</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--4"></i>Fitness</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>Food &amp; Drink</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--6"></i>Technology</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Home Services</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Wellness</span>
-            </div>
-          </div>
-          <div class="logo-track logo-track--reverse">
-            <div class="logo-row">
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>B2B Services</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Creative Studios</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--6"></i>E-commerce</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--4"></i>Events</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Cafés</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Startups</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>Nonprofit</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Construction</span>
-            </div>
-            <div class="logo-row">
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>B2B Services</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Creative Studios</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--6"></i>E-commerce</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--4"></i>Events</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--2"></i>Cafés</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--1"></i>Startups</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--5"></i>Nonprofit</span>
-              <span class="client-logo"><i class="client-logo__mark client-logo__mark--3"></i>Construction</span>
-            </div>
+      <div class="proof__band">
+        <div class="container proof__band-head">
+          <p><span>Industries we create for</span><i aria-hidden="true">✦</i>From Edmonton to the world</p>
+        </div>
+        <div class="proof__ticker" aria-hidden="true">
+          <div class="proof__track">
+            <span>Retail</span><b>✦</b><span>Hospitality</span><b>✦</b><span>Real Estate</span><b>✦</b><span>Fitness</span><b>✦</b><span>Food &amp; Drink</span><b>✦</b><span>Technology</span><b>✦</b><span>Home Services</span><b>✦</b><span>Wellness</span><b>✦</b>
+            <span>B2B Services</span><b>✦</b><span>Creative Studios</span><b>✦</b><span>E-commerce</span><b>✦</b><span>Events</span><b>✦</b><span>Cafés</span><b>✦</b><span>Startups</span><b>✦</b><span>Nonprofit</span><b>✦</b><span>Construction</span><b>✦</b>
+            <span>Retail</span><b>✦</b><span>Hospitality</span><b>✦</b><span>Real Estate</span><b>✦</b><span>Fitness</span><b>✦</b><span>Food &amp; Drink</span><b>✦</b><span>Technology</span><b>✦</b><span>Home Services</span><b>✦</b><span>Wellness</span><b>✦</b>
+            <span>B2B Services</span><b>✦</b><span>Creative Studios</span><b>✦</b><span>E-commerce</span><b>✦</b><span>Events</span><b>✦</b><span>Cafés</span><b>✦</b><span>Startups</span><b>✦</b><span>Nonprofit</span><b>✦</b><span>Construction</span><b>✦</b>
           </div>
         </div>
+        <ul class="sr-only">
+          <li>Retail</li><li>Hospitality</li><li>Real Estate</li><li>Fitness</li><li>Food &amp; Drink</li><li>Technology</li><li>Home Services</li><li>Wellness</li>
+          <li>B2B Services</li><li>Creative Studios</li><li>E-commerce</li><li>Events</li><li>Cafés</li><li>Startups</li><li>Nonprofit</li><li>Construction</li>
+        </ul>
       </div>
     </section>
 
@@ -914,81 +910,40 @@
       <div class="container">
         <div class="faq__layout">
           <div class="faq__intro">
-            <p class="eyebrow reveal">Questions</p>
-            <h2 class="section-title reveal" id="faqTitle" data-delay="1">Good to know, <span class="text-candy">before we start</span></h2>
-            <p class="reveal" data-delay="2">A few quick answers about how we work, what we make, and how to get the ball rolling.</p>
-            <div class="faq__mini reveal" data-delay="3">
-              <span class="faq__mini-orb" aria-hidden="true"><i class="bi bi-megaphone"></i></span>
+            <p class="eyebrow" data-reveal>Questions</p>
+            <h2 class="section-title" id="faqTitle" data-reveal style="--d:1">Good to know, <em>before we start.</em></h2>
+            <p class="faq__lead" data-reveal style="--d:2">A few quick answers about how we work, what we make, and how to get the ball rolling.</p>
+            <div class="faq__mini" data-reveal style="--d:3">
+              <span class="faq__mini-icon" aria-hidden="true"><i class="bi bi-megaphone"></i></span>
               <div><strong>Still curious?</strong><p>Tell us what you’re planning — we’ll point you in the right direction.</p></div>
-              <a href="#contact" class="btn btn--ghost btn--sm">Ask us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              <a href="#contact" class="btn btn--cocoa btn--sm">Ask us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
 
-          <div class="accordion" id="faqAccordion">
-            <div class="accordion-item is-open reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn1" aria-expanded="true" aria-controls="faq1">
-                <span class="accordion-button__num">01</span>
-                <span class="accordion-button__text">Where is Candy Graphics based?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq1" role="region" aria-labelledby="faqBtn1">
-                <div class="accordion-body">We’re based in Edmonton, Alberta, and we support both local and global businesses with design, marketing, and print.</div>
-              </div>
+          <div class="faq__list" id="faqAccordion">
+            <div class="faq-item is-open" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn1" aria-expanded="true" aria-controls="faq1"><span class="faq-q__num">01</span><span class="faq-q__text">Where is Candy Graphics based?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq1" role="region" aria-labelledby="faqBtn1"><div class="faq-a__inner"><p>We’re based in Edmonton, Alberta, and we support both local and global businesses with design, marketing, and print.</p></div></div>
             </div>
-
-            <div class="accordion-item reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn2" aria-expanded="false" aria-controls="faq2">
-                <span class="accordion-button__num">02</span>
-                <span class="accordion-button__text">What services do you offer?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq2" role="region" aria-labelledby="faqBtn2">
-                <div class="accordion-body">Website design, search engine optimization, social media marketing, branding, graphic design, video editing and production, Google Ads, YouTube Ads, and printing services.</div>
-              </div>
+            <div class="faq-item" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn2" aria-expanded="false" aria-controls="faq2"><span class="faq-q__num">02</span><span class="faq-q__text">What services do you offer?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq2" role="region" aria-labelledby="faqBtn2"><div class="faq-a__inner"><p>Website design, search engine optimization, social media marketing, branding, graphic design, video editing and production, Google Ads, YouTube Ads, and printing services.</p></div></div>
             </div>
-
-            <div class="accordion-item reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn3" aria-expanded="false" aria-controls="faq3">
-                <span class="accordion-button__num">03</span>
-                <span class="accordion-button__text">Which ad platforms do you manage?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq3" role="region" aria-labelledby="faqBtn3">
-                <div class="accordion-body">Google Ads, YouTube Ads, and Meta ads on Facebook and Instagram. Campaigns are aimed at the right audience and refined for reach, engagement, and return on investment.</div>
-              </div>
+            <div class="faq-item" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn3" aria-expanded="false" aria-controls="faq3"><span class="faq-q__num">03</span><span class="faq-q__text">Which ad platforms do you manage?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq3" role="region" aria-labelledby="faqBtn3"><div class="faq-a__inner"><p>Google Ads, YouTube Ads, and Meta ads on Facebook and Instagram. Campaigns are aimed at the right audience and refined for reach, engagement, and return on investment.</p></div></div>
             </div>
-
-            <div class="accordion-item reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn4" aria-expanded="false" aria-controls="faq4">
-                <span class="accordion-button__num">04</span>
-                <span class="accordion-button__text">Can you handle design and printing together?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq4" role="region" aria-labelledby="faqBtn4">
-                <div class="accordion-body">Yes. We take work from design through print and deliver it to your address in the quantities and timeframe you need — flyers, brochures, business cards, banners, stickers, packaging, and more.</div>
-              </div>
+            <div class="faq-item" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn4" aria-expanded="false" aria-controls="faq4"><span class="faq-q__num">04</span><span class="faq-q__text">Can you handle design and printing together?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq4" role="region" aria-labelledby="faqBtn4"><div class="faq-a__inner"><p>Yes. We take work from design through print and deliver it to your address in the quantities and timeframe you need — flyers, brochures, business cards, banners, stickers, packaging, and more.</p></div></div>
             </div>
-
-            <div class="accordion-item reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn5" aria-expanded="false" aria-controls="faq5">
-                <span class="accordion-button__num">05</span>
-                <span class="accordion-button__text">How do projects usually run?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq5" role="region" aria-labelledby="faqBtn5">
-                <div class="accordion-body">We start by understanding your goals, then plan, create, and keep refining from the results. The work balances strategy, creativity, and measurable growth — whether you’re scaling an existing business or building a brand from the ground up.</div>
-              </div>
+            <div class="faq-item" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn5" aria-expanded="false" aria-controls="faq5"><span class="faq-q__num">05</span><span class="faq-q__text">How do projects usually run?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq5" role="region" aria-labelledby="faqBtn5"><div class="faq-a__inner"><p>We start by understanding your goals, then plan, create, and keep refining from the results. The work balances strategy, creativity, and measurable growth — whether you’re scaling an existing business or building a brand from the ground up.</p></div></div>
             </div>
-
-            <div class="accordion-item reveal" data-faq>
-              <button class="accordion-button" type="button" id="faqBtn6" aria-expanded="false" aria-controls="faq6">
-                <span class="accordion-button__num">06</span>
-                <span class="accordion-button__text">How do I get started?</span>
-                <span class="accordion__arrow" aria-hidden="true"><span class="accordion__arrow-coin"><i class="bi bi-arrow-right"></i></span></span>
-              </button>
-              <div class="accordion-panel" id="faq6" role="region" aria-labelledby="faqBtn6">
-                <div class="accordion-body">Call <a href="tel:+15879362194">(587) 936-2194</a> or send a note through the form below. Tell us what you’re trying to grow and we’ll take it from there.</div>
-              </div>
+            <div class="faq-item" data-faq>
+              <h3><button class="faq-q" type="button" id="faqBtn6" aria-expanded="false" aria-controls="faq6"><span class="faq-q__num">06</span><span class="faq-q__text">How do I get started?</span><span class="faq-q__icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-a" id="faq6" role="region" aria-labelledby="faqBtn6"><div class="faq-a__inner"><p>Call <a href="tel:+15879362194">(587) 936-2194</a> or send a note through the form below. Tell us what you’re trying to grow and we’ll take it from there.</p></div></div>
             </div>
           </div>
         </div>
@@ -996,19 +951,20 @@
     </section>
 
     <!-- ============ CTA ============ -->
-    <section class="cta" aria-labelledby="ctaTitle">
-      <div class="container">
-        <div class="cta__box reveal">
-          <div class="cta__glow" aria-hidden="true"></div>
-          <div class="cta__sprinkles" id="ctaSprinkles" aria-hidden="true"></div>
-          <div class="cta__content">
-            <span class="cta__pill"><i class="bi bi-stars" aria-hidden="true"></i> Free consultation</span>
-            <h2 id="ctaTitle">Ready to make your brand <span class="script">unforgettable?</span></h2>
-            <p>Tell us about your goals — we’ll turn your vision into measurable growth.</p>
-            <div class="actions cta__actions">
-              <a href="tel:+15879362194" class="btn btn--candy btn--lg btn--pulse"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Call (587) 936-2194</a>
-              <a href="#contact" class="btn btn--ghost btn--lg">Send a message <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <div class="cta__ribbon" aria-hidden="true"><span></span></div>
+      <div class="container cta__inner">
+        <p class="cta__pill" data-reveal><i class="bi bi-stars" aria-hidden="true"></i> Free consultation</p>
+        <h2 class="cta__title" id="ctaTitle" data-reveal style="--d:1">
+          <span class="cta__line">Let’s make</span>
+          <span class="cta__line">something</span>
+          <span class="cta__line cta__line--outline">unforgettable.</span>
+        </h2>
+        <div class="cta__foot" data-reveal style="--d:2">
+          <p>Tell us about your goals — we’ll turn your vision into measurable growth.</p>
+          <div class="actions cta__actions">
+            <a href="#contact" class="btn btn--cocoa btn--xl" data-focus-form>Send a message <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="tel:+15879362194" class="btn btn--ghost-dark btn--xl"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Call (587) 936-2194</a>
           </div>
         </div>
       </div>
@@ -1017,62 +973,62 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contactTitle">
       <div class="container">
-        <div class="contact__layout">
+        <div class="contact__grid">
           <div class="contact__intro">
-            <p class="eyebrow reveal">Contact Us</p>
-            <h2 class="section-title reveal" id="contactTitle" data-delay="1">Let’s build something <span class="text-candy">sweet</span></h2>
-            <p class="reveal" data-delay="2">Whether you’re launching a new brand or scaling an existing one, Candy Graphics turns digital opportunities into measurable success.</p>
+            <p class="eyebrow eyebrow--light" data-reveal>Contact Us</p>
+            <h2 class="section-title" id="contactTitle" data-reveal style="--d:1">Let’s build something <em>sweet.</em></h2>
+            <p class="contact__lead" data-reveal style="--d:2">Whether you’re launching a new brand or scaling an existing one, Candy Graphics turns digital opportunities into measurable success.</p>
 
-            <ul class="contact__list list-unstyled reveal" data-delay="3">
+            <ul class="contact__list" data-reveal style="--d:3">
               <li>
-                <span class="contact__icon" data-accent="pink"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+                <span class="contact__icon contact__icon--pink" aria-hidden="true"><i class="bi bi-telephone"></i></span>
                 <div><small>Call us</small><a href="tel:+15879362194">(587) 936-2194</a></div>
               </li>
               <li>
-                <span class="contact__icon" data-accent="aqua"><i class="bi bi-globe2" aria-hidden="true"></i></span>
+                <span class="contact__icon contact__icon--lemon" aria-hidden="true"><i class="bi bi-globe2"></i></span>
                 <div><small>Visit us</small><a href="https://candygraphics.com" target="_blank" rel="noopener">candygraphics.com</a></div>
               </li>
               <li>
-                <span class="contact__icon" data-accent="yellow"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+                <span class="contact__icon contact__icon--mint" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
                 <div><small>Based in</small><span>Edmonton, Alberta, Canada</span></div>
               </li>
             </ul>
 
-            <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="contact__wa reveal" data-delay="3" target="_blank" rel="noopener">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i>
-              <span><strong>Prefer chat?</strong> Message us on WhatsApp</span>
+            <a href="https://wa.me/15879362194?text=Hi%20Candy%20Graphics%2C%20I%27d%20like%20to%20talk%20about%20a%20project." class="contact__wa" data-reveal style="--d:4" target="_blank" rel="noopener">
+              <span class="contact__wa-icon" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
+              <span class="contact__wa-copy"><strong>Prefer chat?</strong> Message us on WhatsApp</span>
               <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
 
-          <div class="contact__form-panel reveal" data-delay="2">
-            <form class="contact__form" id="contactForm" data-endpoint="" novalidate>
-              <div class="form__head">
-                <div>
-                  <span class="form__pill">Free consultation</span>
-                  <h3>Tell us what you’re growing</h3>
-                </div>
-                <span class="form__candy" aria-hidden="true"><i></i></span>
+          <div class="contact__ticket" data-reveal style="--d:2">
+            <div class="contact__ticket-head">
+              <div>
+                <span class="contact__ticket-pill">Free consultation</span>
+                <h3>Tell us what you’re growing</h3>
               </div>
+              <span class="contact__ticket-mark" aria-hidden="true"><i></i><b>CG</b></span>
+            </div>
 
+            <form class="contact__form" id="contactForm" data-endpoint="" novalidate>
               <div class="form-grid">
                 <div class="field field--half">
-                  <label for="name"><span class="field__icon" data-accent="pink" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.1 3.8-6.2 8-6.2s7.2 2.1 8 6.2"/></svg></span>Full name</label>
+                  <label for="name">Full name</label>
                   <input type="text" class="form-control" id="name" name="name" placeholder="Alex Morgan" required autocomplete="name" aria-describedby="nameError" />
                   <div class="invalid-feedback" id="nameError">Please enter your name.</div>
                 </div>
                 <div class="field field--half">
-                  <label for="phone"><span class="field__icon" data-accent="yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.8 4.3-1.9 1.6a13.3 13.3 0 0 0 6.2 6.2l1.6-1.9L21 15l-.5 2.4c-.2 1.2-1.2 2.1-2.4 2.1C10 19.5 4.5 14 4.5 5.9c0-1.2.9-2.2 2.1-2.4Z"/></svg></span>Phone <em>(optional)</em></label>
+                  <label for="phone">Phone <em>(optional)</em></label>
                   <input type="tel" class="form-control" id="phone" name="phone" placeholder="(587) 555-0123" autocomplete="tel" aria-describedby="phoneError" />
                   <div class="invalid-feedback" id="phoneError">Please enter a valid phone number.</div>
                 </div>
                 <div class="field field--half">
-                  <label for="email"><span class="field__icon" data-accent="aqua" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.5 8 7.5 5 7.5-5"/></svg></span>Email address</label>
+                  <label for="email">Email address</label>
                   <input type="email" class="form-control" id="email" name="email" placeholder="alex@yourbrand.com" required autocomplete="email" aria-describedby="emailError" />
                   <div class="invalid-feedback" id="emailError">Please enter a valid email address.</div>
                 </div>
                 <div class="field field--half">
-                  <label for="service"><span class="field__icon" data-accent="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18"/></svg></span>Service you’re interested in</label>
+                  <label for="service">Service you’re interested in</label>
                   <select class="form-control form-select" id="service" name="service" required aria-describedby="serviceError">
                     <option value="" selected disabled>Choose a service…</option>
                     <option>Website Design</option>
@@ -1088,19 +1044,20 @@
                   <div class="invalid-feedback" id="serviceError">Please choose a service.</div>
                 </div>
                 <div class="field field--full">
-                  <label for="message"><span class="field__icon" data-accent="coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.2 8.2 0 0 1-12 7.3L4 20l1.2-4.2A8.2 8.2 0 1 1 20.5 11.5Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></span>Tell us about your project</label>
+                  <label for="message">Tell us about your project</label>
                   <textarea class="form-control" id="message" name="message" rows="4" placeholder="A sentence or two about your goals, timing and anything else we should know…" required aria-describedby="messageError"></textarea>
                   <div class="invalid-feedback" id="messageError">Please tell us a little about your project.</div>
                 </div>
-                <div class="field--full field--submit">
-                  <button type="submit" class="btn btn--pink btn--lg btn--glow contact__submit">
-                    <span>Send message</span> <i class="bi bi-send" aria-hidden="true"></i>
+                <div class="field field--full field--submit">
+                  <button type="submit" class="btn btn--blue btn--lg contact__submit">
+                    <span class="contact__submit-label">Send message</span>
+                    <i class="bi bi-send" aria-hidden="true"></i>
                   </button>
                   <p class="contact__note">No spam, ever. Prefer to talk? Call <a href="tel:+15879362194">(587) 936-2194</a>.</p>
                 </div>
               </div>
               <div class="alert" id="formStatus" role="status" aria-live="polite"></div>
-              <noscript><p>JavaScript is off — call <a href="tel:+15879362194">(587) 936-2194</a> or message us on WhatsApp to arrange a free consultation.</p></noscript>
+              <noscript><p class="contact__noscript">JavaScript is off — call <a href="tel:+15879362194">(587) 936-2194</a> or message us on WhatsApp to arrange a free consultation.</p></noscript>
             </form>
           </div>
         </div>
@@ -1109,70 +1066,69 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a href="#top" class="brand" aria-label="Candy Graphics — back to top">
-            <img class="brand-logo brand-logo--footer" src="assets/img/logo-white.webp" alt="" width="800" height="263" loading="lazy" decoding="async" />
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a href="#top" class="brand brand--footer" aria-label="Candy Graphics — back to top">
+            <img class="brand__logo" src="assets/img/logo-white.webp" alt="" width="800" height="263" loading="lazy" decoding="async" />
           </a>
           <p>Candy Graphics — where creativity builds brands and results drive success. Proudly creating from Edmonton, Alberta for local and global businesses.</p>
-          <div class="footer__socials">
-            <a href="https://wa.me/15879362194" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+          <div class="site-footer__socials">
+            <a href="https://wa.me/15879362194" target="_blank" rel="noopener" aria-label="Message Candy Graphics on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
             <a href="tel:+15879362194" aria-label="Call Candy Graphics"><i class="bi bi-telephone" aria-hidden="true"></i></a>
             <a href="https://candygraphics.com" target="_blank" rel="noopener" aria-label="candygraphics.com"><i class="bi bi-globe2" aria-hidden="true"></i></a>
           </div>
         </div>
 
-        <div class="footer__links">
-          <h4>Services</h4>
-          <ul class="list-unstyled">
+        <nav class="site-footer__col" aria-label="Services">
+          <h2>Services</h2>
+          <ul>
             <li><a href="#panel-web">Website Design</a></li>
             <li><a href="#panel-seo">SEO</a></li>
             <li><a href="#panel-social">Social Media</a></li>
             <li><a href="#panel-brand">Branding</a></li>
+            <li><a href="#panel-design">Graphic Design</a></li>
             <li><a href="#panel-video">Video Editing</a></li>
             <li><a href="#panel-ads">Google &amp; YouTube Ads</a></li>
+            <li><a href="#panel-print">Printing Services</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <div class="footer__links">
-          <h4>Company</h4>
-          <ul class="list-unstyled">
+        <nav class="site-footer__col" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
             <li><a href="#about">Our Story</a></li>
             <li><a href="#why">Why Us</a></li>
+            <li><a href="#process">Our Process</a></li>
             <li><a href="#production">Video Production</a></li>
             <li><a href="#printing">Printing</a></li>
             <li><a href="#faq">Questions</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <div class="footer__contact">
-          <h4>Get in touch</h4>
-          <ul class="list-unstyled">
+        <div class="site-footer__contact">
+          <h2>Get in touch</h2>
+          <ul>
             <li><a href="tel:+15879362194"><i class="bi bi-telephone" aria-hidden="true"></i>(587) 936-2194</a></li>
             <li><a href="https://candygraphics.com" target="_blank" rel="noopener"><i class="bi bi-globe2" aria-hidden="true"></i>candygraphics.com</a></li>
             <li><span><i class="bi bi-geo-alt" aria-hidden="true"></i>Edmonton, AB, Canada</span></li>
           </ul>
-          <a href="#contact" class="btn btn--candy btn--sm footer__cta">Start a project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <div class="site-footer__actions">
+            <a href="#contact" class="btn btn--lemon btn--sm">Start a project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <button type="button" class="site-footer__replay" data-replay-intro><span aria-hidden="true">↻</span> Replay the unwrap</button>
+          </div>
         </div>
       </div>
 
-      <div class="footer__bottom">
+      <div class="site-footer__bottom">
         <p>© <span id="year">2026</span> Candy Graphics. All rights reserved.</p>
-        <p class="footer__made">Strategy · Design · Marketing · Print</p>
-        <a href="#top" class="to-top" aria-label="Back to top">
-          <span class="to-top__coin" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
-          <span>Back to top</span>
-        </a>
+        <p class="site-footer__made">Strategy <span aria-hidden="true">·</span> Design <span aria-hidden="true">·</span> Marketing <span aria-hidden="true">·</span> Print</p>
+        <a href="#top" class="to-top" aria-label="Back to top"><span class="to-top__icon" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>Back to top</a>
       </div>
     </div>
   </footer>
-
-  <div class="flight-logo" id="flightLogo" aria-hidden="true">
-    <img class="flight-logo__img" src="assets/img/logo-white.webp" alt="" width="800" height="263" decoding="async" />
-  </div>
 
   <script type="application/ld+json">
   {
@@ -1191,7 +1147,7 @@
 
   <script src="vendor/gsap@3.12.5/gsap.min.js" defer></script>
   <script src="vendor/gsap@3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="vendor/lenis@1.1.20/lenis.min.js" defer></script>
-  <script type="module" src="assets/js/scroll-reveal.js"></script>
+  <script type="module" src="assets/js/interactions.js"></script>
+  <script type="module" src="assets/js/intro.js"></script>
 </body>
 </html>
