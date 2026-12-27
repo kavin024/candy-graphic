@@ -1,58 +1,244 @@
-html { scrollbar-gutter: stable; }
-.is-loading { overflow: hidden; }
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  background: var(--navy-deep);
-  color: var(--ink);
-  transition: transform .5s var(--ease);
-}
-.preloader.is-exiting { transform: translateY(-101%); }
-.preloader__body { display: grid; justify-items: center; gap: .7rem; }
-.preloader__count { margin: 0; font: 600 2.1rem / 1 var(--font-display); font-variant-numeric: tabular-nums; }
-.preloader__skip { padding: .55rem .85rem; border: 0; background: transparent; color: var(--aqua); font-size: .85rem; text-decoration: underline; }
-.wrapper-icon { display: grid; width: 8rem; height: 3.1rem; grid-template-columns: 1fr 2.3fr 1fr; align-items: center; }
-.wrapper-icon i { height: 77%; background: var(--violet); clip-path: polygon(0 0, 100% 34%, 100% 66%, 0 100%, 12% 50%); transition: transform .3s var(--ease), opacity .3s; }
-.wrapper-icon i:last-child { scale: -1 1; }
-.wrapper-icon i:nth-child(2) { position: relative; z-index: 1; height: 100%; overflow: clip; border: 2px solid var(--pink); border-radius: 30%; background: var(--surface-raised); clip-path: none; }
-.wrapper-icon i:nth-child(2)::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--yellow), var(--pink) 60%, var(--violet)); transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform .18s var(--ease); }
-.is-exiting .wrapper-icon i:first-child { transform: translateX(-1.3rem) rotate(-23deg); opacity: 0; }
-.is-exiting .wrapper-icon i:last-child { transform: translateX(-1.3rem) rotate(-23deg); opacity: 0; }
-.is-exiting .wrapper-icon i:nth-child(2) { transform: scale(1.2); opacity: 0; }
+/* ==========================================================================
+   Candy Graphics — motion & animation system
+   Pairs with assets/js/scroll-reveal.js (GSAP + ScrollTrigger + Lenis).
+   All decorative keyframes are CSS-only so the page still feels alive
+   if a script fails, and are disabled under reduced motion.
+   ========================================================================== */
 
-.lenis.lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero__img { animation: hero-float 4.8s ease-in-out infinite; transition: translate .55s var(--ease); }
-  .hero--intro .hero__headline { animation: hero-headline-in .65s var(--ease) both; }
-  .hero__visual.is-webgl-active .hero__img { animation: none; }
-  .hero__visual.is-webgl-active .float-card { animation: chip-bob 9s ease-in-out infinite; }
-  .hero__visual.is-webgl-active .float-card--2 { animation-delay: 3s; }
-  .hero__visual.is-webgl-active .float-card--3 { animation-delay: 6s; }
-  @keyframes hero-headline-in {
-    from { opacity: .65; transform: translateY(.75rem); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes hero-float { 50% { transform: translateY(-.7rem); } }
-  @keyframes chip-bob { 18% { transform: translateY(-.36rem); } 36% { transform: none; } }
-  .reveal.is-entering { animation: enter .75s var(--ease) both; }
-  .reveal[data-delay="1"] { animation-delay: .08s; }
-  .reveal[data-delay="2"] { animation-delay: .16s; }
-  .reveal[data-delay="3"] { animation-delay: .24s; }
-  .reveal[data-delay="4"] { animation-delay: .32s; }
-  .why-card.is-entering .comparison del { text-decoration: none; }
-  .why-card.is-entering .comparison del::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; transform-origin: left; animation: strike .55s .34s var(--ease) both; }
-  .why-card.is-entering .comparison strong { animation: enter .55s .63s var(--ease) both; }
-  @keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes enter {
-    from { opacity: 0; transform: translateY(1.05rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* ---------- Keyframes ---------- */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
+@keyframes marquee-move {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes sprinkle-float {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(.45rem, -.9rem, 0) rotate(calc(var(--r, 0deg) + 16deg)); }
+  100% { transform: translate3d(-.35rem, .55rem, 0) rotate(calc(var(--r, 0deg) - 12deg)); }
+}
+@keyframes halo-breathe {
+  0% { transform: scale(.94); opacity: .78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes scroll-mouse {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(.55rem); opacity: 0; }
+}
+@keyframes bento-float {
+  0% { translate: 0 0; }
+  100% { translate: 0 -.55rem; }
+}
+@keyframes play-ring {
+  0% { transform: scale(.82); opacity: .8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes reel-bar {
+  0% { height: 22%; }
+  100% { height: 100%; }
+}
+@keyframes orb-wobble {
+  0% { transform: translateY(0) rotate(-4deg); }
+  100% { transform: translateY(-5px) rotate(5deg); }
+}
+@keyframes sprinkle-rise {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.6); opacity: 0; }
+  12% { opacity: var(--o, .9); }
+  75% { opacity: var(--o, .9); }
+  100% { transform: translate3d(var(--dx, 0px), -42vh, 0) rotate(var(--rot, 220deg)) scale(1); opacity: 0; }
+}
+@keyframes btn-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--cx, 0px), var(--cy, 60vh), 0) rotate(var(--cr, 540deg)); opacity: 0; }
+}
+@keyframes floating-word-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+/* ---------- Hero (scroll-scrub states) ---------- */
+.js:not(.no-motion):not(.is-reduced) .hero__seal { opacity: 1; transform: translate(-50%, 0); }
+.js:not(.no-motion):not(.is-reduced) .hero__unwrapped { opacity: 0; }
+.js:not(.no-motion):not(.is-reduced) .hero__visual.is-open .hero__seal { opacity: 0; transform: translate(-50%, -8px); }
+.js:not(.no-motion):not(.is-reduced) .hero__visual.is-open .hero__unwrapped { opacity: 1; transform: translate(-50%, 0); }
+.js:not(.no-motion):not(.is-reduced) .hero__visual.is-unwrapped .hero__unwrapped { opacity: 0; transform: translate(-50%, -10px); }
+.js:not(.no-motion):not(.is-reduced) .hero__scroll-cue { opacity: 1; }
+.js:not(.no-motion):not(.is-reduced) .hero.is-open .hero__scroll-cue { opacity: 0; }
+.hero__canvas { will-change: opacity; }
+
+.hero__caret.is-typing { opacity: 1; animation: caret-blink 1s steps(1) infinite; }
+
+/* Typing-in pre-state (removed by JS timeline) */
+.js:not(.no-motion):not(.is-reduced) .hero__line > span { clip-path: inset(0 100% 0 0); transform: translateY(.12em); }
+
+/* Header brand reveals only once the 3D brand logo has docked */
+.js:not(.no-motion):not(.is-reduced) .header__brand { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+.js:not(.no-motion):not(.is-reduced) .header.is-logo-settled .header__brand { opacity: 1; transform: none; pointer-events: auto; }
+.js.hero-has-3d .hero__static-wordmark { display: none; }
+
+/* Static / reduced-motion fallback states */
+@keyframes hero-static-fade {
+  from { opacity: 0; transform: translate(-50%, -46%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+.js.is-reduced .hero { height: auto; min-height: 100vh; }
+.js.is-reduced .hero__stage { position: relative; height: auto; min-height: 100svh; padding-block: calc(var(--header-h) + 2.5rem) 3rem; }
+.js.is-reduced .hero__scroll-cue { display: none; }
+.js.is-reduced .hero__seal { display: none; }
+.js.is-reduced .hero__canvas, .js.no-motion .hero__canvas { display: none; }
+.js.is-reduced .header__brand, .js.no-motion .header__brand { opacity: 1; transform: none; pointer-events: auto; }
+.js.is-reduced .flight-logo, .js.no-motion .flight-logo { display: none; }
+.js.is-reduced .hero__static-logo, .js.no-motion .hero__static-logo { width: clamp(16rem, 30vw, 26rem); }
+
+.no-motion .hero { height: auto; min-height: 100vh; }
+.no-motion .hero__stage { position: relative; height: auto; min-height: 100svh; padding-block: calc(var(--header-h) + 2.5rem) 3rem; }
+.no-motion .hero__scroll-cue { display: none; }
+.no-motion .hero__seal { display: none; }
+.js.no-motion .hero__static-wordmark { display: block; }
+
+/* No-JS: collapse the scroll runway and hide scrub-only chrome */
+html:not(.js) .hero { height: auto; }
+html:not(.js) .hero__stage { position: relative; height: auto; min-height: 100svh; padding-block: calc(var(--header-h) + 2.5rem) 3rem; }
+html:not(.js) .hero__scroll-cue,
+html:not(.js) .flight-logo,
+html:not(.js) .hero__seal,
+html:not(.js) .hero__canvas { display: none; }
+
+/* ---------- Marquee speed / pause ---------- */
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.proof__logo-strip:hover .logo-track { animation-play-state: paused; }
+
+/* ---------- Generic scroll reveal (GSAP sets inline styles; CSS is fallback) ---------- */
+.reveal.is-revealed { opacity: 1; }
+.no-js .reveal { opacity: 1; }
+
+/* ---------- Expertise sequence (GSAP drives the fade-up; hidden only while
+   motion is active so the panels never flash before init) ---------- */
+.js .expertise-panel { opacity: 0; transform: translateY(46px); }
+.js.is-reduced .expertise-panel,
+.js.no-motion .expertise-panel,
+html:not(.js) .expertise-panel { opacity: 1 !important; transform: none !important; }
+/* Once revealed the entry offset must be gone at the CSS level too: GSAP
+   clears its inline transform when the reveal finishes, and without this the
+   base `.js .expertise-panel` translateY would re-apply and drop the panel
+   back down. Inline GSAP transforms still win while the reveal is running. */
+.expertise-panel.is-revealed { opacity: 1; transform: none; }
+
+/* Focus card lift */
+.service-card.is-hot .service-card__inner { border-color: transparent; }
+
+/* ---------- About story stages ---------- */
+.about__stage .story-stage { perspective: 800px; }
+.about__visual .story-candy { transform-style: preserve-3d; }
+
+/* ---------- Gift box float ---------- */
+.gift3d__art { animation: gift-float 6.5s ease-in-out infinite alternate; }
+@keyframes gift-float {
+  0% { transform: translateY(0) rotate(-1.5deg); }
+  100% { transform: translateY(-9px) rotate(1.5deg); }
+}
+.gift3d:hover .gift3d__lid { animation: gift-lid-wiggle .9s var(--ease-spring); }
+@keyframes gift-lid-wiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-9px) rotate(-5deg); }
+  70% { transform: translateY(-3px) rotate(2deg); }
+}
+
+/* ---------- Play reel ---------- */
+.bento--feature.is-playing .play3d__label { opacity: .7; }
+.bento--feature.is-playing .bento__art--feature img { animation-play-state: paused; }
+.bento--feature.is-playing .bento__spot { animation: halo-breathe 1.4s ease-in-out infinite alternate; }
+
+/* ---------- Printing entrance (JS adds .is-live) ---------- */
+.printing__visual .print-layer,
+.printing__visual .delivery-box,
+.printing__visual .printing__badge { opacity: 0; }
+.printing__visual .print-layer--poster { transform: translate(-38%, 18%) rotate(-24deg) scale(.86); transition: transform 1.05s var(--ease) .08s, opacity .6s ease .08s; }
+.printing__visual .print-layer--sheet { transform: translate(40%, -16%) rotate(22deg) scale(.86); transition: transform 1.05s var(--ease) .2s, opacity .6s ease .2s; }
+.printing__visual .print-layer--card { transform: translate(-30%, 32%) rotate(-16deg) scale(.86); transition: transform 1.05s var(--ease) .32s, opacity .6s ease .32s; }
+.printing__visual .delivery-box { transform: translateY(26%) scale(.82); transition: transform 1s var(--ease-spring) .42s, opacity .5s ease .42s; }
+.printing__visual .printing__badge { transform: translateY(-14px) rotate(12deg) scale(.8); transition: transform .8s var(--ease-spring) .78s, opacity .45s ease .78s; }
+.printing__visual .printing__product { transform: translate(-50%, -46%) scale(.92); transition: transform 1s var(--ease) .3s; }
+.printing__visual.is-live .print-layer,
+.printing__visual.is-live .delivery-box,
+.printing__visual.is-live .printing__badge { opacity: 1; }
+.printing__visual.is-live .print-layer--poster { transform: rotate(-6deg); }
+.printing__visual.is-live .print-layer--sheet { transform: rotate(5deg); }
+.printing__visual.is-live .print-layer--card { transform: rotate(5deg); }
+.printing__visual.is-live .delivery-box { transform: none; }
+.printing__visual.is-live .printing__badge { transform: rotate(3deg); }
+.printing__visual.is-live .printing__product { transform: translate(-50%, -50%); }
+.printing__visual.is-live .delivery-box__lid { animation: lid-open 1.5s var(--ease-spring) .85s both; }
+@keyframes lid-open {
+  0% { transform: translateY(0) rotate(0deg); }
+  38% { transform: translateY(-46%) translateX(6%) rotate(16deg); }
+  62% { transform: translateY(-38%) translateX(4%) rotate(-8deg); }
+  100% { transform: translateY(-40%) translateX(5%) rotate(11deg); }
+}
+.printing__visual.is-live .printing__product img { animation: print-bob 6s ease-in-out infinite alternate 1.2s; }
+@keyframes print-bob {
+  0% { transform: translateY(0) rotate(-1deg); }
+  100% { transform: translateY(-7px) rotate(1.2deg); }
+}
+.printing__visual.is-live .delivery-box { animation: box-settle 6.5s ease-in-out 2.2s infinite alternate; }
+@keyframes box-settle {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-5px) rotate(-1.4deg); }
+}
+
+/* ---------- Accordion fallback when JS off ---------- */
+html:not(.js) .accordion-panel { grid-template-rows: 1fr; }
+html:not(.js) .accordion-body { padding-bottom: 1.2rem; }
+
+/* ---------- JS form / status states ---------- */
+.field.is-shaking { animation: field-shake .38s ease; }
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* ---------- CTA scramble container ---------- */
+.cta__box:hover .cta__box h2 .script { background-position: 100% 0; }
+
+/* ---------- Lenis recommended ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track, .logo-track { animation: none !important; }
+  .hero__sprinkles i, .cta__sprinkle { display: none; }
+  .gift3d__art, .play3d__ring, .play3d__orbit, .bento__ring, .bento__art--feature img, .form__candy, .faq__mini-orb, .btn--pulse, .btn--glow { animation: none !important; }
+  .printing__visual.is-live .delivery-box__lid { animation: none !important; transform: translateY(-40%) translateX(5%) rotate(11deg); }
+  .hero__scroll-cue { display: none; }
 }
+.js.is-reduced *, .js.is-reduced *::before, .js.is-reduced *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+}
+.js.is-reduced .hero__sprinkles i, .js.is-reduced .cta__sprinkle { display: none; }
+.js.is-reduced .marquee__track, .js.is-reduced .logo-track { animation: none !important; }
