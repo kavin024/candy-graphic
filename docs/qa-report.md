@@ -3,7 +3,7 @@
 **Site:** Candy Graphics single-page site (`index.html`, `assets/`, `vendor/`)  
 **Build under test:** working tree on `master` (uncommitted redesign on top of `279fd90`)  
 **Companion docs:** `creative-direction.md`, `implementation.md`  
-**Date of final run:** 27 December 2026
+**Date of final run:** 27 December 2026 (Flavour Issue build; see §1-§11) · refinement pass re-run **28 December 2026** (see §12) · Services scroll-stack pass **28 December 2026** (see §13; supersedes the tabbed Flavour Index described in §4.1)
 
 ---
 
@@ -31,7 +31,7 @@
 | Signature 3D unwrap (desktop + mobile, real WebGL) | **PASS** |
 | Skip / Escape / `?intro=0` / `?skipintro` / hash bypass / replay from 3 places | **PASS** |
 | Keyboard & touch operation, focus trap, focus return | **PASS** |
-| Flavour Index (8 tabs), Print Studio (4 groups / 15 products), process, FAQ, video, form, WhatsApp handoff | **PASS** |
+| Flavour Index (8 services — scroll stack since §13; originally 8 tabs), Print Studio (4 groups / 15 products), process, FAQ, video, form, WhatsApp handoff | **PASS** |
 | Reduced motion, no-JS, WebGL-blocked, GSAP-blocked | **PASS** |
 | Responsive layout 390 / 768 / 1440 / 1920 | **PASS** (no horizontal overflow, no clipped content) |
 | HTML / ARIA / accessibility audit | **PASS** (1 minor note, §7) |
@@ -88,6 +88,8 @@
 ## 4. Section behaviour
 
 ### 4.1 Flavour Index — 8 service tabs (`cg-qa-func.cjs`, `cg-qa-states.cjs`, screenshots `svc-*.png`)
+
+> **Superseded 28 December 2026:** the tabbed Flavour Index described below was replaced by a continuous scroll stack; see **§13** for the current behaviour and evidence. The record here is kept for the 27 December build.
 
 - All eight tabs (`web, seo, social, brand, design, video, ads, print`) activate by click and by `ArrowLeft/Right/Up/Down`, `Home`, `End`; `aria-selected`, roving `tabIndex`, `hidden` on inactive panels, `aria-hidden` on inactive scenes and `data-accent` on the stage all track the active tab.
 - Counter `[data-flavour-count]` updates to `Flavour NN / 08` and `[data-flavour-name]` to the active service's label (e.g. `Branding`).
@@ -265,3 +267,167 @@ node "$env:TEMP\opencode\cg-smoke.cjs"          # post-cleanup full-flow smoke (
 ```
 
 Screenshots are written to `%TEMP%\opencode\cg-shots\`.
+
+---
+
+## 12. Refinement pass — 28 December 2026
+
+Second pass on top of the Flavour Issue build: **Selected Work** section, canonical 8-service taxonomy, honest contact delivery, intro logo-readiness gating, offscreen motion pausing, video control bar, and SEO/OG/sitemap work. All changes are uncommitted in the working tree.
+
+### 12.1 Method & environment
+
+| Item | Detail |
+| --- | --- |
+| Server | `python -m http.server 9317 --bind 127.0.0.1` → `http://127.0.0.1:9317/` |
+| Browser | Google Chrome (headless `new`) via global `puppeteer-core`; `--no-sandbox --disable-dev-shm-usage --hide-scrollbars --enable-unsafe-swiftshader --use-angle=swiftshader` |
+| Harnesses | `%TEMP%\opencode\cg-qa-new.cjs` (product behaviour, 32 checks), `tools/content-audit.mjs` (in-repo content audit, 56 checks), `%TEMP%\opencode\cg-shots-sections.cjs` + `cg-probe-work.cjs` (visual review) |
+| Viewports | 360, 390, 430, 768, 1024, 1140, 1260, 1440, 1920 (responsive sweep); 1440 / 1024 / 768 / 390 / 360 for section screenshots |
+| Static checks | `node tools/content-audit.mjs` → **56/56 passed** |
+| Product harness | `node "$env:TEMP%\opencode\cg-qa-new.cjs"` → **SUMMARY: 32/32 passed** |
+
+### 12.2 Results summary
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Responsive sweep 360 / 390 / 430 / 768 / 1024 / 1140 / 1260 / 1440 / 1920 | **PASS** — 0 horizontal overflow on every width; 9-item desktop nav fits ≥1121 px (`#menuToggle` hidden at 1140+); no Flavour tab label overflow; 4 work cards; 7 filter buttons; 8 tabs; play button never overlaps the video frame; hero 3D mounted; route note visible; 0 page errors | `cg-qa-new.cjs` responsive rows |
+| Selected Work filters + keyboard | **PASS** — Branding shows 2 (`the-flavour-issue`, `sweet-delivery`), Printing 1, Video 1, All 4; `aria-pressed` tracks active; live region reads “Showing 2 concept studies for Branding.” etc.; Arrow/Enter keyboard works; 0 page errors | `cg-qa-new.cjs` work-filter rows |
+| Video screening | **PASS** — `preload="metadata"`, `muted`, `loop`, native `controls`; play button lives in `.screening__bar` (`btnInBar: true`); clicking plays (`paused: false`, `currentTime > 0`), `.is-playing` hides the button; 0 errors | `cg-qa-new.cjs` video row |
+| Form — default (no endpoint) | **PASS** — label `Continue to WhatsApp`; empty submit flags 4 fields (`name`, `email`, `service`, `message`; `phone` optional) and focuses `#name`; valid submit opens a prefilled WhatsApp URL via anchor click, status says “One more step… Nothing has been sent yet”, route note says nothing is sent, form keeps its values, label/disabled released | `cg-qa-new.cjs` form rows |
+| Form — endpoint (mocked) | **PASS** — label `Send project request`; `ok`: one `POST` JSON body with `service: "Website Design"`, success `.alert--success`, form reset, button released; `fail` (500): error alert keeps values, one call, button released; `timeout`: while pending the button is `disabled`, `aria-busy="true"`, label `Sending…`; after ~10 s abort the error says it took too long, keeps values, releases the button | `cg-qa-new.cjs` endpoint rows |
+| Intro readiness | **PASS** — `#introStatus` reads “Ready. Open the candy…” and the sealed state is only armed after logo texture settle; keyboard open hands off to hero (`hero3d: true`, `main` not inert, focus in `main`); replay + `Esc` skip; skip during loading hides intro and leaves `hero3d: false` (scene aborted, static fallback path); 0 errors | `cg-qa-new.cjs` intro rows |
+| Resilience | **PASS** — reduced motion: intro hidden, all reveals visible, loops not paused, replay hidden, hero 3D off; no-JS: 4 work cards visible, filter bar hidden, intro hidden, 8 tabs/8 panels, static hero; WebGL blocked: intro hidden, hero fallback, replay hidden, 4 cards; 0 errors | `cg-qa-new.cjs` reduced / no-JS / WebGL rows |
+| Mobile drawer | **PASS** — 9 links (About, Services, Work, Why Us, Process, Production, Printing, FAQ, Contact), fits 390 px viewport (scroll height = client height 768, last link bottom 662), `Esc` closes and returns focus to `#menuToggle`; 0 errors | `cg-qa-new.cjs` drawer row |
+| Content audit | **PASS 56/56** — see 12.3 | `tools/content-audit.mjs` |
+| Visual review | **PASS after fixes** — screenshots `sec-work-{1440,1024,768,390}`, `sec-services-{1440,390}`, `sec-production-{1440,390}`, `sec-contact-{1440,390}`, `drawer-390`, `intro-sealed`, `form-handoff-1024` reviewed; defects in 12.4 fixed and re-shot | `cg-shots-new/` |
+
+### 12.3 `tools/content-audit.mjs` — 56/56 checks
+
+The new zero-dependency audit passed every check:
+
+- Unique element ids (0 duplicates).
+- Flavour Index: 8 tabs with ids `panel-web … panel-print`, keys `web … print`, `data-label` and visible `.flavour__name` exactly equal to the canonical 8 services; 8 panels with matching `data-panel` and `<h3>`; 8 scenes in key order.
+- Contact `<select>`: canonical 8 services + `Something else`; every `data-preselect` resolves to an option; each service panel preselects its own canonical service; footer Services column is the canonical 8.
+- Counts: no stale `9+`; hero fact `8`, Proof stat `8`, services lead says eight/8.
+- FAQ: 6 visible Q/A pairs; FAQ answer lists all 8 services; `FAQPage` JSON-LD present with 6 entries and matches the visible FAQ **verbatim** after only punctuation normalisation (curly quotes/dashes).
+- `ProfessionalService` JSON-LD present; `hasOfferCatalog` = canonical 8 in order; `areaServed` includes Edmonton and Canada.
+- Selected Work: 4 studies, unique slugs, all `data-work-status="conceptual"`, valid tokens, tag links match canonical names and declared tokens, visible badge + disclosure present.
+- Print Studio: 4 tabs, 4 groups, counts 5/4/4/2 = 15 products, “15 ways to make it tangible” present.
+- CTA/naming: no “Send a message” / “Free consultation”; 5 primary contact buttons all say “Start a project”; single secondary “Ask us” (FAQ mini, `.btn--sm`); default submit label “Send project request” (JS switches to WhatsApp); no “one business day”, no “on its way”, no `window.open` popup detection in `contact-form.js`.
+- SEO: canonical https, `og:url` = canonical, `og:image` = `og-flavour-issue.webp` with 1200×630 meta, `twitter:card=summary_large_image` + `twitter:image`, share card file exists, `robots.txt` exists with sitemap URL, `sitemap.xml` contains the canonical origin, meta description names all 8 services.
+- Intro/video: `createCandyScene(canvas, { onLost, onLogo })` + `logoOk` gating, bypass on `!logoOk`/`logoSettled`; video `preload="metadata"`; play button inside `.screening__bar`; “Original motion study / not client footage” wording present.
+
+### 12.4 Defects found during the refinement pass and fixed
+
+| # | Defect | Fix | Re-verified by |
+| --- | --- | --- | --- |
+| 1 | Play button icon rendered blank — `bi-play-fill` is not in the self-hosted icon subset | Replaced with a text `▶` glyph in `.screening__play-icon` | `sec-production-1440/390` screenshots |
+| 2 | Work-note icon `bi-info-circle` was not in the subset | Used the available `bi-stars` icon | `sec-work-1440/390` screenshots |
+| 3 | Selected Work “The Flavour Issue” cover grew too tall and its headline overlapped the cover footer / overflowed the frame at small widths | Cover is now absolutely positioned and fitted (`top: 9%`, `left: 50%`, `height: 82%`, `translateX(-50%) rotate(-3deg)`); probe shows cover/headline/footer inside bounds at 360–1440 | `cg-probe-work.cjs`, `sec-work-*` screenshots |
+| 4 | “Search Engine Optimization” / long tab names could crowd the Flavour tab list on narrow phones | Per-tab font sizing + single-column `.flavour__list` at ≤400 px | responsive sweep `tabOverflow: false` at 360/390/430, `sec-services-390` |
+| 5 | Video frame was covered by a full-frame overlay (badge/play/caption over the picture) | Overlay removed; `.screening__bar` below the frame holds play button + badge, caption under it; `preload="metadata"` | `cg-qa-new.cjs` `playOverVideo: false`, `sec-production-*` |
+| 6 | Earlier harness false negative: “form endpoint ok” sampled `during.disabled` after an instantly-resolving mock had already completed and released the button | Harness assertion corrected to expect the button released after completion (the pending state is still proven by the timeout mode: `disabled: true`, `aria-busy: "true"`, `Sending…`) | 32/32 harness run |
+| 7 | Intro could arm before the logo texture was ready (or hang on a missing logo) | Logo-readiness gate: `onLogo` callback + `trySeal()`, 5 s logo timeout, dispose + bypass on failure, 10 s overall timeout | `cg-qa-new.cjs` intro rows |
+
+### 12.5 Changed and added files (refinement pass)
+
+| File | State | What changed |
+| --- | --- | --- |
+| `index.html` | modified | SEO/OG/Twitter meta + canonical; expanded `ProfessionalService` JSON-LD; updated `FAQPage` JSON-LD; 9-link header nav (Work); Start a project CTAs; hero/Proof `8`; canonical 8 Flavour tabs/panels/preselects; Selected Work section; video markup (`.screening__bar`, `preload="metadata"`); FAQ copy; contact select/options + route note + default submit label; footer links/CTA |
+| `assets/css/sections.css` | modified | Selected Work section + artwork styles; long tab label sizing; ≤400 px single-column Flavour list; `.screening__bar` redesign; `.contact__route` style |
+| `assets/css/base.css` | modified | Footer social links 38 px → 44 px touch targets |
+| `assets/css/motion.css` | modified | Offscreen/background pause rules (`.is-loops-paused`, `.is-page-hidden`) |
+| `assets/js/interactions.js` | modified | `WORK_SERVICES`, `initWork()` filters/live region, `initLoopPause()`; registrations via `safe()` |
+| `assets/js/contact-form.js` | modified/rewritten | Honest default label + route note, anchor-click WhatsApp handoff, in-flight lock, 10 s AbortController timeout, keep data on failure, endpoint success/failure/timeout alerts |
+| `assets/js/intro.js` | modified | Logo-readiness gating (`onLogo`, `trySeal`, 5 s logo timeout), dispose + bypass on logo failure, handles null scene |
+| `assets/js/candy-scene.js` | modified | Hero idle ~30 fps cap when no timeline is active |
+| `assets/img/og-flavour-issue.webp` | added | 1200×630 WebP social share card (66,690 bytes), generated from a custom HTML card and visually reviewed |
+| `robots.txt` | added | Allow all + sitemap pointer on the Vercel origin |
+| `sitemap.xml` | added | Single-URL sitemap on the Vercel origin |
+| `tools/content-audit.mjs` | added | Zero-dependency content/consistency audit (56 checks) |
+| `README.md` | modified | Rewritten/cleaned (removed stray NUL bytes); documents Selected Work contract, honest form modes, SEO origin, motion changes, file map, known limits |
+| `TODO.md` | modified | Updated follow-ups: backend + live delivery test, canonical domain swap, real case studies, share card done, content-audit CI |
+| `docs/qa-report.md` | modified | This §12; date header updated |
+| `docs/creative-direction.md` | modified | Selected Work + control-bar rows, 8-service count, offscreen pause/30 fps notes, share card, §11 refinement summary |
+| `docs/implementation.md` | modified | `onLogo` API + readiness gate, hero fps cap, `initWork`/`initLoopPause`, rewritten §6 contact form, CSS/offline notes, tools/SEO files, updated limitations |
+
+### 12.6 Known limitations & blockers from this pass
+
+- **Real email / form delivery is unverified.** `data-endpoint=""` is still empty; the default path is the WhatsApp handoff. The POST branch (lock, 10 s timeout, failure handling) was tested only against mocked fetch responses (200 / 500 / abort), not a live backend or inbox. A real endpoint and a live test submission are required before claiming email delivery works.
+- **Selected Work is conceptual only.** No genuine client projects, assets, case studies or metrics exist in the repo; the four studies are labelled concept work. Real portfolio pieces need client approval and real evidence.
+- **Canonical origin pending confirmation.** `https://fully-animated-02-new.vercel.app/` is used in canonical, OG/Twitter, JSON-LD (`@id`, `url`, `image`, `logo`), `robots.txt` and `sitemap.xml`; the intended `https://candygraphics.com/` was not confirmed live/resolving during this pass. Swap the origin in those places and re-run `node tools/content-audit.mjs`.
+- **Headless SwiftShader only:** real-GPU performance/thermals, real-device touch feel, and Safari/Firefox execution were not measured here. The new offscreen pause and 30 fps idle cap are verified by code + DOM state, not by hardware power measurement.
+- **Uncommitted:** all edits remain uncommitted in the working tree on `master`.
+
+---
+
+## 13. Services scroll-stack pass — 28 December 2026
+
+Follow-up change on top of §12: the **Flavour Index** was rebuilt from clickable tabs into a continuous scroll stack so all eight services are visible while scrolling. Everything else in §12 remains as reported. All changes remain uncommitted on `master`.
+
+### 13.1 Method & environment
+
+| Item | Detail |
+| --- | --- |
+| Server | `python -m http.server 9317 --bind 127.0.0.1` → `http://127.0.0.1:9317/` |
+| Browser | Google Chrome (headless `new`) via global `puppeteer-core`; `--no-sandbox --disable-dev-shm-usage --hide-scrollbars --enable-unsafe-swiftshader --use-angle=swiftshader` |
+| Harnesses | `%TEMP%\opencode\cg-flavour-qa.cjs` (responsive stack sweep, 10 widths), `cg-flavour-shots2.cjs` (settled screenshots + sticky index probe, 6 widths), `cg-flavour-qa2.cjs` (9 behaviour/resilience checks), `cg-qa-new-dom.cjs` (regression of the §12 32-check harness, navigations switched from `networkidle0` to `domcontentloaded` for the slower SwiftShader page), `tools/content-audit.mjs` (in-repo audit, 62 checks) |
+| Viewports | Sweep: 360, 390, 430, 560, 768, 960, 1024, 1180, 1280, 1440; extra settled screenshot/probe pass at 360, 390, 768, 1024, 1440, 1920 |
+| Static checks | `node tools/content-audit.mjs` → **62/62 passed**; `node --check assets/js/interactions.js` → clean |
+| Screenshots | `%TEMP%\opencode\cg-shots-new\stack-top|mid-*.png` (first sweep) and `stack2-top-*.png` / `stack2-print-*.png` (settled, top of Services and last service item) |
+
+### 13.2 Results summary
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Responsive sweep 360 / 390 / 430 / 560 / 768 / 960 / 1024 / 1180 / 1280 / 1440 | **PASS** — 0 horizontal overflow at every width; 8 `.flavour-item` articles, 8 `.flavour-panel` panels and 8 visible `.service-scene` stages present and laid out in canonical order; no index link label overflows; side-by-side stage + panel at 1280/1440; single-column item below 1180; sticky index at 1024–1440 (and 1920); at ≤960 the index sits above the stack as a 2-column grid; active link is `web` at load and follows to `ads` when scrolled; 0 page errors | `cg-flavour-qa.cjs` |
+| Settled screenshots + last-item probe 360 / 390 / 768 / 1024 / 1440 / 1920 | **PASS** — after scrolling to `#services` and then to `#panel-print`, active link = `print` at every width; index `position: sticky` with `top: 102px` at 1024/1440/1920 and `relative` (scrolled away, as designed) at 360/390/768; overflow 0 | `cg-flavour-shots2.cjs`, `stack2-top-*.png`, `stack2-print-*.png` |
+| Index click jump | **PASS** — clicking the Print index link moves `#panel-print` to `top: 108px` (just under the 83 px header, `scroll-margin-top: 8px`), sets `location.hash = "#panel-print"`, marks Print active with `aria-current="true"` and exactly one `.is-active` | `cg-flavour-qa2.cjs` |
+| Keyboard | **PASS** — focusing the Video index link and pressing `Enter` jumps to `#panel-video` (`top: 108px`), hash updates, focus stays on the link, Video becomes active | `cg-flavour-qa2.cjs` |
+| Scrollspy | **PASS** — scrolling each of the 8 items to the reading line in turn marks exactly that service active (`web → seo → social → brand → design → video → ads → print`) | `cg-flavour-qa2.cjs` |
+| Per-item loop pausing | **PASS** — at the top of the page all 8 `.flavour-item` articles (none on screen) carry `.is-loops-paused`; on-screen items resume and offscreen items pause | `cg-flavour-qa2.cjs` |
+| Deep link | **PASS** — loading `/?intro=0#panel-seo` lands on SEO (`top: 108px`) with `#panel-seo` active and the hash preserved | `cg-flavour-qa2.cjs` |
+| No-JS | **PASS** — with JavaScript disabled all 8 items, 8 panels and 8 scenes are visible with full text, intro hidden, 0 horizontal overflow | `cg-flavour-qa2.cjs` |
+| Reduced motion | **PASS** — all 8 items at opacity 1 immediately, no paused-loop scopes, scrollspy still marks `ads` active after scrolling to it, index jumps land instantly | `cg-flavour-qa2.cjs` |
+| Page errors | **PASS** — 0 page errors in the click/keyboard/reduced-motion, pause/scrollspy and sweep runs | `cg-flavour-qa2.cjs`, `cg-flavour-qa.cjs` |
+| §12 regression harness | **PASS 32/32** — responsive sweep 360–1920 (9 widths), Selected Work filters + keyboard, video, form default/endpoint ok/fail/timeout, intro logo gate/replay/skip, reduced motion, no-JS, WebGL-blocked, drawer | `cg-qa-new-dom.cjs` → `SUMMARY: 32/32 passed` |
+| Content audit | **PASS 62/62** — see 13.3 | `tools/content-audit.mjs` |
+| Visual review | **PASS** — settled 1440 / 1024 / 768 / 390 / 360 top and last-item views and 1920 top/last views reviewed: header, lead copy, sticky index, stage scenes, panels, side-by-side and stacked layouts all render correctly; the earlier blank `stack-top-*` captures were pre-reveal timing, not layout | `stack2-*.png` |
+
+### 13.3 `tools/content-audit.mjs` — 62/62 checks
+
+The six new checks (56 → 62) cover the scroll-stack contract:
+
+- `.flavour__index` holds 8 `a.flavour__tab` anchors with `href="#panel-<key>"`, `data-service`, `data-accent`, `data-label` and visible `.flavour__name` matching the canonical 8 services / order / accents.
+- 8 unique `article.flavour-item` rows with ids `panel-web … panel-print`, matching `data-panel` and `data-service`, `aria-labelledby` pointing at an existing heading; each contains a `.flavour__stage` with all 8 `.service-scene[data-scene]` scenes in key order and a `.flavour-panel` with its canonical `<h3>` heading and matching preselect link.
+- The Services markup contains **no** `role="tab"`, `aria-selected` or `hidden` toggling inside the service items — all eight read in normal flow.
+- `sections.css` contains no `.ui-ready` rule hiding `.flavour-panel` or `.service-scene`, so panels and scenes remain visible with or without JS.
+
+The original 56 checks (unique ids, canonical service names across preselects/select/footer/FAQ/JSON-LD, hero and Proof `8`, FAQ JSON-LD parity, Selected Work conceptual contract, Print Studio 4 groups / 15 products, CTA naming, honest-form copy checks, SEO/OG/sitemap/share card, intro logo gate, video metadata + control bar) still pass unchanged.
+
+### 13.4 Defects found during this pass and fixed
+
+| # | Defect | Fix | Re-verified by |
+| --- | --- | --- | --- |
+| 1 | Index jumps landed ~78 px lower than intended: `.flavour-item` combined `scroll-margin-top: calc(var(--header-h) + 26px)` with the global `scroll-padding-top`, double-counting the header | `.flavour-item { scroll-margin-top: 8px; }` so header `scroll-padding-top` + 8 px lands the item at ~108 px at 1440 | `cg-flavour-qa2.cjs` click / keyboard / deep-link rows |
+| 2 | Scrollspy could lag during scripted/rapid scroll when syncing was deferred to `requestAnimationFrame` | `initFlavour` now runs `syncFromScroll` directly on passive `scroll`/`resize` (still cheap for 8 items); `ResizeObserver` still uses rAF | scrollspy sweep 8/8 pass, `cg-probe-spy.cjs` |
+| 3 | `cg-flavour-qa2.cjs` false failures: smooth scrolling not finished within the 1.6 s wait under SwiftShader, and no-JS overflow sampled before fonts/layout settled | Harness: emulated reduced motion (instant jumps) for click/keyboard checks, 700 ms settle in sweep, 900 ms settle for no-JS | 9/9 checks pass |
+| 4 | Earlier blank `stack-top-1440/768.png` captures looked like missing content | Timing only — screenshots were taken before the in-view reveal transition finished; settled probe and re-shoot (`stack2-*`) show header/items at opacity 1 | `cg-probe-stack2.cjs`, `stack2-top-*.png` |
+
+### 13.5 Changed files since §12
+
+| File | State | What changed |
+| --- | --- | --- |
+| `index.html` | modified | Services rebuilt as `.flavour__index` (8 anchor links) + `.flavour__stack` (8 `article.flavour-item` services, each with `.flavour__stage` carrying all scenes, stage bar and `.flavour-panel`); lead copy updated to “Eight flavours, one team…”; stale `data-flavour-count`/`data-flavour-name` counter removed |
+| `assets/css/sections.css` | modified | Services rules rewritten for the scroll stack: sticky index card, active/hover/focus states, 2-column desktop items >1180 px, single column ≤1180 px, index above as 2-column grid ≤960 px, compact 2-column tabs ≤560 px, scene heights per breakpoint, `:target` ring, `scroll-margin-top` fix |
+| `assets/js/interactions.js` | modified | `initFlavour` rewritten as scrollspy over the stack with `activateByKey`; `initHashRouting` scrolls `#panel-*` items directly and keeps the hash; `initLoopPause` also observes `.flavour-item` |
+| `tools/content-audit.mjs` | modified | Services checks updated to the anchor-index + stack contract; 56 → 62 checks |
+| `README.md` | modified | Page-flow Services row, Flavour Index accents table/notes, accessibility, fallback matrix, file map and editing contract updated for the scroll stack |
+| `docs/implementation.md` | modified | `ui-ready`, `initFlavour`, `initLoopPause`, `initHashRouting`, CSS architecture, fallback matrix, performance and content-audit sections updated |
+| `docs/creative-direction.md` | modified | Services row in §5, palette/loop/principle notes, content-integrity wording, new §12 describing the scroll-stack direction |
+| `docs/qa-report.md` | modified | Header/summary pointers, §4.1 marked superseded, this §13 |
+
+### 13.6 Known limitations & blockers from this pass
+
+- All §12.6 blockers remain open unchanged: **real email/form delivery unverified** (`data-endpoint=""`, WhatsApp handoff only; endpoint POST tested only against mocked responses), **Selected Work conceptual only**, **canonical origin pending confirmation**, and **headless SwiftShader only** (no real-GPU / Safari / Firefox / real-device measurement).
+- The Services section is now much taller than the tabbed version (one full stage per service). This is the intended trade-off of showing all eight; per-item loop pausing keeps only the on-screen stage(s) animating, but the scroll length itself has not been measured against real-device analytics.
+- At ≤960 px the index sits above the stack rather than staying pinned, so while reading mid-stack the active state updates without a visible index (by design to avoid eating phone viewport height).

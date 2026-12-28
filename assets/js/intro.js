@@ -274,9 +274,22 @@ function init() {
       }
     });
 
-    createSceneOn(canvas).then((api) => {
-      if (token !== introToken || !introActive) {
-        api.dispose();
+    // The intro only becomes openable once BOTH the scene exists and the real
+    // logo texture has settled. If the logo fails (or stalls past the timeout)
+    // we bypass the intro instead of opening a wrapper with an empty core.
+    let api = null;
+    let logoSettled = false;
+    let logoOk = false;
+
+    function trySeal() {
+      if (token !== introToken || !introActive || phase !== "loading") return;
+      if (!api || !logoSettled) return;
+      if (!logoOk) {
+        console.info("[candy] Official logo texture unavailable; continuing without the 3D intro.");
+        const doomed = api;
+        api = null;
+        doomed.dispose();
+        bypassIntro();
         return;
       }
       scene = api;
@@ -286,11 +299,37 @@ function init() {
       intro.classList.remove("is-loading");
       phase = "sealed";
       setStatus("Ready. Open the candy to reveal the Candy Graphics logo.");
+    }
+
+    createSceneOn(canvas, (ok) => {
+      if (token !== introToken || !introActive) return;
+      logoSettled = true;
+      logoOk = !!ok;
+      trySeal();
+    }).then((created) => {
+      if (token !== introToken || !introActive) {
+        if (created) created.dispose();
+        return;
+      }
+      if (!created) {
+        bypassIntro();
+        return;
+      }
+      api = created;
+      trySeal();
     }).catch((err) => {
       if (token !== introToken) return;
       console.info("[candy] The 3D unwrap could not start; continuing without the intro.", err);
       bypassIntro();
     });
+
+    armTimeout(() => {
+      if (token === introToken && phase === "loading" && !logoSettled) {
+        logoSettled = true;
+        logoOk = false;
+        trySeal();
+      }
+    }, 5000);
 
     armTimeout(() => {
       if (token === introToken && phase === "loading") {
@@ -313,9 +352,9 @@ function init() {
     return canvas;
   }
 
-  async function createSceneOn(canvas) {
+  async function createSceneOn(canvas, onLogo) {
     const { createCandyScene } = await loadSceneModule();
-    return createCandyScene(canvas, { onLost: onContextLost });
+    return createCandyScene(canvas, { onLost: onContextLost, onLogo });
   }
 
   function openCandy() {

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Candy Graphics — interactions.js
-   Navigation, scroll UI, flavour tabs, process, video, print studio, FAQ,
+   Navigation, scroll UI, flavour index, process, video, print studio, FAQ,
    contact helpers and graceful fallbacks when GSAP/ScrollTrigger are absent.
    ========================================================================== */
 
@@ -162,89 +162,120 @@ function initMenu() {
 }
 
 /* ==========================================================================
-   Services — The Flavour Index
+   Services — The Flavour Index (continuous scroll stack)
+   Every service is visible in the page; the sticky index just follows the
+   reader and jumps to a flavour.
    ========================================================================== */
 function initFlavour() {
   const root = $("[data-flavour]");
   if (!root) return null;
 
   const tabs = $$(".flavour__tab", root);
-  const panels = $$(".flavour-panel", root);
-  const scenes = $$(".service-scene", root);
-  const stage = $("[data-flavour-stage]", root);
-  const countEl = $("[data-flavour-count]", root);
-  const nameEl = $("[data-flavour-name]", root);
-  if (!tabs.length) return null;
+  const items = $$(".flavour-item", root);
+  const total = items.length;
+  if (!tabs.length || !items.length) return null;
 
-  const total = tabs.length;
-  let current = tabs.findIndex((t) => t.classList.contains("is-active"));
-  if (current < 0) current = 0;
+  let current = -1;
+  let raf = 0;
+  const lastProgress = new Array(total).fill(-1);
 
-  function activate(index, opts = {}) {
-    const { focus = false, animate = true } = opts;
-    if (typeof index !== "number") return;
-    index = ((index % total) + total) % total;
-    const tab = tabs[index];
-    const key = tab.dataset.service;
-
-    tabs.forEach((t, i) => {
-      const on = i === index;
-      t.classList.toggle("is-active", on);
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
+  // One-shot light sweep across the stage whenever a service becomes the
+  // active one while it is on screen. Purely decorative.
+  function sheen(item) {
+    if (reduceMotion || !item) return;
+    item.classList.remove("is-sheen");
+    // Force a reflow so the animation restarts if the class was just removed.
+    void item.offsetWidth;
+    item.classList.add("is-sheen");
+  }
+  items.forEach((item) => {
+    item.addEventListener("animationend", (e) => {
+      if (e.animationName === "flavour-sheen") item.classList.remove("is-sheen");
     });
+  });
 
-    panels.forEach((p) => {
-      const on = p.dataset.panel === key;
-      p.classList.toggle("is-active", on);
-      if (on) p.removeAttribute("hidden");
-      else p.setAttribute("hidden", "");
-    });
-
-    scenes.forEach((s) => {
-      const on = s.dataset.scene === key;
-      s.classList.toggle("is-active", on);
-      s.setAttribute("aria-hidden", String(!on));
-    });
-
-    if (stage) stage.dataset.accent = tab.dataset.accent || "blue";
-    if (countEl) {
-      countEl.textContent = "Flavour " + String(index + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
-    }
-    if (nameEl) {
-      const label = tab.dataset.label || (tab.querySelector(".flavour__name") || tab).textContent.trim();
-      nameEl.textContent = label;
-    }
+  function setActive(index) {
+    if (index === current || index < 0 || index >= tabs.length) return;
     current = index;
-    if (focus) tab.focus({ preventScroll: true });
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.classList.toggle("is-active", on);
+      if (on) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+    // Index progress meter: fills a step for every flavour reached.
+    root.style.setProperty("--flavour-progress", ((index + 1) / total).toFixed(4));
+    const item = items[index];
+    if (item) {
+      const r = item.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) sheen(item);
+    }
+  }
 
-    if (animate && !reduceMotion && gsap) {
-      const panel = panels.find((p) => p.dataset.panel === key);
-      const scene = scenes.find((s) => s.dataset.scene === key);
-      if (panel) {
-        gsap.fromTo(
-          panel,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", clearProps: "transform,opacity" }
-        );
-      }
-      if (scene) {
-        gsap.fromTo(
-          scene,
-          { y: 12, opacity: 0.35 },
-          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "transform,opacity" }
-        );
+  // The active index entry follows the service crossing a reading line a
+  // little above the viewport middle. Geometry (not scroll deltas) keeps it
+  // right after jumps, hash loads, resizes and font loads.
+  // The same pass feeds each item a settle progress --p (0 → 1) as it rises
+  // from the bottom of the viewport into its resting position; CSS turns that
+  // into the stage tilt/scale and the panel slide (motion.css).
+  function syncFromScroll() {
+    raf = 0;
+    const vh = window.innerHeight || 1;
+    const line = vh * 0.42;
+    const settleAt = vh * 0.3;
+    const span = Math.max(1, vh * 0.96 - settleAt);
+    let idx = 0;
+    const tops = new Array(total);
+    for (let i = 0; i < total; i++) {
+      const top = items[i].getBoundingClientRect().top;
+      tops[i] = top;
+      if (top <= line) idx = i;
+    }
+    setActive(idx);
+    if (reduceMotion) return;
+    for (let i = 0; i < total; i++) {
+      const raw = (vh * 0.96 - tops[i]) / span;
+      const p = raw <= 0 ? 0 : raw >= 1 ? 1 : Math.round(raw * 500) / 500;
+      if (p !== lastProgress[i]) {
+        lastProgress[i] = p;
+        items[i].style.setProperty("--p", p.toFixed(3));
       }
     }
+  }
+
+  function requestSync() {
+    if (raf) return;
+    raf = window.requestAnimationFrame(syncFromScroll);
   }
 
   function activateByKey(key, opts = {}) {
-    const idx = tabs.findIndex((t) => t.dataset.service === key);
-    if (idx >= 0) activate(idx, opts);
+    const idx = tabs.findIndex((tab) => tab.dataset.service === key);
+    if (idx < 0) return;
+    // A jump targets that service even if the reading line has not reached
+    // it yet, so reset the progress cache for the destination sheen.
+    setActive(idx);
+    if (opts.scroll) {
+      const target = items[idx];
+      if (!target) return;
+      try {
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      } catch (err) {
+        target.scrollIntoView();
+      }
+    }
   }
 
-  tabLoop(tabs, (i, opts) => activate(i, opts));
-  activate(current, { animate: false });
+  // Geometry reads are cheap for eight items and stay reliable even when
+  // frames are throttled, so the scroll handler syncs directly.
+  window.addEventListener("scroll", syncFromScroll, { passive: true });
+  window.addEventListener("resize", syncFromScroll, { passive: true });
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(requestSync);
+    items.forEach((item) => ro.observe(item));
+  }
+
+  syncFromScroll();
+  window.addEventListener("load", requestSync, { once: true });
 
   return { activateByKey };
 }
@@ -489,6 +520,103 @@ function initFaq() {
 }
 
 /* ==========================================================================
+   Selected Work — filter concept studies by service
+   The markup is complete without JS (all studies visible); JS adds the
+   filter bar and live count. Every study is a labelled conceptual piece.
+   ========================================================================== */
+const WORK_SERVICES = [
+  ["brand", "Branding"],
+  ["web", "Website Design"],
+  ["design", "Graphic Design"],
+  ["print", "Printing Services"],
+  ["video", "Video Production & Editing"],
+  ["seo", "Search Engine Optimization"]
+];
+
+function initWork() {
+  const root = $("[data-work]");
+  const filtersEl = $("[data-work-filters]", root || document);
+  const live = $("[data-work-live]", root || document);
+  const empty = $("[data-work-empty]", root || document);
+  const cards = $$("[data-project]", root || document);
+  if (!root || !filtersEl || !cards.length) return;
+
+  const tokensOf = (card) => (card.dataset.workServices || "").split(/\s+/).filter(Boolean);
+  const total = cards.length;
+  const counts = new Map();
+  cards.forEach((card) => {
+    new Set(tokensOf(card)).forEach((token) => counts.set(token, (counts.get(token) || 0) + 1));
+  });
+  const options = [["all", "All work", total]].concat(
+    WORK_SERVICES.filter(([key]) => counts.has(key)).map(([key, label]) => [key, label, counts.get(key)])
+  );
+  let active = "all";
+  const buttons = [];
+
+  function announce(text) {
+    if (live) live.textContent = text;
+  }
+
+  function apply(next) {
+    active = next;
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = active === "all" || tokensOf(card).includes(active);
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        // Cards revealed while hidden were never observed as intersecting.
+        card.classList.add("is-inview");
+      }
+    });
+    if (empty) empty.hidden = shown !== 0;
+    buttons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.workFilter === active)));
+    const current = options.find(([key]) => key === active) || options[0];
+    if (active === "all") announce("Showing all " + total + " concept studies.");
+    else announce("Showing " + shown + " concept " + (shown === 1 ? "study" : "studies") + " for " + current[1] + ".");
+  }
+
+  options.forEach(([key, label, count]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "work-filter";
+    btn.dataset.workFilter = key;
+    btn.setAttribute("aria-pressed", String(key === active));
+    const name = document.createElement("span");
+    name.textContent = label;
+    const badge = document.createElement("span");
+    badge.className = "work-filter__count";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = String(count);
+    btn.append(name, badge);
+    btn.addEventListener("click", () => apply(key));
+    buttons.push(btn);
+    filtersEl.appendChild(btn);
+  });
+  filtersEl.hidden = false;
+  apply("all");
+}
+
+/* ==========================================================================
+   Offscreen animation pause — pause CSS keyframe loops outside the viewport
+   ========================================================================== */
+function initLoopPause() {
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const scopes = $$(".hero, .flavour, .flavour-item, .why, .process, .work, .screening, .printing, .cta");
+  if (!scopes.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-loops-paused", !entry.isIntersecting));
+    },
+    { rootMargin: "120px" }
+  );
+  scopes.forEach((el) => io.observe(el));
+  const syncHidden = () => html.classList.toggle("is-page-hidden", document.hidden);
+  document.addEventListener("visibilitychange", syncHidden);
+  syncHidden();
+}
+
+/* ==========================================================================
    Contact helpers — preselect service, focus first field from the CTA
    ========================================================================== */
 function initContactHelpers() {
@@ -538,17 +666,17 @@ function initHashRouting(flavour) {
   function resolve(hash, behavior) {
     if (!hash || !(hash in legacy)) return false;
     const key = legacy[hash];
-    if (key && flavour) flavour.activateByKey(key, { animate: false });
-    const services = $("#services");
-    if (services) {
+    const target = key ? document.getElementById("panel-" + key) : $("#services");
+    if (target) {
       try {
-        services.scrollIntoView({ behavior: reduceMotion ? "auto" : behavior || "auto", block: "start" });
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : behavior || "auto", block: "start" });
       } catch (err) {
-        services.scrollIntoView();
+        target.scrollIntoView();
       }
     }
+    if (key && flavour) flavour.activateByKey(key);
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", "#services");
+      window.history.replaceState(null, "", key ? "#panel-" + key : "#services");
     }
     return true;
   }
@@ -586,6 +714,8 @@ safe("Process", initProcess);
 safe("Motion study", initVideo);
 safe("Print studio", initPrint);
 safe("FAQ", initFaq);
+safe("Selected Work", initWork);
+safe("Loop pause", initLoopPause);
 safe("Contact helpers", initContactHelpers);
 safe("Contact form", initContactForm);
 safe("Hash routing", () => initHashRouting(flavour));

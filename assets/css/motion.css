@@ -24,6 +24,41 @@
 .motion-ready .stat--wide[data-reveal].is-inview { transform: rotate(-0.6deg); }
 .motion-ready .about__art[data-reveal] { transform: none; }
 
+/* ---------- Flavour Index scroll stack ---------- */
+/* --p (0 → 1) is set per service by initFlavour() as it rises into place.
+   Default is 1, so no-JS and reduced-motion show the settled layout. */
+.motion-ready .flavour__stage {
+  transform:
+    translate3d(0, calc((1 - var(--p)) * 38px), 0)
+    rotate(calc((1 - var(--p)) * -1.6deg))
+    scale(calc(0.93 + 0.07 * var(--p)));
+  transform-origin: 50% 62%;
+}
+.motion-ready .flavour__stage .service-scenes {
+  transform:
+    translate3d(0, calc((1 - var(--p)) * -14px), 0)
+    scale(calc(0.96 + 0.04 * var(--p)));
+  transform-origin: 50% 50%;
+}
+.motion-ready .flavour-panel {
+  transform:
+    translate3d(calc((1 - var(--p)) * 30px), calc((1 - var(--p)) * 12px), 0);
+}
+/* When the panel sits below the stage (≤1180 px) it drops in vertically instead. */
+@media (max-width: 1180px) {
+  .motion-ready .flavour-panel {
+    transform: translate3d(0, calc((1 - var(--p)) * 18px), 0);
+  }
+}
+@keyframes flavour-sheen {
+  0% { transform: translateX(-125%); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(125%); opacity: 0; }
+}
+.motion-ready .flavour-item.is-sheen .flavour__stage::after {
+  animation: flavour-sheen 1.05s var(--ease-soft) both;
+}
+
 /* ---------- Hero entrance ---------- */
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(34px) rotate(1.2deg); }
@@ -269,6 +304,14 @@
 .shift.is-inview .mini-fast__lines b:nth-child(3) { animation-delay: 0.36s; }
 
 /* ==========================================================================
+   Offscreen / hidden-tab pause (classes toggled by interactions.js)
+   ========================================================================== */
+.is-loops-paused *,
+.is-page-hidden * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
    Reduced motion: no movement, no reveal hiding, everything readable
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -284,6 +327,12 @@
     scroll-behavior: auto !important;
   }
   .motion-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .flavour-item { --p: 1 !important; }
+  .motion-ready .flavour__stage,
+  .motion-ready .flavour__stage .service-scenes,
+  .motion-ready .flavour-panel { transform: none !important; }
+  .flavour-item.is-sheen .flavour__stage::after { animation: none !important; opacity: 0 !important; }
+  .flavour__meter i { transition: none !important; }
   .motion-ready .shift[data-reveal].is-inview { transform: rotate(-0.55deg); }
   .motion-ready .stat[data-reveal].is-inview { transform: rotate(-1.2deg); }
   .motion-ready .stat--alt[data-reveal].is-inview { transform: rotate(1deg); }

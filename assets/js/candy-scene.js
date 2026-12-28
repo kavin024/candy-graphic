@@ -670,11 +670,17 @@ export function createCandyScene(canvas, opts = {}) {
     return state.active && state.inView && !document.hidden && !state.disposed;
   }
 
+  let lastRender = 0;
   function tick(now) {
     if (state.disposed) return;
     state.raf = 0;
     if (!shouldRun()) return;
     state.raf = requestAnimationFrame(tick);
+    // The resting hero only floats and follows the pointer; 30fps is smooth
+    // for that and halves the GPU work. Timelines (intro / entrance) run at
+    // display rate.
+    if (state.mode === "hero" && !state.timeline && now - lastRender < 30) return;
+    lastRender = now;
     const dt = Math.min(0.05, state.last ? (now - state.last) / 1000 : 0.016);
     state.last = now;
     state.time += dt;
